@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.164",
-  "versionCode": 347,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v347/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v347/worktime-release.apk",
-  "sha256": "3bf7d8861eb115d5d6b703d4ae4d26d8534897ef83c2de3f99fad5ca31ee0909",
-  "notes": "v1.1.164 拖动地图后不再自动归位，📍 按钮恢复跟随并回到我的位置",
-  "publishedAt": "2026-11-28T15:38:17Z"
+  "versionName": "1.1.165",
+  "versionCode": 348,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v348/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v348/worktime-release.apk",
+  "sha256": "56b88b1427b21f1052c6a07eb5eb6f83b6ec8d367c2d468d9aac07554d80d015",
+  "notes": "v1.1.165 拖动监听改捕获阶段+2.5s触摸时间窗彻底止住自动归位，雷达刷新降到 6fps",
+  "publishedAt": "2026-11-28T15:47:02Z"
 }
