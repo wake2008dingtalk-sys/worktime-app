@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.171",
-  "versionCode": 354,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v354/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v354/worktime-release.apk",
-  "sha256": "ad032154363fd6f3c37989f651224430c146b8162cef2aa35120520f384a7d59",
-  "notes": "v1.1.171 扫描尾迹改到刃后方；三件套每帧跟随地图，松手不再重建位图",
-  "publishedAt": "2026-11-28T17:23:30Z"
+  "versionName": "1.1.172",
+  "versionCode": 355,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v355/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v355/worktime-release.apk",
+  "sha256": "04e09e97832e63665dcaa9f08d9ac379222d4b2b35f9a72ded5d35446d8fbb77",
+  "notes": "v1.1.172: 围栏与地图同步缩放，三件套仍死锁在工作地址",
+  "publishedAt": "2026-11-28T17:41:41Z"
 }
