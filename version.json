@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.165",
-  "versionCode": 348,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v348/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v348/worktime-release.apk",
-  "sha256": "56b88b1427b21f1052c6a07eb5eb6f83b6ec8d367c2d468d9aac07554d80d015",
-  "notes": "v1.1.165 拖动监听改捕获阶段+2.5s触摸时间窗彻底止住自动归位，雷达刷新降到 6fps",
-  "publishedAt": "2026-11-28T15:47:02Z"
+  "versionName": "1.1.166",
+  "versionCode": 349,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v349/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v349/worktime-release.apk",
+  "sha256": "1472ffdc46b1ae112ed9e2ef37d9cc37fd07ac5d1d133aa3af37930b1d9bda62",
+  "notes": "v1.1.166 扇面移出 BMap：独立 DOM 图层 + rAF/CSS transform 旋转，地图不再为扇面重绘",
+  "publishedAt": "2026-11-28T15:58:54Z"
 }
