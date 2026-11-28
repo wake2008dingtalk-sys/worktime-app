@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.176",
-  "versionCode": 359,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v359/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v359/worktime-release.apk",
-  "sha256": "cbb364cb5d93047a4392f53d6ef77c85c3522a481c89d0a0d081e316b0e2ed15",
-  "notes": "v1.1.176: 继续消「吸附感」，四处硬约束",
-  "publishedAt": "2026-11-28T18:53:09Z"
+  "versionName": "1.1.177",
+  "versionCode": 360,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v360/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v360/worktime-release.apk",
+  "sha256": "4b6a98e06fd2603c042d48313fb6115abdee24a3f99ba329dabb1bcf8dd1a5f0",
+  "notes": "v1.1.177: 位置只认 pointToPixel，删掉自算投影与常量校准；围栏描边中线对齐真实半径",
+  "publishedAt": "2026-11-28T19:18:01Z"
 }
