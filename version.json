@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.166",
-  "versionCode": 349,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v349/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v349/worktime-release.apk",
-  "sha256": "1472ffdc46b1ae112ed9e2ef37d9cc37fd07ac5d1d133aa3af37930b1d9bda62",
-  "notes": "v1.1.166 扇面移出 BMap：独立 DOM 图层 + rAF/CSS transform 旋转，地图不再为扇面重绘",
-  "publishedAt": "2026-11-28T15:58:54Z"
+  "versionName": "1.1.167",
+  "versionCode": 350,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v350/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v350/worktime-release.apk",
+  "sha256": "7d52419ef18530f209d6a2037322ab52066738de6f1c80af71dd9b51b4c8c11b",
+  "notes": "v1.1.167 扇形位移改 translate3d：拖动时不再重排重绘那张 480px 位图，纯合成器平移",
+  "publishedAt": "2026-11-28T16:06:02Z"
 }
