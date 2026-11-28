@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.177",
-  "versionCode": 360,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v360/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v360/worktime-release.apk",
-  "sha256": "4b6a98e06fd2603c042d48313fb6115abdee24a3f99ba329dabb1bcf8dd1a5f0",
-  "notes": "v1.1.177: 位置只认 pointToPixel，删掉自算投影与常量校准；围栏描边中线对齐真实半径",
-  "publishedAt": "2026-11-28T19:18:01Z"
+  "versionName": "1.1.178",
+  "versionCode": 361,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v361/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v361/worktime-release.apk",
+  "sha256": "cbe86a530219cbf4dfe56474b5c0b93b0bd9492fd72d52cfa449565ddd478245",
+  "notes": "v1.1.178: 按《围栏图层-工程计划》执行 P0 图层体检 + P3 状态机 + P5 护栏",
+  "publishedAt": "2026-11-28T23:59:08Z"
 }
