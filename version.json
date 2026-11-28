@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.159",
-  "versionCode": 342,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v342/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v342/worktime-release.apk",
-  "sha256": "7433004f33bcb7abd896c1b1aee47e0e4a53984297460f8271cb4aae4cca97dd",
-  "notes": "v1.1.159 雷达扫描线 16 条加到 80 条（角步长 0.8°），把线间空隙挤满",
-  "publishedAt": "2026-11-28T14:36:44Z"
+  "versionName": "1.1.160",
+  "versionCode": 343,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v343/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v343/worktime-release.apk",
+  "sha256": "ee0d9e68179e338c2ff225e3d6160efb499f6a1082051770133211b7f8787df0",
+  "notes": "v1.1.160 去掉 0.75R 内圈，外圈改 2.0px 更明显",
+  "publishedAt": "2026-11-28T14:46:45Z"
 }
