@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.155",
-  "versionCode": 335,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v335/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v335/worktime-release.apk",
-  "sha256": "c0a04cd372f49c4c66353e62f3c072411c2f42cc587e4e1456bccdc552caa787",
-  "notes": "v1.1.155 去掉十字线与最小内环",
-  "publishedAt": "2026-11-28T12:25:15Z"
+  "versionName": "1.1.156",
+  "versionCode": 337,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v337/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v337/worktime-release.apk",
+  "sha256": "4b9e5f90d6c35f379ee75e8b1623ef6ee0540059b06e4f5191411dbeb44d9428",
+  "notes": "v1.1.156 雷达围栏重做：原生双层位图（静态底盘+旋转扫描）+ 网页经典雷达盘；仅视觉改动",
+  "publishedAt": "2026-11-28T13:26:53Z"
 }
