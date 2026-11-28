@@ -2615,7 +2615,8 @@ jobs:
           VER=$(grep -oE 'var APP_VERSION = "[^"]+"' index.html | head -1 | sed 's/.*"\(.*\)"/\1/')
           VC=$(grep -o 'versionCode [0-9]*' android/app/build.gradle | head -1 | grep -o '[0-9]*' || echo "")
           [ -z "$VER" ] && echo "未读到版本，跳过" && exit 0
-          NOTES=$(git log -1 --pretty=%s | tr -d '"' | head -c 120)
+          # 按「字符」截断而不是字节：head -c 会切出半个汉字，version.json 变成非法 UTF-8
+          NOTES=$(git log -1 --pretty=%s | tr -d '"' | python3 -c 'import sys; print(sys.stdin.read().strip()[:110])')
           SHA=$(awk '{print $1}' release/worktime-release.apk.sha256 2>/dev/null || echo "")
           TMP=$(mktemp -d)
           cd "$TMP"
