@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.169",
-  "versionCode": 352,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v352/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v352/worktime-release.apk",
-  "sha256": "5f9f3afe9d2e275a0d3f0a6372e98aa34aa75be10295f24c32e4a4549b263ce2",
-  "notes": "v1.1.169 修地图缩小后圈/扇面/工作点一起消失：小尺寸改用 CSS 边框画圈、只收扇面、工作点常显",
-  "publishedAt": "2026-11-28T16:47:26Z"
+  "versionName": "1.1.170",
+  "versionCode": 353,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v353/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v353/worktime-release.apk",
+  "sha256": "9ef7822673e67236ad4a801e2e7d8ff27564cb32cbe3ad740f5c00dff20386f9",
+  "notes": "v1.1.170 三件套与工作地址绑定：新增 anchorWorkLayer 唯一入口，改地址/改半径/微调/云同步/恢复后自动重绑",
+  "publishedAt": "2026-11-28T17:04:16Z"
 }
