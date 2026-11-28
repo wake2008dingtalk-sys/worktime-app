@@ -9,7 +9,7 @@
   {"id":"F08","group":"定位","name":"精度显示与精度圈","entry":"loc-detail","impl":"updatePosMarker","storage":"—","sync":false,"since":"1.1.64","desc":"状态栏显示 ±Xm，地图画精度圈"},
   {"id":"F09","group":"围栏","name":"围栏半径设置","entry":"set-fence","impl":"saveFence","storage":"wt_settings","sync":true,"since":"1.0.0","desc":"默认 200m，保存后重绘"},
   {"id":"F10","group":"围栏","name":"围栏内外判定","entry":"loc-chip","impl":"isInsideFence","storage":"—","sync":false,"since":"1.0.0","desc":"超出围栏禁止打卡"},
-  {"id":"F11","group":"围栏","name":"围栏圆与雷达扫描","entry":"map","impl":"startFenceRadar","storage":"—","sync":false,"since":"1.1.155","desc":"Circle 外环 + 0.75R 内环 + 16 条指针"},
+  {"id":"F11","group":"围栏","name":"围栏圆与雷达扫描","entry":"map","impl":"startFenceRadar","storage":"—","sync":false,"since":"1.1.172","desc":"CSS 边框外环（随地图缩放）+ 64° 扫描扇面 + DOM 工作点，三者共用一个坐标原点死锁在工作地址"},
   {"id":"F12","group":"地图","name":"百度地图加载与离线回退","entry":"map","impl":"loadBaiduMap","storage":"—","sync":false,"since":"1.0.0","desc":"AK 未配置或加载失败时回退自绘地图"},
   {"id":"F13","group":"地图","name":"图层切换（标准/卫星/混合/路况）","entry":"btn-layer-sat","impl":"baseLayers","storage":"—","sync":false,"since":"1.0.0","desc":"底图三选一，路况独立叠加"},
   {"id":"F14","group":"地图","name":"缩放与回到我的位置","entry":"map-locate","impl":"updatePosMarker","storage":"—","sync":false,"since":"1.0.0","desc":"放大/缩小/定位三个按钮"},
