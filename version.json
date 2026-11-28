@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.168",
-  "versionCode": 351,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v351/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v351/worktime-release.apk",
-  "sha256": "819841392049db54346fb0e27f8c9c34c387768166ea14489708b0fba21176ca",
-  "notes": "v1.1.168 围栏圈/扇面/工作点锁进同一图层：共用一个坐标原点，一次 translate3d 三者同时到位",
-  "publishedAt": "2026-11-28T16:22:04Z"
+  "versionName": "1.1.169",
+  "versionCode": 352,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v352/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v352/worktime-release.apk",
+  "sha256": "5f9f3afe9d2e275a0d3f0a6372e98aa34aa75be10295f24c32e4a4549b263ce2",
+  "notes": "v1.1.169 修地图缩小后圈/扇面/工作点一起消失：小尺寸改用 CSS 边框画圈、只收扇面、工作点常显",
+  "publishedAt": "2026-11-28T16:47:26Z"
 }
