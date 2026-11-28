@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.173",
-  "versionCode": 356,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v356/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v356/worktime-release.apk",
-  "sha256": "b8db4da454f149cf5af2bb456066dbd3b7a1567aab77313222ccdf07dcbbb392",
-  "notes": "v1.1.173: 修「滑动地图时围栏圈在颤」",
-  "publishedAt": "2026-11-28T18:02:46Z"
+  "versionName": "1.1.174",
+  "versionCode": 357,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v357/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v357/worktime-release.apk",
+  "sha256": "d0a24518a15e521b0cdc2802eabe2418592db5816af4a21aa4505737d9149673",
+  "notes": "v1.1.174: 围栏尺寸随时跟住地图缩放，不再依赖手势事件",
+  "publishedAt": "2026-11-28T18:17:49Z"
 }
