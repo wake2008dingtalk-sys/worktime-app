@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.175",
-  "versionCode": 358,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v358/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v358/worktime-release.apk",
-  "sha256": "e24277de7696735c973d477d7f52ad6d89567dd798365659d627fe32afe266b5",
-  "notes": "v1.1.175: 修「松手后惯性滑动时圈『啵』地吸住」",
-  "publishedAt": "2026-11-28T18:41:13Z"
+  "versionName": "1.1.176",
+  "versionCode": 359,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v359/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v359/worktime-release.apk",
+  "sha256": "cbb364cb5d93047a4392f53d6ef77c85c3522a481c89d0a0d081e316b0e2ed15",
+  "notes": "v1.1.176: 继续消「吸附感」，四处硬约束",
+  "publishedAt": "2026-11-28T18:53:09Z"
 }
