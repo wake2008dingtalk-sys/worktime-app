@@ -1228,10 +1228,11 @@ jobs:
                       @Override
                       protected void handleOnDestroy() {
                           super.handleOnDestroy();
+                          try { stopNativeRadar(); } catch (Throwable ignored) {}
                           if (mapView != null) mapView.onDestroy();
                       }
-                      @Override protected void handleOnPause() { super.handleOnPause(); if (mapView != null) mapView.onPause(); }
-                      @Override protected void handleOnResume() { super.handleOnResume(); if (mapView != null) mapView.onResume(); }
+                      @Override protected void handleOnPause() { super.handleOnPause(); pauseNativeRadar(); if (mapView != null) mapView.onPause(); }
+                      @Override protected void handleOnResume() { super.handleOnResume(); resumeNativeRadar(); if (mapView != null) mapView.onResume(); }
                       // v1.1.9：地图点击回传（BD09），由 JS 侧换算 WGS84
                       private void emitMapClick(LatLng point) {
                           try {
@@ -1507,100 +1508,277 @@ jobs:
                           }
                       }
 
-                      /* v1.1.135：雷达盘 = 一张位图（同心环 + 十字线 + 渐变光束），
-                         用 Marker.setRotate 整张旋转；尺寸按当前缩放换算，线条清晰 */
-                      private com.baidu.mapapi.map.Marker radarMarker = null;
+                      /* v1.1.156：雷达盘 = 静态底盘（L1，不旋转）+ 旋转扫描层（L2，只旋转）两张位图。
+                         经典雷达观感：底盘含外环/光晕/内环/刻度/十字准线/中心点；扫描层为 64° 渐变尾迹 + 前缘亮线。
+                         尺寸按当前 zoom 换算，rpx<28 或 >512 时隐藏两层，只留围栏圆。 */
+                      private com.baidu.mapapi.map.Marker radarBaseMarker = null;
+                      private com.baidu.mapapi.map.Marker radarSweepMarker = null;
                       private android.os.Handler radarHandler = null;
                       private float radarAngle = 0f;
                       private LatLng radarCenter = null;
                       private int radarRadius = 200;
+                      private int radarRpx = 0;
+                      private int radarGeneration = 0;
+                      private boolean radarPaused = false;
+                      private Runnable radarTicker = null;
+                      private Runnable radarPendingRebuild = null;
+                      private Bitmap radarBaseBmp = null;
+                      private Bitmap radarSweepBmp = null;
+                      private com.baidu.mapapi.map.BaiduMap.OnMapStatusChangeListener radarStatusListener = null;
 
-                      private Bitmap buildRadarBitmap(int sizePx) {
+                      private float dpf(float v) {
+                          return v * getContext().getResources().getDisplayMetrics().density;
+                      }
+
+                      /* L1 静态底盘：外环 + 3dp/6dp 光晕 + 0.75R / 0.5R 内环 + 12 刻度 + 十字准线 + 中心点 */
+                      private Bitmap buildRadarBaseBitmap(int sizePx) {
                           int s = Math.max(64, sizePx);
                           Bitmap bmp = Bitmap.createBitmap(s, s, Bitmap.Config.ARGB_8888);
                           Canvas cv = new Canvas(bmp);
-                          float cx = s / 2f, cy = s / 2f, R = s / 2f - dp(2);
-
-                          android.graphics.Paint beam = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
-                          beam.setShader(new android.graphics.SweepGradient(cx, cy,
-                                  new int[]{0x00E60012, 0x22E60012, 0x8CE60012, 0x00E60012},
-                                  new float[]{0f, 0.72f, 0.985f, 1f}));
-                          cv.drawCircle(cx, cy, R, beam);
-
-                          android.graphics.Paint ring = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
-                          ring.setStyle(android.graphics.Paint.Style.STROKE);
-                          ring.setStrokeWidth(dp(3));
-                          ring.setColor(0xFFE60012);
-                          cv.drawCircle(cx, cy, R, ring);
-
-                          ring.setStrokeWidth(dp(1));
-                          ring.setColor(0x99E60012);
-                          cv.drawCircle(cx, cy, R * 0.72f, ring);
-                          cv.drawCircle(cx, cy, R * 0.45f, ring);
-
-                          android.graphics.Paint cross = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
-                          cross.setColor(0x66E60012);
-                          cross.setStrokeWidth(dp(1));
-                          cv.drawLine(cx, cy - R, cx, cy + R, cross);
-                          cv.drawLine(cx - R, cy, cx + R, cy, cross);
+                          float cx = s / 2f, cy = s / 2f, R = s / 2f - dp(6);
+                          if (R <= 1f) return bmp;
+                          android.graphics.Paint p = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+                          p.setStyle(android.graphics.Paint.Style.STROKE);
+                          p.setStrokeWidth(dpf(6f));
+                          p.setColor(0x21E60012);
+                          cv.drawCircle(cx, cy, R, p);
+                          p.setStrokeWidth(dpf(3f));
+                          p.setColor(0x33E60012);
+                          cv.drawCircle(cx, cy, R, p);
+                          p.setStrokeWidth(dpf(1.5f));
+                          p.setColor(0xCCE60012);
+                          cv.drawCircle(cx, cy, R, p);
+                          p.setStrokeWidth(dpf(1.25f));
+                          p.setColor(0x8CE60012);
+                          cv.drawCircle(cx, cy, R * 0.75f, p);
+                          p.setStrokeWidth(dpf(1f));
+                          p.setColor(0x66E60012);
+                          cv.drawCircle(cx, cy, R * 0.5f, p);
+                          p.setColor(0xB3E60012);
+                          for (int i = 0; i < 12; i++) {
+                              boolean major = i % 3 == 0;
+                              float r0 = R * (major ? 0.90f : 0.93f);
+                              float r1 = R * 0.995f;
+                              double rd = Math.toRadians(i * 30.0);
+                              float ca = (float) Math.cos(rd);
+                              float sa = (float) Math.sin(rd);
+                              p.setStrokeWidth(dpf(major ? 2f : 1.5f));
+                              cv.drawLine(cx + ca * r0, cy + sa * r0, cx + ca * r1, cy + sa * r1, p);
+                          }
+                          p.setStrokeWidth(dpf(1f));
+                          p.setColor(0x59E60012);
+                          cv.drawLine(cx + R * 0.10f, cy, cx + R * 0.97f, cy, p);
+                          cv.drawLine(cx - R * 0.10f, cy, cx - R * 0.97f, cy, p);
+                          cv.drawLine(cx, cy + R * 0.10f, cx, cy + R * 0.97f, p);
+                          cv.drawLine(cx, cy - R * 0.10f, cx, cy - R * 0.97f, p);
+                          p.setStyle(android.graphics.Paint.Style.FILL);
+                          p.setColor(0xABE60012);
+                          cv.drawCircle(cx, cy, Math.max(dp(2), 0.018f * R), p);
                           return bmp;
                       }
 
-                      private com.baidu.mapapi.map.BaiduMap.OnMapStatusChangeListener radarStatusListener = null;
-                      private int radarLastSize = 0;
-                      private Runnable radarPendingRebuild = null;
-
-                      private int radarSizeForZoom(LatLng c, int radiusM) {
-                          int sizePx = dp(260);
-                          try {
-                              float zoom = baiduMap.getMapStatus().zoom;
-                              double mpp = 156543.03392 * Math.cos(Math.toRadians(c.latitude)) / Math.pow(2.0, zoom);
-                              int rpx = (int) (radiusM / mpp);
-                              if (rpx > 20) sizePx = Math.min(1600, rpx * 2);
-                          } catch (Exception ignored) {}
-                          return sizePx;
+                      /* L2 扫描层：64° 尾迹 = 32 片 × 2°，前缘 alpha 120 按幂函数向尾端衰减到 >=4；
+                         前缘亮线 2dp + 6dp 外发光；顺时针旋转时尾迹落在逆时针侧（负角度区间）。 */
+                      private Bitmap buildRadarSweepBitmap(int sizePx) {
+                          int s = Math.max(64, sizePx);
+                          Bitmap bmp = Bitmap.createBitmap(s, s, Bitmap.Config.ARGB_8888);
+                          Canvas cv = new Canvas(bmp);
+                          float cx = s / 2f, cy = s / 2f, R = s / 2f - dp(6);
+                          if (R <= 1f) return bmp;
+                          android.graphics.RectF oval = new android.graphics.RectF(cx - R, cy - R, cx + R, cy + R);
+                          android.graphics.Paint p = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+                          p.setStyle(android.graphics.Paint.Style.FILL);
+                          for (int k = 0; k < 32; k++) {
+                              double fade = Math.pow(1.0 - k / 31.0, 2.2);
+                              int alpha = (int) (120.0 * fade);
+                              if (alpha < 4) alpha = 4;
+                              p.setColor((alpha << 24) | 0xE60012);
+                              android.graphics.Path sector = new android.graphics.Path();
+                              sector.addArc(oval, -(k + 1) * 2f, 2f);
+                              sector.lineTo(cx, cy);
+                              sector.close();
+                              cv.drawPath(sector, p);
+                          }
+                          android.graphics.Paint edge = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+                          edge.setStyle(android.graphics.Paint.Style.STROKE);
+                          edge.setStrokeWidth(dpf(6f));
+                          edge.setColor(0x33FF3B30);
+                          cv.drawLine(cx, cy, cx + R, cy, edge);
+                          edge.setStrokeWidth(dpf(2f));
+                          edge.setColor(0xD9FF3B30);
+                          cv.drawLine(cx, cy, cx + R, cy, edge);
+                          return bmp;
                       }
 
-                      /** 缩放结束后重建位图：120ms 去抖 + 后台线程绘制，避免卡顿 */
+                      /* 当前 zoom 下围栏半径对应的像素数（米/像素 = 156543.03392 * cos(lat) / 2^zoom） */
+                      private int radarRpxFor(LatLng c, int radiusM) {
+                          try {
+                              if (baiduMap == null || c == null) return 0;
+                              float zoom = baiduMap.getMapStatus().zoom;
+                              double mpp = 156543.03392 * Math.cos(Math.toRadians(c.latitude)) / Math.pow(2.0, zoom);
+                              if (mpp <= 0) return 0;
+                              return (int) Math.round(radiusM / mpp);
+                          } catch (Exception e) {
+                              return 0;
+                          }
+                      }
+
+                      private void hideRadarLayers() {
+                          if (radarBaseMarker != null) {
+                              try { radarBaseMarker.remove(); } catch (Exception ignored) {}
+                              radarBaseMarker = null;
+                          }
+                          if (radarSweepMarker != null) {
+                              try { radarSweepMarker.remove(); } catch (Exception ignored) {}
+                              radarSweepMarker = null;
+                          }
+                          radarRpx = 0;
+                          radarBaseBmp = null;
+                          radarSweepBmp = null;
+                      }
+
+                      /* 缩放结束后 150ms 去抖重建；|Δrpx|<3 时跳过 */
                       private void scheduleRadarRebuild() {
                           if (radarHandler == null || radarCenter == null) return;
                           if (radarPendingRebuild != null) radarHandler.removeCallbacks(radarPendingRebuild);
                           radarPendingRebuild = new Runnable() {
                               @Override public void run() {
-                                  final LatLng c = radarCenter;
-                                  final int radiusM = radarRadius;
-                                  if (c == null || baiduMap == null) return;
-                                  final int size = radarSizeForZoom(c, radiusM);
-                                  if (Math.abs(size - radarLastSize) < 10) return;
-                                  radarLastSize = size;
-                                  new Thread(new Runnable() {
-                                      @Override public void run() {
-                                          final Bitmap bmp = buildRadarBitmap(size);
-                                          if (bmp == null) return;
-                                          getActivity().runOnUiThread(new Runnable() {
-                                              @Override public void run() {
-                                                  try {
-                                                      if (radarMarker != null) {
-                                                          radarMarker.setIcon(BitmapDescriptorFactory.fromBitmap(bmp));
-                                                      }
-                                                  } catch (Exception ignored) {}
-                                              }
-                                          });
-                                      }
-                                  }).start();
+                                  rebuildRadarBitmaps();
                               }
                           };
-                          radarHandler.postDelayed(radarPendingRebuild, 120);
+                          radarHandler.postDelayed(radarPendingRebuild, 150);
+                      }
+
+                      private void rebuildRadarBitmaps() {
+                          if (baiduMap == null || radarCenter == null) return;
+                          int rpx = radarRpxFor(radarCenter, radarRadius);
+                          if (rpx < 28 || rpx > 512) {
+                              hideRadarLayers();
+                              return;
+                          }
+                          if (radarRpx > 0 && Math.abs(rpx - radarRpx) < 3) return;
+                          final int targetRpx = rpx;
+                          final int size = rpx * 2 + dp(6) * 2;
+                          final int gen = radarGeneration;
+                          new Thread(new Runnable() {
+                              @Override public void run() {
+                                  Bitmap base = null;
+                                  Bitmap sweep = null;
+                                  try {
+                                      base = buildRadarBaseBitmap(size);
+                                      sweep = buildRadarSweepBitmap(size);
+                                  } catch (Throwable t) {
+                                      Log.w(TAG, "radar bitmap build failed: " + t.getMessage());
+                                  }
+                                  if (base == null || sweep == null) return;
+                                  final Bitmap fb = base;
+                                  final Bitmap fs = sweep;
+                                  Activity act = getActivity();
+                                  if (act == null) return;
+                                  act.runOnUiThread(new Runnable() {
+                                      @Override public void run() {
+                                          applyRadarBitmaps(gen, targetRpx, fb, fs);
+                                      }
+                                  });
+                              }
+                          }).start();
+                      }
+
+                      /* UI 线程只创建/更新 Marker 图标，位图绘制全部在后台线程完成 */
+                      private void applyRadarBitmaps(int gen, int rpx, Bitmap base, Bitmap sweep) {
+                          if (gen != radarGeneration) return;
+                          if (baiduMap == null || radarCenter == null) return;
+                          try {
+                              if (radarBaseMarker == null) {
+                                  com.baidu.mapapi.map.MarkerOptions baseOpt = new com.baidu.mapapi.map.MarkerOptions()
+                                          .position(radarCenter)
+                                          .icon(BitmapDescriptorFactory.fromBitmap(base))
+                                          .anchor(0.5f, 0.5f)
+                                          .zIndex(-2)
+                                          .clickable(false);
+                                  radarBaseMarker = (com.baidu.mapapi.map.Marker) baiduMap.addOverlay(baseOpt);
+                              } else {
+                                  radarBaseMarker.setIcon(BitmapDescriptorFactory.fromBitmap(base));
+                              }
+                              if (radarSweepMarker == null) {
+                                  com.baidu.mapapi.map.MarkerOptions sweepOpt = new com.baidu.mapapi.map.MarkerOptions()
+                                          .position(radarCenter)
+                                          .icon(BitmapDescriptorFactory.fromBitmap(sweep))
+                                          .anchor(0.5f, 0.5f)
+                                          .zIndex(-1)
+                                          .clickable(false);
+                                  radarSweepMarker = (com.baidu.mapapi.map.Marker) baiduMap.addOverlay(sweepOpt);
+                              } else {
+                                  radarSweepMarker.setIcon(BitmapDescriptorFactory.fromBitmap(sweep));
+                              }
+                              radarBaseBmp = base;
+                              radarSweepBmp = sweep;
+                              radarRpx = rpx;
+                              if (radarTicker == null && !radarPaused) startRadarTicker();
+                          } catch (Throwable t) {
+                              Log.w(TAG, "radar apply failed: " + t.getMessage());
+                          }
+                      }
+
+                      private void startRadarTicker() {
+                          if (radarHandler == null) return;
+                          if (radarTicker != null) radarHandler.removeCallbacks(radarTicker);
+                          radarTicker = new Runnable() {
+                              @Override public void run() {
+                                  if (radarHandler == null) {
+                                      radarTicker = null;
+                                      return;
+                                  }
+                                  if (radarSweepMarker == null || radarPaused || getActivity() == null) {
+                                      radarHandler.postDelayed(this, 40);
+                                      return;
+                                  }
+                                  radarAngle = (radarAngle + 4.5f) % 360f;
+                                  try { radarSweepMarker.setRotate(radarAngle); } catch (Exception ignored) {}
+                                  radarHandler.postDelayed(this, 40);
+                              }
+                          };
+                          radarHandler.postDelayed(radarTicker, 40);
+                      }
+
+                      private void pauseNativeRadar() {
+                          radarPaused = true;
+                          radarTicker = null;
+                          if (radarHandler != null) radarHandler.removeCallbacksAndMessages(null);
+                      }
+
+                      private void resumeNativeRadar() {
+                          if (radarHandler == null || radarSweepMarker == null) return;
+                          radarPaused = false;
+                          startRadarTicker();
                       }
 
                       private void stopNativeRadar() {
-                          if (radarHandler != null) { radarHandler.removeCallbacksAndMessages(null); radarHandler = null; }
-                          if (radarMarker != null) { try { radarMarker.remove(); } catch (Exception ignored) {} radarMarker = null; }
+                          radarGeneration++;
+                          radarPaused = false;
+                          radarTicker = null;
+                          radarPendingRebuild = null;
+                          if (radarHandler != null) {
+                              radarHandler.removeCallbacksAndMessages(null);
+                              radarHandler = null;
+                          }
+                          if (radarBaseMarker != null) {
+                              try { radarBaseMarker.remove(); } catch (Exception ignored) {}
+                              radarBaseMarker = null;
+                          }
+                          if (radarSweepMarker != null) {
+                              try { radarSweepMarker.remove(); } catch (Exception ignored) {}
+                              radarSweepMarker = null;
+                          }
                           if (radarStatusListener != null && baiduMap != null) {
                               try { baiduMap.setOnMapStatusChangeListener(null); } catch (Exception ignored) {}
-                              radarStatusListener = null;
                           }
-                          radarLastSize = 0;
+                          radarStatusListener = null;
+                          radarBaseBmp = null;
+                          radarSweepBmp = null;
+                          radarCenter = null;
+                          radarRpx = 0;
+                          radarAngle = 0f;
                       }
 
                       private void startNativeRadar(LatLng center, int radius) {
@@ -1609,19 +1787,8 @@ jobs:
                               if (baiduMap == null || center == null) return;
                               radarCenter = center;
                               radarRadius = radius;
-
-                              int sizePx = radarSizeForZoom(center, radius);
-                              radarLastSize = sizePx;
-
-                              Bitmap bmp = buildRadarBitmap(sizePx);
-                              com.baidu.mapapi.map.MarkerOptions mo = new com.baidu.mapapi.map.MarkerOptions()
-                                      .position(center)
-                                      .icon(BitmapDescriptorFactory.fromBitmap(bmp))
-                                      .anchor(0.5f, 0.5f)
-                                      .clickable(false);
-                              radarMarker = (com.baidu.mapapi.map.Marker) baiduMap.addOverlay(mo);
-
                               radarAngle = 0f;
+                              radarPaused = false;
                               radarHandler = new android.os.Handler(android.os.Looper.getMainLooper());
                               radarStatusListener = new com.baidu.mapapi.map.BaiduMap.OnMapStatusChangeListener() {
                                   @Override public void onMapStatusChangeStart(com.baidu.mapapi.map.MapStatus s) {}
@@ -1632,16 +1799,11 @@ jobs:
                                   }
                               };
                               baiduMap.setOnMapStatusChangeListener(radarStatusListener);
-                              radarHandler.postDelayed(new Runnable() {
-                                  @Override public void run() {
-                                      if (radarHandler == null || radarMarker == null) return;
-                                      radarAngle = (radarAngle + 2.6f) % 360f;
-                                      try { radarMarker.setRotate(radarAngle); } catch (Exception ignored) {}
-                                      if (radarHandler != null) radarHandler.postDelayed(this, 50);
-                                  }
-                              }, 40);
-                          } catch (Exception e) {
-                              Log.w("BaiduMapPlugin", "radar failed: " + e.getMessage());
+                              int rpx = radarRpxFor(center, radius);
+                              if (rpx < 28 || rpx > 512) return;
+                              rebuildRadarBitmaps();
+                          } catch (Throwable t) {
+                              Log.w(TAG, "radar start failed: " + t.getMessage());
                           }
                       }
 
@@ -1696,6 +1858,7 @@ jobs:
                                       ViewGroup parent = (ViewGroup) mapContainer.getParent();
                                       if (parent != null) parent.removeView(mapContainer);
                                   }
+                                  stopNativeRadar();
                                   if (mapView != null) { mapView.onDestroy(); mapView = null; }
                                   baiduMap = null; mapContainer = null;
                                   JSObject result = new JSObject(); result.put("success", true); call.resolve(result);
