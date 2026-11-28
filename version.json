@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.163",
-  "versionCode": 346,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v346/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v346/worktime-release.apk",
-  "sha256": "07437db622f5627e7a6db36f03efa2ee854fc8ed6f970c22992fee3d43083aa8",
-  "notes": "v1.1.163 修卡顿：地图卡去 backdrop-filter、扇面 Marker 关闭点击拦截、刷新减半；修缩小后扇面不跟缩",
-  "publishedAt": "2026-11-28T15:28:31Z"
+  "versionName": "1.1.164",
+  "versionCode": 347,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v347/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v347/worktime-release.apk",
+  "sha256": "3bf7d8861eb115d5d6b703d4ae4d26d8534897ef83c2de3f99fad5ca31ee0909",
+  "notes": "v1.1.164 拖动地图后不再自动归位，📍 按钮恢复跟随并回到我的位置",
+  "publishedAt": "2026-11-28T15:38:17Z"
 }
