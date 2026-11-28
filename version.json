@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.174",
-  "versionCode": 357,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v357/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v357/worktime-release.apk",
-  "sha256": "d0a24518a15e521b0cdc2802eabe2418592db5816af4a21aa4505737d9149673",
-  "notes": "v1.1.174: 围栏尺寸随时跟住地图缩放，不再依赖手势事件",
-  "publishedAt": "2026-11-28T18:17:49Z"
+  "versionName": "1.1.175",
+  "versionCode": 358,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v358/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v358/worktime-release.apk",
+  "sha256": "e24277de7696735c973d477d7f52ad6d89567dd798365659d627fe32afe266b5",
+  "notes": "v1.1.175: 修「松手后惯性滑动时圈『啵』地吸住」",
+  "publishedAt": "2026-11-28T18:41:13Z"
 }
