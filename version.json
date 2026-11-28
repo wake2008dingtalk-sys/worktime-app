@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.156",
-  "versionCode": 338,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v338/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v338/worktime-release.apk",
-  "sha256": "fe722d5948ead988bc4cb5d7ce4c23d115e7453a5646f7a6664282c8cfd6fc00",
-  "notes": "v1.1.156 雷达：resumeNativeRadar 先复位 radarPaused（修 pause 早于 Marker 创建的边界）",
-  "publishedAt": "2026-11-28T13:38:31Z"
+  "versionName": "1.1.155",
+  "versionCode": 339,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v339/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v339/worktime-release.apk",
+  "sha256": "79de25766806e433b5c8ea4eeba1c21a9392e873fe627e09fbb51d4cd3d12d7e",
+  "notes": "v1.1.155 去掉十字线与最小内环",
+  "publishedAt": "2026-11-28T13:52:46Z"
 }
