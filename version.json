@@ -4,6 +4,6 @@
   "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v340/worktime-release.apk",
   "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v340/worktime-release.apk",
   "sha256": "f7560d8e919d3175d90d9702dc2f7116bb83bc87e59ecd237b0abb6e89dc7c49",
-  "notes": "v1.1.157 撤回外部 v1.1.156 的雷达重做，代码回到 v1.1.155（版本号跳 156 便于已装 156 的手机被�",
+  "notes": "v1.1.157 撤回外部 v1.1.156 的雷达重做，代码回到 v1.1.155",
   "publishedAt": "2026-11-28T13:56:23Z"
 }
