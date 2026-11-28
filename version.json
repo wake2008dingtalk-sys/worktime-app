@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.170",
-  "versionCode": 353,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v353/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v353/worktime-release.apk",
-  "sha256": "9ef7822673e67236ad4a801e2e7d8ff27564cb32cbe3ad740f5c00dff20386f9",
-  "notes": "v1.1.170 三件套与工作地址绑定：新增 anchorWorkLayer 唯一入口，改地址/改半径/微调/云同步/恢复后自动重绑",
-  "publishedAt": "2026-11-28T17:04:16Z"
+  "versionName": "1.1.171",
+  "versionCode": 354,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v354/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v354/worktime-release.apk",
+  "sha256": "ad032154363fd6f3c37989f651224430c146b8162cef2aa35120520f384a7d59",
+  "notes": "v1.1.171 扫描尾迹改到刃后方；三件套每帧跟随地图，松手不再重建位图",
+  "publishedAt": "2026-11-28T17:23:30Z"
 }
