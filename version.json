@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.162",
-  "versionCode": 345,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v345/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v345/worktime-release.apk",
-  "sha256": "77f539da6d12cc18c2486b1b9c86b2d770441f8c5e4dc3f9a504504bc6b4be62",
-  "notes": "v1.1.162 扇形改整块 canvas 位图（单 Marker 旋转），并修复改工作地址/围栏半径后扇面不跟随",
-  "publishedAt": "2026-11-28T15:12:12Z"
+  "versionName": "1.1.163",
+  "versionCode": 346,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v346/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v346/worktime-release.apk",
+  "sha256": "07437db622f5627e7a6db36f03efa2ee854fc8ed6f970c22992fee3d43083aa8",
+  "notes": "v1.1.163 修卡顿：地图卡去 backdrop-filter、扇面 Marker 关闭点击拦截、刷新减半；修缩小后扇面不跟缩",
+  "publishedAt": "2026-11-28T15:28:31Z"
 }
