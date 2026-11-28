@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.160",
-  "versionCode": 343,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v343/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v343/worktime-release.apk",
-  "sha256": "ee0d9e68179e338c2ff225e3d6160efb499f6a1082051770133211b7f8787df0",
-  "notes": "v1.1.160 去掉 0.75R 内圈，外圈改 2.0px 更明显",
-  "publishedAt": "2026-11-28T14:46:45Z"
+  "versionName": "1.1.161",
+  "versionCode": 344,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v344/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v344/worktime-release.apk",
+  "sha256": "73c4403d7883038248f216165ef878735dbb7390b7729c3a3d92c4f9770a0101",
+  "notes": "v1.1.161 性能修复：雷达分带合批（80 条→8 条）、手势期间暂停刷新、地图等启动动画结束再建",
+  "publishedAt": "2026-11-28T14:58:23Z"
 }
