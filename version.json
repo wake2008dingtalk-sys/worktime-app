@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.167",
-  "versionCode": 350,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v350/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v350/worktime-release.apk",
-  "sha256": "7d52419ef18530f209d6a2037322ab52066738de6f1c80af71dd9b51b4c8c11b",
-  "notes": "v1.1.167 扇形位移改 translate3d：拖动时不再重排重绘那张 480px 位图，纯合成器平移",
-  "publishedAt": "2026-11-28T16:06:02Z"
+  "versionName": "1.1.168",
+  "versionCode": 351,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v351/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v351/worktime-release.apk",
+  "sha256": "819841392049db54346fb0e27f8c9c34c387768166ea14489708b0fba21176ca",
+  "notes": "v1.1.168 围栏圈/扇面/工作点锁进同一图层：共用一个坐标原点，一次 translate3d 三者同时到位",
+  "publishedAt": "2026-11-28T16:22:04Z"
 }
