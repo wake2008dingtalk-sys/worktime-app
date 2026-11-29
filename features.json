@@ -580,6 +580,6 @@
     "storage": "—",
     "sync": false,
     "since": "1.1.198",
-    "desc": "version.json 改为三源竞速：ghfast 代理 raw（实测 0.78–1.00s）→ jsDelivr（1.02–1.56s）→ github.io 兜底，先回者胜；单源 4.5s AbortController 硬超时；启动检测 4s→900ms，从后台回前台（距上次 >90s）补查；自动检查失败后 15s/2min/10min 各补一次；并发守卫 + __wtUpd() 摊开命中源/耗时/次数/最后错误"
+    "desc": "version.json 改为三源竞速：ghfast 代理 raw（实测 0.78–1.00s，快且新鲜）→ github.io 官方（权威但慢）→ jsDelivr（仅兜底，对 @分支 有长缓存，v1.1.199 起它说「没新版」当失败处理）；单源 4.5s AbortController 硬超时；启动检测 4s→900ms，从后台回前台（距上次 >90s）补查；自动检查失败后 15s/2min/10min 各补一次；并发守卫 + __wtUpd() 摊开命中源/耗时/次数/最后错误"
   }
 ]
