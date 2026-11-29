@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.182",
-  "versionCode": 365,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v365/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v365/worktime-release.apk",
-  "sha256": "4a99e8e89e460bd28996bf86c922062b3176fe246dcb5b58c408b9ee184e0410",
-  "notes": "v1.1.182: 围栏层收回一棵树——圈改回 DOM 边框与三角/扇面同层，引擎画法降为默认关闭的开关",
-  "publishedAt": "2026-11-29T03:37:02Z"
+  "versionName": "1.1.183",
+  "versionCode": 366,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v366/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v366/worktime-release.apk",
+  "sha256": "85479abefb7e5be84381cbc250a2da99a1f89dea42151c352e3ac51cf4d2bd8c",
+  "notes": "v1.1.183: 缩放时补位置——圈心不再从工作地址上滑开再跳回",
+  "publishedAt": "2026-11-29T04:17:54Z"
 }
