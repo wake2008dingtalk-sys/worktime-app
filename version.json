@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.194",
-  "versionCode": 377,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v377/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v377/worktime-release.apk",
-  "sha256": "811e4c940c338080d0dc2124eb1d219a4e605ba62f0f0f6d0ca32c943015893e",
-  "notes": "v1.1.194: 修「点了修改保存，表格里还是没有数据」——录屏实证：弹窗是「编辑 2026-11-27 班次」（走账面班次那条路），toast 明说「同步 4 条记录」，但那一行仍是「—」＝保存成功、被假期口径整行遮",
-  "publishedAt": "2026-11-29T13:37:32Z"
+  "versionName": "1.1.195",
+  "versionCode": 378,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v378/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v378/worktime-release.apk",
+  "sha256": "bc4a88329ddb5c91b49910c8eea8455bf20032176f56dab8862c896e7c784b37",
+  "notes": "v1.1.195: 统计表「修改」不再和「班次编辑」联动 —— 用户原话「咋还和班次编辑联动上了」（47.0s 录屏）：点完统计表那行「修改」保存后，设置页「已修改的日期」凭空多出一条 2026-11-27 07:00/",
+  "publishedAt": "2026-11-29T14:07:16Z"
 }
