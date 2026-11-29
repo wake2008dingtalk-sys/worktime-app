@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.180",
-  "versionCode": 363,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v363/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v363/worktime-release.apk",
-  "sha256": "40e2bf0ec574a29d8be3bff8c7c4a3f87dfa15ab6a3d371a237f76aa5cdc7bdb",
-  "notes": "v1.1.180: 围栏圈交给地图引擎画（BMap.Circle 半径写米），DOM 圈退为运行时兜底",
-  "publishedAt": "2026-11-29T02:45:45Z"
+  "versionName": "1.1.181",
+  "versionCode": 364,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v364/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v364/worktime-release.apk",
+  "sha256": "19cd43e7c572b580b9a41d001803a0f65e246a2b936584427c538732022fa2a2",
+  "notes": "v1.1.181: 整圈拟合——按卡片尺寸自动降缩放 + 工作点摆到光学中心，圈顶不再被上沿切掉",
+  "publishedAt": "2026-11-29T03:22:12Z"
 }
