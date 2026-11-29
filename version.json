@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.191",
-  "versionCode": 374,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v374/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v374/worktime-release.apk",
-  "sha256": "e6866b9679d59f3fadaf9e4f72ee83a59e8f21c992ea302bc67badd7d98098d1",
-  "notes": "v1.1.191: 每一行都能修改，含无记录日——操作列不再被 hasSign 条件掉；空日子改走补录模式（复用 dmMakeRec/dmCfgFromTimes/dmSnapshot，来源 admin、跨夜落次日、账面",
-  "publishedAt": "2026-11-29T12:02:10Z"
+  "versionName": "1.1.192",
+  "versionCode": 375,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v375/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v375/worktime-release.apk",
+  "sha256": "bb9c79aa13d649ef19217dd58d9ef7624ddaca87894d1fdbabe0d872b59910f0",
+  "notes": "v1.1.192: 修假期日补录点保存没数据进去——① 补录写进去了但假期口径整行显示「—」且不计合计（1.1.104），按用户要求假期日补录时顺手取消该日假期标记（holSet().delete + holSaveTo",
+  "publishedAt": "2026-11-29T12:59:50Z"
 }
