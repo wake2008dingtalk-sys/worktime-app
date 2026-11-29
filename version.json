@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.195",
-  "versionCode": 379,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v379/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v379/worktime-release.apk",
-  "sha256": "cb9ae64838e78b6f2874a8e08d01d2d2536973b29991a1b25f0c11429b8ba4ca",
-  "notes": "v1.1.195 补漏：空白日「修改」＝补录，那条路也写 dayConfigMap.userEdited 却没打 src——不清点就会在明天换个入口复发（补录同样不是「改班次规则」，带 src:stats）；用例补两条守",
-  "publishedAt": "2026-11-29T14:09:04Z"
+  "versionName": "1.1.196",
+  "versionCode": 380,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v380/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v380/worktime-release.apk",
+  "sha256": "539b9c2c6e5ff22e335f6e4b899c98cb50873e4b5dbc53a9006727720ea5d92e",
+  "notes": "v1.1.196: 今日打卡记录没记录时不再留一排空表头 —— 用户 2026-11-29 第 4 张截图（52963）圈的就是这块：没有记录，却留着白底「来源/上班时间/下班时间/工时/收入/状态/操作」，下面一行「今",
+  "publishedAt": "2026-11-29T14:24:57Z"
 }
