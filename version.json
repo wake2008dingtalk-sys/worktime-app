@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.187",
-  "versionCode": 370,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v370/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v370/worktime-release.apk",
-  "sha256": "876bf261b6062462da7f20f26c675e503c9f9ab086686acf24f33ffa658c1580",
-  "notes": "v1.1.187: 修围栏整层消失——Logger 缺 info 导致 initBMapNow 中断（1.1.185 回归），补 info + 日志入 try + 锁定挪到绑定之后",
-  "publishedAt": "2026-11-29T05:19:02Z"
+  "versionName": "1.1.188",
+  "versionCode": 371,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v371/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v371/worktime-release.apk",
+  "sha256": "40c478aecee9be6b46107c88fe4074ed628a9b922ec3f8b63ca7c8686803fd81",
+  "notes": "v1.1.188: 围栏全自动——碰地图即放开拖动（不再需要先点按钮），停手 4 秒自动回中并钉住工作地点；回中保持当前缩放，📍 可立即回中；选点页期间暂停；新增 __wtAutoLock 观测 + test_v1189",
+  "publishedAt": "2026-11-29T06:25:23Z"
 }
