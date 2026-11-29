@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.188",
-  "versionCode": 371,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v371/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v371/worktime-release.apk",
-  "sha256": "40c478aecee9be6b46107c88fe4074ed628a9b922ec3f8b63ca7c8686803fd81",
-  "notes": "v1.1.188: 围栏全自动——碰地图即放开拖动（不再需要先点按钮），停手 4 秒自动回中并钉住工作地点；回中保持当前缩放，📍 可立即回中；选点页期间暂停；新增 __wtAutoLock 观测 + test_v1189",
-  "publishedAt": "2026-11-29T06:25:23Z"
+  "versionName": "1.1.189",
+  "versionCode": 372,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v372/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v372/worktime-release.apk",
+  "sha256": "4eafa45bf8906c29939fa7d1842867e4195fbb64f7f7c6f066fd5f57cbd3c9b1",
+  "notes": "v1.1.189: 假期当天不再排打卡通知——scheduleTimeReminders 只判了休息日、没判假期（1.1.105/1.1.106 同模式第三次），现加 isHolidayKey 短路 + 撤掉已排的 10",
+  "publishedAt": "2026-11-29T11:15:00Z"
 }
