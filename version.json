@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.184",
-  "versionCode": 367,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v367/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v367/worktime-release.apk",
-  "sha256": "265a7d6cd78e6f9f82a143b2cc79e24ce9c077d366dfe0bb33b60a02f835ed19",
-  "notes": "v1.1.184: 围栏位置改六条通道互相兜底（缩放/事件/巡检/退化/自证/窗口），顺带修 draw() 幂等守卫比错对象导致被推偏后永不纠回",
-  "publishedAt": "2026-11-29T04:42:12Z"
+  "versionName": "1.1.185",
+  "versionCode": 368,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v368/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v368/worktime-release.apk",
+  "sha256": "5ffcc78aeac4321926ef8b20071d7775dd84a04d2bb7daef22183ec62d10b9d3",
+  "notes": "v1.1.185: 围栏定死在工作地点——锁死视角（禁拖 + 缩放后回中，不改缩放级别），📍 改双态切换",
+  "publishedAt": "2026-11-29T05:00:34Z"
 }
