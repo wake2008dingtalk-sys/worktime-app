@@ -544,9 +544,9 @@
     "name": "逐日修改（含无记录日补录）",
     "entry": "stats-body",
     "impl": "saveBackfillDay",
-    "storage": "DB.records / DB.dayConfigMap",
+    "storage": "DB.records / DB.dayConfigMap / DB.holidays",
     "sync": true,
     "since": "1.1.191",
-    "desc": "统计表每一行都有「修改」；有记录的行改账面班次（实际打卡时刻不变），没记录的行进补录模式，按填的上下班时间补一组记录（来源管理补录，跨夜自动落次日）"
+    "desc": "统计表每一行都有「修改」；有记录的行改账面班次（实际打卡时刻不变），没记录的行进补录模式，按填的上下班时间补一组记录（来源管理补录，跨夜自动落次日）；v1.1.192：假期日补录会顺手取消这天的假期标记，该行立刻按正常出勤计入"
   }
 ]
