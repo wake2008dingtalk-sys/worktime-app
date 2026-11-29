@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.196",
-  "versionCode": 380,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v380/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v380/worktime-release.apk",
-  "sha256": "539b9c2c6e5ff22e335f6e4b899c98cb50873e4b5dbc53a9006727720ea5d92e",
-  "notes": "v1.1.196: 今日打卡记录没记录时不再留一排空表头 —— 用户 2026-11-29 第 4 张截图（52963）圈的就是这块：没有记录，却留着白底「来源/上班时间/下班时间/工时/收入/状态/操作」，下面一行「今",
-  "publishedAt": "2026-11-29T14:24:57Z"
+  "versionName": "1.1.197",
+  "versionCode": 381,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v381/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v381/worktime-release.apk",
+  "sha256": "88be585107ff6d7dfe413def6d98ad7de39fd5ca36234578fd0dd3684583c133",
+  "notes": "v1.1.197: 把「记录状态表示格式」按 1.1.106/1.1.107 定的口径补回来 —— ① 表头少一列「日期」：数据行 8 格、表头 7 列，整行右移一格，写着「状态」的那列下面是收入、真正的状态跑到「操作」",
+  "publishedAt": "2026-11-29T14:31:01Z"
 }
