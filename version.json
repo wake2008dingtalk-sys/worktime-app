@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.186",
-  "versionCode": 369,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v369/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v369/worktime-release.apk",
-  "sha256": "114f69ef31f39c047408f0e05b6170c3a11c46bea3fa9620cec84dada394e197",
-  "notes": "v1.1.186: 补 1.1.185 的连带场景——工作地点页选点要能拖地图，打开临时解锁、关掉恢复锁定",
-  "publishedAt": "2026-11-29T05:07:52Z"
+  "versionName": "1.1.187",
+  "versionCode": 370,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v370/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v370/worktime-release.apk",
+  "sha256": "876bf261b6062462da7f20f26c675e503c9f9ab086686acf24f33ffa658c1580",
+  "notes": "v1.1.187: 修围栏整层消失——Logger 缺 info 导致 initBMapNow 中断（1.1.185 回归），补 info + 日志入 try + 锁定挪到绑定之后",
+  "publishedAt": "2026-11-29T05:19:02Z"
 }
