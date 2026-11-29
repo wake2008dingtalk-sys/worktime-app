@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.189",
-  "versionCode": 372,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v372/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v372/worktime-release.apk",
-  "sha256": "4eafa45bf8906c29939fa7d1842867e4195fbb64f7f7c6f066fd5f57cbd3c9b1",
-  "notes": "v1.1.189: 假期当天不再排打卡通知——scheduleTimeReminders 只判了休息日、没判假期（1.1.105/1.1.106 同模式第三次），现加 isHolidayKey 短路 + 撤掉已排的 10",
-  "publishedAt": "2026-11-29T11:15:00Z"
+  "versionName": "1.1.190",
+  "versionCode": 373,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v373/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v373/worktime-release.apk",
+  "sha256": "3a6220095103ec5868ecdf426a30e5ffb12bf1b4fa7b10e4dc77f44bc1e78cb0",
+  "notes": "v1.1.190: 假期口径收口——checkFence 不再自动签到（不写记录、不改 lastSign、一天一提示 + holidayAutoSkipCount）；syncNativeSettings 的 autoCh",
+  "publishedAt": "2026-11-29T11:28:52Z"
 }
