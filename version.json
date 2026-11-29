@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.190",
-  "versionCode": 373,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v373/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v373/worktime-release.apk",
-  "sha256": "3a6220095103ec5868ecdf426a30e5ffb12bf1b4fa7b10e4dc77f44bc1e78cb0",
-  "notes": "v1.1.190: 假期口径收口——checkFence 不再自动签到（不写记录、不改 lastSign、一天一提示 + holidayAutoSkipCount）；syncNativeSettings 的 autoCh",
-  "publishedAt": "2026-11-29T11:28:52Z"
+  "versionName": "1.1.191",
+  "versionCode": 374,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v374/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v374/worktime-release.apk",
+  "sha256": "e6866b9679d59f3fadaf9e4f72ee83a59e8f21c992ea302bc67badd7d98098d1",
+  "notes": "v1.1.191: 每一行都能修改，含无记录日——操作列不再被 hasSign 条件掉；空日子改走补录模式（复用 dmMakeRec/dmCfgFromTimes/dmSnapshot，来源 admin、跨夜落次日、账面",
+  "publishedAt": "2026-11-29T12:02:10Z"
 }
