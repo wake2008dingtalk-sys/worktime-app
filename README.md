@@ -1,7 +1,7 @@
 # WorkTime · 个人工时打卡
 
 <!-- AUTO:VERSION -->
-> **当前版本 v1.1.183**（versionCode 366）· 构建于 2026-11-29
+> **当前版本 v1.1.184**（versionCode 367）· 构建于 2026-11-29
 <!-- /AUTO:VERSION -->
 
 
