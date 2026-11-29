@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.178",
-  "versionCode": 361,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v361/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v361/worktime-release.apk",
-  "sha256": "cbe86a530219cbf4dfe56474b5c0b93b0bd9492fd72d52cfa449565ddd478245",
-  "notes": "v1.1.178: 按《围栏图层-工程计划》执行 P0 图层体检 + P3 状态机 + P5 护栏",
-  "publishedAt": "2026-11-28T23:59:08Z"
+  "versionName": "1.1.179",
+  "versionCode": 362,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v362/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v362/worktime-release.apk",
+  "sha256": "f5eadc7ccb0a0820b6a9d3d033909d96392756069f54fa4b3d266c7c760b12da",
+  "notes": "v1.1.179: 换掉「每帧自己摆位置」——围栏层交给地图的位移树",
+  "publishedAt": "2026-11-29T01:59:28Z"
 }
