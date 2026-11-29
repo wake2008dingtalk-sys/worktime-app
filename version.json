@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.193",
-  "versionCode": 376,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v376/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v376/worktime-release.apk",
-  "sha256": "e861806485e4a49e0e359768f35460303282793a586990cb53acb0e8d6745b15",
-  "notes": "v1.1.193: 把补录「点了没反应」变成可自查——① 新增 bfNote()：成功/时间空/同一时刻/已有上班卡/造不出记录/写库失败/抛异常 七种结局各留一条痕（localStorage 只留 5 条，不进备份不上",
-  "publishedAt": "2026-11-29T13:10:44Z"
+  "versionName": "1.1.194",
+  "versionCode": 377,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v377/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v377/worktime-release.apk",
+  "sha256": "811e4c940c338080d0dc2124eb1d219a4e605ba62f0f0f6d0ca32c943015893e",
+  "notes": "v1.1.194: 修「点了修改保存，表格里还是没有数据」——录屏实证：弹窗是「编辑 2026-11-27 班次」（走账面班次那条路），toast 明说「同步 4 条记录」，但那一行仍是「—」＝保存成功、被假期口径整行遮",
+  "publishedAt": "2026-11-29T13:37:32Z"
 }
