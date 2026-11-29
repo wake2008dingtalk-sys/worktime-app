@@ -1,9 +1,9 @@
 {
   "versionName": "1.1.195",
-  "versionCode": 378,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v378/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v378/worktime-release.apk",
-  "sha256": "bc4a88329ddb5c91b49910c8eea8455bf20032176f56dab8862c896e7c784b37",
-  "notes": "v1.1.195: 统计表「修改」不再和「班次编辑」联动 —— 用户原话「咋还和班次编辑联动上了」（47.0s 录屏）：点完统计表那行「修改」保存后，设置页「已修改的日期」凭空多出一条 2026-11-27 07:00/",
-  "publishedAt": "2026-11-29T14:07:16Z"
+  "versionCode": 379,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v379/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v379/worktime-release.apk",
+  "sha256": "cb9ae64838e78b6f2874a8e08d01d2d2536973b29991a1b25f0c11429b8ba4ca",
+  "notes": "v1.1.195 补漏：空白日「修改」＝补录，那条路也写 dayConfigMap.userEdited 却没打 src——不清点就会在明天换个入口复发（补录同样不是「改班次规则」，带 src:stats）；用例补两条守",
+  "publishedAt": "2026-11-29T14:09:04Z"
 }
