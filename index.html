@@ -5919,10 +5919,12 @@ async function saveBackfillDay(dk) {
     const b = dmMakeRec(dk, "out", outHM, dayCfg, cross ? 1 : 0);
     if (!a || !b) { log.code = "BAD_REC"; log.msg = "时间造不出记录"; bfNote(log); toast("补录失败：时间解析不出记录", "bad", 6000); return; }
     DB.records.push(a); DB.records.push(b);
-    /* 账面班次一起写，保证「目标工时」与刚补的记录是同一套口径 */
+    /* 账面班次一起写，保证「目标工时」与刚补的记录是同一套口径。
+       v1.1.195：带 src:"stats"——补录是「补一条打卡记录」，不是「改班次规则」，
+       不能出现在设置页「已修改的日期」里（和统计表「修改」同一条口径）。 */
     DB.dayConfigMap = DB.dayConfigMap || {};
     DB.dayConfigMap[dk] = Object.assign({}, dayConfigOf(dk), {
-      start: inHM, end: outHM, userEdited: true, editedAt: Date.now()
+      start: inHM, end: outHM, userEdited: true, src: "stats", editedAt: Date.now()
     });
 
     /* v1.1.192：假期日补录 → 顺手取消这天的假期标记（用户点名要的）。
