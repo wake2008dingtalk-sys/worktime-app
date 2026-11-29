@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.192",
-  "versionCode": 375,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v375/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v375/worktime-release.apk",
-  "sha256": "bb9c79aa13d649ef19217dd58d9ef7624ddaca87894d1fdbabe0d872b59910f0",
-  "notes": "v1.1.192: 修假期日补录点保存没数据进去——① 补录写进去了但假期口径整行显示「—」且不计合计（1.1.104），按用户要求假期日补录时顺手取消该日假期标记（holSet().delete + holSaveTo",
-  "publishedAt": "2026-11-29T12:59:50Z"
+  "versionName": "1.1.193",
+  "versionCode": 376,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v376/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v376/worktime-release.apk",
+  "sha256": "e861806485e4a49e0e359768f35460303282793a586990cb53acb0e8d6745b15",
+  "notes": "v1.1.193: 把补录「点了没反应」变成可自查——① 新增 bfNote()：成功/时间空/同一时刻/已有上班卡/造不出记录/写库失败/抛异常 七种结局各留一条痕（localStorage 只留 5 条，不进备份不上",
+  "publishedAt": "2026-11-29T13:10:44Z"
 }
