@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.203",
-  "versionCode": 387,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v387/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v387/worktime-release.apk",
-  "sha256": "ddb341faa91473a5594436bda00165c53f465aa7b91079bf5b1e2363e97f3204",
-  "notes": "v1.1.203 CI发版后自动清理旧Release（保留60）",
-  "publishedAt": "2026-11-30T03:39:20Z"
+  "versionName": "1.1.204",
+  "versionCode": 388,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v388/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v388/worktime-release.apk",
+  "sha256": "b1ea33f842613fcced5dad92e223999efd4c4434d051c6dda3fa74cc9d74bac0",
+  "notes": "v1.1.204 出测试版（无功能改动，供真机验证）",
+  "publishedAt": "2026-11-30T04:09:17Z"
 }
