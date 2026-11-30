@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.200",
-  "versionCode": 384,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v384/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v384/worktime-release.apk",
-  "sha256": "c167014e99a059a2d6d191a54b002058d26e0db99b51de592a94259aa208174f",
-  "notes": "v1.1.200: 无功能改动，只升版本号（用户 2026-11-30「出一版，我测试一下」）——装 1.1.199 打开即可收到 1.1.200 的更新提示，用来实测检测→弹窗→下载→安装整条链路；顺带按「版本号别钉死",
-  "publishedAt": "2026-11-30T00:50:46Z"
+  "versionName": "1.1.201",
+  "versionCode": 385,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v385/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v385/worktime-release.apk",
+  "sha256": "3359d7a3bb01c60524c515931838a1490e4e8ad16b21f0ef26793fe7983341d6",
+  "notes": "v1.1.201: 更新提示「要等半天才来 / 冷启动看不见」的三处修复",
+  "publishedAt": "2026-11-30T01:24:13Z"
 }
