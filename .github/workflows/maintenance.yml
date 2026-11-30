@@ -3,7 +3,7 @@ name: Maintenance（链路体检 + 旧版清理）
 # 独立于发版流程：每天跑一次，确保「用户点更新能装上」始终成立
 on:
   schedule:
-    - cron: '0 1 * * *'      # UTC 01:00 = 北京时间 09:00
+    - cron: '0 0 * * *'      # UTC 00:00 = 北京时间 08:00
   workflow_dispatch:
 
 permissions:
