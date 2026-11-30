@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.199",
-  "versionCode": 383,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v383/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v383/worktime-release.apk",
-  "sha256": "024d8912bfe0addc113dc8666a210f46e2b77588b9bd7515e20e066af3d4d5b8",
-  "notes": "v1.1.199: 更新检测源顺序修正 —— 1.1.198 把 jsDelivr 排第二，但实测它把 @分支 内容缓存约 12 小时：v1.1.198 发布后它仍返回 1.1.197，会让用户永远看到「已是最新」（比慢",
-  "publishedAt": "2026-11-29T14:52:17Z"
+  "versionName": "1.1.200",
+  "versionCode": 384,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v384/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v384/worktime-release.apk",
+  "sha256": "c167014e99a059a2d6d191a54b002058d26e0db99b51de592a94259aa208174f",
+  "notes": "v1.1.200: 无功能改动，只升版本号（用户 2026-11-30「出一版，我测试一下」）——装 1.1.199 打开即可收到 1.1.200 的更新提示，用来实测检测→弹窗→下载→安装整条链路；顺带按「版本号别钉死",
+  "publishedAt": "2026-11-30T00:50:46Z"
 }
