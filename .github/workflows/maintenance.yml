@@ -1,0 +1,40 @@
+name: Maintenance（链路体检 + 旧版清理）
+
+# 独立于发版流程：每天跑一次，确保「用户点更新能装上」始终成立
+on:
+  schedule:
+    - cron: '0 1 * * *'      # UTC 01:00 = 北京时间 09:00
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: maintenance
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 更新链路体检
+        id: check
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/verify_chain.py
+
+      - name: 清理旧 Release（保留 60）
+        # 体检没过就不动 Release，避免在异常状态下继续改远端
+        if: success()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/prune_releases.py --repo "$GITHUB_REPOSITORY" --keep 60 --apply
+
+      - name: 汇总
+        if: always()
+        run: |
+          echo "### Maintenance 结果" >> $GITHUB_STEP_SUMMARY
+          echo "- 链路体检：${{ steps.check.outcome || '见上一步日志' }}" >> $GITHUB_STEP_SUMMARY
+          echo "- 旧版清理：保留最新 60 个，超过 70 个才触发" >> $GITHUB_STEP_SUMMARY
