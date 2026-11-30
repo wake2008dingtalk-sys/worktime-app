@@ -15,9 +15,9 @@
 
 | 项目 | 版本 | 说明 |
 |---|---|---|
-| APK | **v1.1.57** | versionCode 228 · 启动页 1080P 视频（首次 3.54s / 之后 2.5s） |
-| Service Worker | `worktime-v45` | 改动页面后必须同步 +1，否则老缓存不更新 |
-| 小程序 | **1.1.57** | 已上传，含「假期 N 天」显示 |
+| APK | **v1.1.204** | versionCode 388 · 启动页纯 CSS（首次 4.0s / 同日再启 0.55s） |
+| Service Worker | `worktime-v190` | 改动页面后必须同步 +1，否则老缓存不更新 |
+| 小程序 | **1.1.58** | 已上线（2026-11-30），含「假期 N 天」显示 |
 | 云函数 | `sync` / `updateSettings` / `updateRecord` / `clearRecords` | 见 `云函数补丁-可选/` |
 
 构建产物：GitHub Actions → artifact `worktime-release-signed` → `worktime-release.apk`（已签名）。
@@ -27,10 +27,8 @@
 ## 仓库结构
 
 ```
-index.html            单文件主体（页面 + 样式 + 逻辑，约 7000 行）
+index.html            单文件主体（页面 + 样式 + 逻辑，约 10577 行）
 sw.js                 Service Worker，CACHE_NAME 需随版本递增
-intro.mp4             启动页视频（1080×1920，3.3MB）
-intro-poster.jpg      启动页海报帧（同时以 base64 内联进 index.html 做零延迟兜底）
 city-bg.jpg           全 App 三维等距城市背景（110KB）
 icon-1024/512/192.png 应用图标（由 make_icon.py 程序化生成）
 make_icon.py          图标生成脚本（改颜色/指针角度改这里）
