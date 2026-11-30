@@ -2605,15 +2605,6 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      # v1.1.203：发版后自动清理旧 Release，保留最新 60 个（阈值 60+10 才触发）
-      - name: Prune old releases
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          python3 scripts/prune_releases.py --repo "$GITHUB_REPOSITORY" --keep 60 --apply
-
       # v1.1.74：写 version.json 到 gh-pages，供 APK 内检查更新
       - name: Publish version.json to gh-pages
         if: github.ref == 'refs/heads/main'
@@ -2668,3 +2659,14 @@ jobs:
           git add README.md
           git commit -m "chore: sync README version to v${VER} [skip ci]"
           git push
+
+      # v1.1.204：清理放到最后一步——version.json 先发布，用户能立即收到更新；
+      # 清理失败或耗时都不影响"能不能更新"，只影响磁盘占用
+      - name: Prune old releases
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        timeout-minutes: 20
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 scripts/prune_releases.py --repo "$GITHUB_REPOSITORY" --keep 60 --apply

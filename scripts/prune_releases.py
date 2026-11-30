@@ -81,8 +81,14 @@ def main():
             gh(['release', 'delete', r['tag_name'], '--repo', a.repo, '--cleanup-tag', '-y'])
             ok += 1
         except Exception as e:
-            fail += 1
-            print('删除失败 %s：%s' % (r['tag_name'], str(e)[:120]))
+            msg = str(e)
+            # 已被另一条流程删掉（维护工作流与发版流程可能同时跑）→ 视为成功
+            if 'not found' in msg.lower() or '404' in msg or 'Not Found' in msg:
+                print('已不存在，跳过 %s' % r['tag_name'])
+                ok += 1
+            else:
+                fail += 1
+                print('删除失败 %s：%s' % (r['tag_name'], msg[:120]))
 
     left = len(releases(a.repo))
     print('完成：成功 %d，失败 %d，剩余 %d 个' % (ok, fail, left))
