@@ -2605,6 +2605,15 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      # v1.1.203：发版后自动清理旧 Release，保留最新 60 个（阈值 60+10 才触发）
+      - name: Prune old releases
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 scripts/prune_releases.py --repo "$GITHUB_REPOSITORY" --keep 60 --apply
+
       # v1.1.74：写 version.json 到 gh-pages，供 APK 内检查更新
       - name: Publish version.json to gh-pages
         if: github.ref == 'refs/heads/main'
