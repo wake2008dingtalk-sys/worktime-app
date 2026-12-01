@@ -563,7 +563,7 @@ jobs:
                               try { scheduleAlarm(); } catch (Exception e) {}
                               super.onTaskRemoved(rootIntent);
                           }
-                          @Override public void onBind(Intent intent) { return null; }
+                          @Override public IBinder onBind(Intent intent) { return null; }
                         @Override public void onDestroy() {
                            super.onDestroy();
                            running = false;
