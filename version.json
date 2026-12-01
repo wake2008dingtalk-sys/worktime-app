@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.208",
-  "versionCode": 393,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v393/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v393/worktime-release.apk",
-  "sha256": "0f49a08bc1a5652485fb402ee0eb3e151d0d54d262d760fc7151ec3093f4240d",
-  "notes": "v1.1.208 壁纸自动调色：直方图测光+对比+饱和，强度可调，附守卫用例",
-  "publishedAt": "2026-12-01T14:12:35Z"
+  "versionName": "1.1.209",
+  "versionCode": 394,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v394/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v394/worktime-release.apk",
+  "sha256": "ec6120f48eae2547c0a1496eccaaa30218f2f067ec6d526c5b178342d603783f",
+  "notes": "v1.1.209 顶栏改版：图标换成应用图标、去掉副标题",
+  "publishedAt": "2026-12-01T14:42:38Z"
 }
