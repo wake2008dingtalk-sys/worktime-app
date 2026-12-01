@@ -335,6 +335,7 @@ jobs:
                           }
                           startPolling();
                           scheduleAlarm();
+                          scheduleShiftAlarm();
                           return START_STICKY;
                       }
                       private void startPolling() {
@@ -355,6 +356,10 @@ jobs:
                                 Log.i(TAG, "WakeLock reacquired for doCheck");
                             }
                             Log.i(TAG, "doCheck - requesting location");
+                            try {
+                                getSharedPreferences("worktime_prefs", MODE_PRIVATE).edit()
+                                        .putLong("last_check_at", System.currentTimeMillis()).apply();
+                            } catch (Exception e) {}
                             // 检查是否新的一天，如果是则重置签到状态
                            SharedPreferences sp = getSharedPreferences("worktime_prefs", MODE_PRIVATE);
                            long lastCheckDate = sp.getLong("last_check_date", 0);
@@ -478,7 +483,32 @@ jobs:
                           }
                           Log.e(TAG, "Failed to save record to SQLite after retries");
                       }
-                       private void scheduleAlarm() {
+                       private void scheduleShiftAlarm() {
+                              // v1.1.206：除了 60 秒轮询，再给「上班时刻」下一个 setAlarmClock。
+                              // AlarmClock 类型不受 Doze 限制，是后台签到最可靠的一道保险。
+                              try {
+                                  SharedPreferences sp = getSharedPreferences("worktime_prefs", MODE_PRIVATE);
+                                  if (sp.getBoolean("off_day", false)) return;
+                                  int startMin = sp.getInt("start_min_of_day", 540);
+                                  java.util.Calendar c = java.util.Calendar.getInstance();
+                                  c.set(java.util.Calendar.HOUR_OF_DAY, startMin / 60);
+                                  c.set(java.util.Calendar.MINUTE, startMin % 60);
+                                  c.set(java.util.Calendar.SECOND, 0);
+                                  c.set(java.util.Calendar.MILLISECOND, 0);
+                                  long trigger = c.getTimeInMillis() - 60 * 1000L;   // 提前 1 分钟
+                                  if (trigger <= System.currentTimeMillis()) trigger += 24 * 60 * 60 * 1000L;
+                                  AlarmManager am = (AlarmManager) getSystemService(Context.ALARM_SERVICE);
+                                  if (am == null) return;
+                                  Intent it = new Intent(this, AlarmReceiver.class);
+                                  PendingIntent pi = PendingIntent.getBroadcast(this, 100, it,
+                                          PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+                                  am.setAlarmClock(new AlarmManager.AlarmClockInfo(trigger, pi), pi);
+                                  Log.i(TAG, "Shift alarm scheduled at " + new java.util.Date(trigger));
+                              } catch (Exception e) {
+                                  Log.w(TAG, "scheduleShiftAlarm failed: " + e.getMessage());
+                              }
+                          }
+                          private void scheduleAlarm() {
                            AlarmManager am = (AlarmManager) getSystemService(Context.ALARM_SERVICE);
                            if (am == null) { Log.w(TAG, "AlarmManager unavailable, skip scheduling"); return; }
                            Intent intent = new Intent(this, AlarmReceiver.class);
@@ -526,7 +556,14 @@ jobs:
                                Log.e(TAG, "scheduleAlarm failed completely: " + e.getMessage());
                            }
                        }
-                        @Override public IBinder onBind(Intent intent) { return null; }
+                        @Override public void onTaskRemoved(Intent rootIntent) {
+                              // v1.1.206：用户从最近任务划掉时，系统会连服务一起收掉；
+                              // 这里先补一次闹钟，保证下一次硬唤醒还能把服务拉起来。
+                              Log.i(TAG, "onTaskRemoved, reschedule alarm");
+                              try { scheduleAlarm(); } catch (Exception e) {}
+                              super.onTaskRemoved(rootIntent);
+                          }
+                          @Override public void onBind(Intent intent) { return null; }
                         @Override public void onDestroy() {
                            super.onDestroy();
                            running = false;
@@ -956,6 +993,59 @@ jobs:
                           JSObject ret = new JSObject();
                           ret.put("granted", granted);
                           ret.put("opened", opened);
+                          call.resolve(ret);
+                      }
+
+                      @PluginMethod
+                      public void requestBatteryExemption(PluginCall call) {
+                          // v1.1.206：把 App 加入电池优化白名单，否则国产 ROM 会在息屏后冻结进程
+                          boolean ignoring = false;
+                          try {
+                              android.os.PowerManager pm = (android.os.PowerManager)
+                                      getContext().getSystemService(Context.POWER_SERVICE);
+                              ignoring = pm != null && pm.isIgnoringBatteryOptimizations(getContext().getPackageName());
+                              if (!ignoring) {
+                                  Intent it = new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS);
+                                  it.setData(Uri.parse("package:" + getContext().getPackageName()));
+                                  it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                                  getContext().startActivity(it);
+                              }
+                          } catch (Exception e) {
+                              Log.w("WorkTimePlugin", "requestBatteryExemption failed: " + e.getMessage());
+                          }
+                          JSObject ret = new JSObject();
+                          ret.put("ignoring", ignoring);
+                          call.resolve(ret);
+                      }
+
+                      @PluginMethod
+                      public void backgroundDiagnose(PluginCall call) {
+                          // v1.1.206：后台保活四要素一次性回传，供前端自检展示
+                          JSObject ret = new JSObject();
+                          boolean exact = true;
+                          if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
+                              android.app.AlarmManager am = (android.app.AlarmManager)
+                                      getContext().getSystemService(Context.ALARM_SERVICE);
+                              exact = am != null && am.canScheduleExactAlarms();
+                          }
+                          boolean ignoring = false;
+                          try {
+                              android.os.PowerManager pm = (android.os.PowerManager)
+                                      getContext().getSystemService(Context.POWER_SERVICE);
+                              ignoring = pm != null && pm.isIgnoringBatteryOptimizations(getContext().getPackageName());
+                          } catch (Exception e) {}
+                          boolean bgLoc = true;
+                          if (Build.VERSION.SDK_INT >= 29) {
+                              bgLoc = androidx.core.content.ContextCompat.checkSelfPermission(getContext(),
+                                      android.Manifest.permission.ACCESS_BACKGROUND_LOCATION) == PackageManager.PERMISSION_GRANTED;
+                          }
+                          SharedPreferences sp = getContext().getSharedPreferences("worktime_prefs", Context.MODE_PRIVATE);
+                          ret.put("exactAlarm", exact);
+                          ret.put("batteryUnrestricted", ignoring);
+                          ret.put("backgroundLocation", bgLoc);
+                          ret.put("serviceRunning", com.worktime.tracker.WorkTimeService.running);
+                          ret.put("lastCheckAt", sp.getLong("last_check_at", 0));
+                          ret.put("startMinOfDay", sp.getInt("start_min_of_day", 540));
                           call.resolve(ret);
                       }
 
