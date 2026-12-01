@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.207",
-  "versionCode": 392,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v392/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v392/worktime-release.apk",
-  "sha256": "2cb3d01b47fe5b59425b0761c86b87616361e119a56e7187f045b8ccbd8ea0ef",
-  "notes": "v1.1.207 自定义壁纸：上传照片自动压缩适配，可调模糊暗度填充",
-  "publishedAt": "2026-12-01T13:56:20Z"
+  "versionName": "1.1.208",
+  "versionCode": 393,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v393/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v393/worktime-release.apk",
+  "sha256": "0f49a08bc1a5652485fb402ee0eb3e151d0d54d262d760fc7151ec3093f4240d",
+  "notes": "v1.1.208 壁纸自动调色：直方图测光+对比+饱和，强度可调，附守卫用例",
+  "publishedAt": "2026-12-01T14:12:35Z"
 }
