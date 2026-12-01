@@ -592,5 +592,16 @@
   "sync": false,
   "since": "1.1.206",
   "desc": "精确闹钟/电池白名单/后台定位/前台服务四项自检，缺项会提示"
+ },
+ {
+  "id": "F55",
+  "group": "应用",
+  "name": "自定义壁纸",
+  "entry": "open-wallpaper",
+  "impl": "wpApply",
+  "storage": "wt_wallpaper",
+  "sync": false,
+  "since": "1.1.207",
+  "desc": "上传照片自动压缩适配，可调模糊/暗度/填充，亮图自动加深遮罩"
  }
 ]
