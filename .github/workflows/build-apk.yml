@@ -14,6 +14,27 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      # v1.1.210：版本号闸门——要发的版本必须严格大于线上，否则拒绝构建
+      - name: Version gate
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          python3 - <<'PYEOF'
+          import json, re, urllib.request
+          html = open('index.html', encoding='utf-8').read()
+          cur = re.search(r'var APP_VERSION = "([^"]+)"', html).group(1)
+          url = 'https://wake2008dingtalk-sys.github.io/worktime-app/version.json'
+          try:
+              onl = json.loads(urllib.request.urlopen(url, timeout=15).read())['versionName']
+          except Exception as e:
+              print('线上版本读取失败，跳过闸门：%s' % e)
+              raise SystemExit(0)
+          k = lambda v: tuple(int(x) for x in re.findall(r'\d+', v)[:3])
+          print('本地 %s / 线上 %s' % (cur, onl))
+          if k(cur) <= k(onl):
+              raise SystemExit('版本号 %s 不大于线上 %s，拒绝构建（换号再推）' % (cur, onl))
+          print('版本闸门通过')
+          PYEOF
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
