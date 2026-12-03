@@ -1071,6 +1071,24 @@ jobs:
                       }
 
                       @PluginMethod
+                      public void fontInfo(PluginCall call) {
+                          // v1.1.211：把系统字体族与 WebView 实际用的族回传，便于真机排查
+                          JSObject ret = new JSObject();
+                          ret.put("fontScale", getContext().getResources().getConfiguration().fontScale);
+                          String fam = "";
+                          if (android.os.Build.VERSION.SDK_INT >= 29) {
+                              try { fam = android.graphics.Typeface.getSystemFontFamilyName(); } catch (Exception e) {}
+                          }
+                          ret.put("systemFamily", fam == null ? "" : fam);
+                          try {
+                              if (getBridge() != null && getBridge().getWebView() != null) {
+                                  ret.put("webviewFamily", getBridge().getWebView().getSettings().getStandardFontFamily());
+                              }
+                          } catch (Exception e) {}
+                          call.resolve(ret);
+                      }
+
+                      @PluginMethod
                       public void openAppSettings(PluginCall call) {
                           // v108: 跳应用详情设置页（引导用户开「始终允许」定位/自启动/电池白名单）
                           Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
@@ -1871,7 +1889,18 @@ jobs:
                   '\n            if (zoom < 85) zoom = 85;'
                   '\n            if (zoom > 150) zoom = 150;'
                   '\n            if (getBridge() != null && getBridge().getWebView() != null) {'
-                  '\n                getBridge().getWebView().getSettings().setTextZoom(zoom);'
+                  '\n                android.webkit.WebView wv = getBridge().getWebView();'
+                  '\n                wv.getSettings().setTextZoom(zoom);'
+                  '\n                if (android.os.Build.VERSION.SDK_INT >= 29) {'
+                  '\n                    try {'
+                  '\n                        String fam = android.graphics.Typeface.getSystemFontFamilyName();'
+                  '\n                        if (fam != null && fam.length() > 0) {'
+                  '\n                            wv.getSettings().setStandardFontFamily(fam);'
+                  '\n                            wv.getSettings().setSansSerifFontFamily(fam);'
+                  '\n                            wv.getSettings().setSerifFontFamily(fam);'
+                  '\n                        }'
+                  '\n                    } catch (Exception e3) {}'
+                  '\n                }'
                   '\n            }'
                   '\n        } catch (Exception e) {}'
                   '\n    }'
