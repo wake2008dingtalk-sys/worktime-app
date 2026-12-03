@@ -1,9 +1,9 @@
 {
   "versionName": "1.1.209",
-  "versionCode": 394,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v394/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v394/worktime-release.apk",
-  "sha256": "ec6120f48eae2547c0a1496eccaaa30218f2f067ec6d526c5b178342d603783f",
-  "notes": "v1.1.209 顶栏改版：图标换成应用图标、去掉副标题",
-  "publishedAt": "2026-12-01T14:42:38Z"
+  "versionCode": 395,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v395/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v395/worktime-release.apk",
+  "sha256": "76f3fccb221a7010839f9ab717f79523d675712d3fc8842aa93f67dfdf9b22b5",
+  "notes": "v1.1.209 字体跟随系统：system-ui 字体栈 + textZoom 跟随 fontScale",
+  "publishedAt": "2026-12-03T12:15:01Z"
 }
