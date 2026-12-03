@@ -603,5 +603,16 @@
   "sync": false,
   "since": "1.1.207",
   "desc": "上传照片自动压缩适配，自动调色（曝光/对比/饱和）+ 强度可调，可调模糊/暗度/填充"
+ },
+ {
+  "id": "F56",
+  "group": "应用",
+  "name": "跟随系统字体",
+  "entry": "settings-page",
+  "impl": "applySystemFontScale",
+  "storage": "—",
+  "sync": false,
+  "since": "1.1.209",
+  "desc": "字体栈用 system-ui，并按系统字体缩放设置 WebView textZoom（85%–150%）"
  }
 ]

@@ -1840,6 +1840,42 @@ jobs:
                   'import com.getcapacitor.BridgeActivity;',
                   'import com.getcapacitor.BridgeActivity;\nimport com.worktime.tracker.WorkTimePlugin;'
               )
+          # v1.1.209：跟随系统字体大小（fontScale → WebView textZoom）
+          if 'applySystemFontScale' not in content:
+              helper = (
+                  '\n    private void applySystemFontScale() {'
+                  '\n        try {'
+                  '\n            float fs = getResources().getConfiguration().fontScale;'
+                  '\n            int zoom = Math.round(100 * fs);'
+                  '\n            if (zoom < 85) zoom = 85;'
+                  '\n            if (zoom > 150) zoom = 150;'
+                  '\n            if (getBridge() != null && getBridge().getWebView() != null) {'
+                  '\n                getBridge().getWebView().getSettings().setTextZoom(zoom);'
+                  '\n            }'
+                  '\n        } catch (Exception e) {}'
+                  '\n    }'
+                  '\n'
+                  '\n    @Override public void onConfigurationChanged(android.content.res.Configuration cfg) {'
+                  '\n        super.onConfigurationChanged(cfg);'
+                  '\n        applySystemFontScale();'
+                  '\n    }'
+              )
+              content = content.replace(
+                  'public class MainActivity extends BridgeActivity {',
+                  'public class MainActivity extends BridgeActivity {' + helper
+              )
+              content = content.replace(
+                  'registerPlugin(WorkTimePlugin.class);',
+                  'registerPlugin(WorkTimePlugin.class);\n        applySystemFontScale();'
+              )
+              # 页面加载完再套一次，避免 WebView 初始化时读不到
+              content = content.replace(
+                  'super.onCreate(savedInstanceState);',
+                  'super.onCreate(savedInstanceState);\n        new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(new Runnable() {\n            public void run() { applySystemFontScale(); }\n        }, 1200);'
+              )
+          else:
+              print('SystemFontScale already present')
+
           if 'registerPlugin(WorkTimePlugin.class)' not in content:
               content = content.replace(
                   'super.onCreate(savedInstanceState);',
