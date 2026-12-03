@@ -1075,11 +1075,7 @@ jobs:
                           // v1.1.211：把系统字体族与 WebView 实际用的族回传，便于真机排查
                           JSObject ret = new JSObject();
                           ret.put("fontScale", getContext().getResources().getConfiguration().fontScale);
-                          String fam = "";
-                          if (android.os.Build.VERSION.SDK_INT >= 29) {
-                              try { fam = android.graphics.Typeface.getSystemFontFamilyName(); } catch (Exception e) {}
-                          }
-                          ret.put("systemFamily", fam == null ? "" : fam);
+                          ret.put("systemFamily", "");
                           try {
                               if (getBridge() != null && getBridge().getWebView() != null) {
                                   ret.put("webviewFamily", getBridge().getWebView().getSettings().getStandardFontFamily());
@@ -1891,16 +1887,6 @@ jobs:
                   '\n            if (getBridge() != null && getBridge().getWebView() != null) {'
                   '\n                android.webkit.WebView wv = getBridge().getWebView();'
                   '\n                wv.getSettings().setTextZoom(zoom);'
-                  '\n                if (android.os.Build.VERSION.SDK_INT >= 29) {'
-                  '\n                    try {'
-                  '\n                        String fam = android.graphics.Typeface.getSystemFontFamilyName();'
-                  '\n                        if (fam != null && fam.length() > 0) {'
-                  '\n                            wv.getSettings().setStandardFontFamily(fam);'
-                  '\n                            wv.getSettings().setSansSerifFontFamily(fam);'
-                  '\n                            wv.getSettings().setSerifFontFamily(fam);'
-                  '\n                        }'
-                  '\n                    } catch (Exception e3) {}'
-                  '\n                }'
                   '\n            }'
                   '\n        } catch (Exception e) {}'
                   '\n    }'
