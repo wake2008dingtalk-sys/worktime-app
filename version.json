@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.210",
-  "versionCode": 396,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v396/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v396/worktime-release.apk",
-  "sha256": "5a28fdf9d692afb10b3e0df0b690537c2450b7d7a69152147db6c11b49196990",
-  "notes": "v1.1.210 修正版本号重复：1.1.209 已被顶栏改版占用；新增发版前版本闸门",
-  "publishedAt": "2026-12-03T12:26:39Z"
+  "versionName": "1.1.211",
+  "versionCode": 398,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v398/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v398/worktime-release.apk",
+  "sha256": "116af259106b1f07ca6f88c1ff4082fa0e62d6d20559b08ea734859bc11d50be",
+  "notes": "fix: 去掉不兼容的 getSystemFontFamilyName，改为纯 sans-serif 跟随系统",
+  "publishedAt": "2026-12-03T12:40:47Z"
 }
