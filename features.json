@@ -614,5 +614,16 @@
   "sync": false,
   "since": "1.1.209",
   "desc": "字体栈用 system-ui，并按系统字体缩放设置 WebView textZoom（85%–150%）"
+ },
+ {
+  "id": "F57",
+  "group": "应用",
+  "name": "字体样式",
+  "entry": "open-font",
+  "impl": "fontApply",
+  "storage": "wt_font",
+  "sync": false,
+  "since": "1.1.212",
+  "desc": "系统默认/宋体/等宽三选，可上传 ttf/otf 自定义字体（IndexedDB 存储）"
  }
 ]
