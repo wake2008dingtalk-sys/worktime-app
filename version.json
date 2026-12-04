@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.215",
-  "versionCode": 402,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v402/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v402/worktime-release.apk",
-  "sha256": "00a02e641777cc2d808c975cbccfae6ec4e7e5d2576b660909885fb93ab22bc5",
-  "notes": "v1.1.215 修底部导航被卡片裁剪（移出 body 末尾）+ 导航事件委托 + 浅色下设置标签与统计表可读",
-  "publishedAt": "2026-12-04T16:28:30Z"
+  "versionName": "1.1.216",
+  "versionCode": 403,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v403/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v403/worktime-release.apk",
+  "sha256": "450859f1d2d3f0bd287b76d9336f884f153aa21a82f394d47229247a1ba35b5a",
+  "notes": "v1.1.216 地址条文字对比度、toast 上移避让导航、地图 logo 底色",
+  "publishedAt": "2026-12-04T17:09:04Z"
 }
