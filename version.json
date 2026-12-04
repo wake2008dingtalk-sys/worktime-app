@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.217",
-  "versionCode": 404,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v404/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v404/worktime-release.apk",
-  "sha256": "e1559e47849a4a78b3273db31ee2b01e943fc6989e88c71863fed05ed13dfb22",
-  "notes": "v1.1.217 设置页按预览重排：实底浅色、分组标题可见、行内白卡、改动即存",
-  "publishedAt": "2026-12-04T23:05:14Z"
+  "versionName": "1.1.218",
+  "versionCode": 405,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v405/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v405/worktime-release.apk",
+  "sha256": "178be0c05495b138b530edf0d79bbedfa646b8b0bd466784b5c7e7839907a602",
+  "notes": "v1.1.218 统计页排版：月份汇总纵向排布、表格横向可滚、日历翻页加大",
+  "publishedAt": "2026-12-04T23:15:18Z"
 }
