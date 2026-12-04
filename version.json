@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.213",
-  "versionCode": 400,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v400/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v400/worktime-release.apk",
-  "sha256": "2836b39d77aecf7ea954b2cded14f7264a45266f0244e32aa4c756d97b170ccc",
-  "notes": "v1.1.213 底部导航四视图 + 浅色主题默认（深色可选）+ 记录/统计独立页",
-  "publishedAt": "2026-12-04T15:22:22Z"
+  "versionName": "1.1.214",
+  "versionCode": 401,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v401/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v401/worktime-release.apk",
+  "sha256": "b4fa93c048f78aa9c610b30b0e46663ae1c9869b5e250734ccc58021a85aa474",
+  "notes": "v1.1.214 浅色视觉还原：白卡、白控件、浅背景、地图收高",
+  "publishedAt": "2026-12-04T15:35:49Z"
 }
