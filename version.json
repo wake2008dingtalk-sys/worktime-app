@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.214",
-  "versionCode": 401,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v401/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v401/worktime-release.apk",
-  "sha256": "b4fa93c048f78aa9c610b30b0e46663ae1c9869b5e250734ccc58021a85aa474",
-  "notes": "v1.1.214 浅色视觉还原：白卡、白控件、浅背景、地图收高",
-  "publishedAt": "2026-12-04T15:35:49Z"
+  "versionName": "1.1.215",
+  "versionCode": 402,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v402/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v402/worktime-release.apk",
+  "sha256": "00a02e641777cc2d808c975cbccfae6ec4e7e5d2576b660909885fb93ab22bc5",
+  "notes": "v1.1.215 修底部导航被卡片裁剪（移出 body 末尾）+ 导航事件委托 + 浅色下设置标签与统计表可读",
+  "publishedAt": "2026-12-04T16:28:30Z"
 }
