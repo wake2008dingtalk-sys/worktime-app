@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.224",
-  "versionCode": 411,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v411/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v411/worktime-release.apk",
-  "sha256": "fc300c88ed273ea9b41ecc90a5c413ef9e313832b58ea7ac5bc23e4ea5867ba1",
-  "notes": "v1.1.224 重写统计月份块：单层白卡、独立合计条、五列、行点击进入修改",
-  "publishedAt": "2026-12-05T14:59:53Z"
+  "versionName": "1.1.225",
+  "versionCode": 412,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v412/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v412/worktime-release.apk",
+  "sha256": "328468458fe300a973f685ae0fb14f83db80a58d17d3235600069bf6b30a4d7d",
+  "notes": "v1.1.225 地图工具栏收成三键（图层/路况/定位），去掉加减只留手势",
+  "publishedAt": "2026-12-05T15:22:32Z"
 }
