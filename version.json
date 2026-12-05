@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.221",
-  "versionCode": 408,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v408/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v408/worktime-release.apk",
-  "sha256": "da9818d7056baf82bc768a8f9b87d94e7c081be1faf0b9cd78c7b695344ae8f2",
-  "notes": "v1.1.221 跨月自动恢复默认：清理上月班次覆盖，记录快照不受影响",
-  "publishedAt": "2026-12-05T12:46:05Z"
+  "versionName": "1.1.222",
+  "versionCode": 409,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v409/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v409/worktime-release.apk",
+  "sha256": "07649034f2b666556a6a7b1be269ffa8001dd1015045cce258696ee305e6c77a",
+  "notes": "v1.1.222 本月按自然月取日；统计表头与合计行浅色适配；表格列宽与隐藏目标列",
+  "publishedAt": "2026-12-05T14:28:35Z"
 }
