@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.225",
-  "versionCode": 412,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v412/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v412/worktime-release.apk",
-  "sha256": "328468458fe300a973f685ae0fb14f83db80a58d17d3235600069bf6b30a4d7d",
-  "notes": "v1.1.225 地图工具栏收成三键（图层/路况/定位），去掉加减只留手势",
-  "publishedAt": "2026-12-05T15:22:32Z"
+  "versionName": "1.1.226",
+  "versionCode": 413,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v413/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v413/worktime-release.apk",
+  "sha256": "fb7b9669a2256f5d41b840bb16a493915e6af2ffbeac3b7ec34a91acc1db5613",
+  "notes": "v1.1.226 恢复「标假期」入口常驻，点它自动切到日历模式",
+  "publishedAt": "2026-12-05T15:45:20Z"
 }
