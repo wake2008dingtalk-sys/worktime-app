@@ -15,8 +15,8 @@
 
 | 项目 | 版本 | 说明 |
 |---|---|---|
-| APK | **v1.1.204** | versionCode 388 · 启动页纯 CSS（首次 4.0s / 同日再启 0.55s） |
-| Service Worker | `worktime-v190` | 改动页面后必须同步 +1，否则老缓存不更新 |
+| APK | **v1.1.218** | versionCode 405 · 统计页排版重排（月份汇总纵向、表格横向可滚、日历翻页加大） |
+| Service Worker | `worktime-v204` | 改动页面后必须同步 +1，否则老缓存不更新 |
 | 小程序 | **1.1.58** | 已上线（2026-11-30），含「假期 N 天」显示 |
 | 云函数 | `sync` / `updateSettings` / `updateRecord` / `clearRecords` | 见 `云函数补丁-可选/` |
 

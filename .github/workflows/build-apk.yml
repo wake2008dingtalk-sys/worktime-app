@@ -2836,15 +2836,23 @@ jobs:
         run: |
           VER=$(grep -oE 'var APP_VERSION = "[^"]+"' index.html | head -1 | sed 's/.*"\(.*\)"/\1/')
           VC=$(grep -o 'versionCode [0-9]*' android/app/build.gradle | head -1 | grep -o '[0-9]*' || echo "")
+          CACHE=$(grep -oE "const CACHE_NAME = '[^']+'" sw.js | head -1 | sed "s/.*'\(.*\)'/\1/")
           [ -z "$VER" ] && echo "未读到版本，跳过" && exit 0
-          python3 - "$VER" "$VC" <<'PYEOF'
+          python3 - "$VER" "$VC" "$CACHE" <<'PYEOF'
           import re, sys, datetime
-          ver, vc = sys.argv[1], sys.argv[2]
+          ver, vc, cache = sys.argv[1], sys.argv[2], sys.argv[3]
           txt = open('README.md', encoding='utf-8').read()
           stamp = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).strftime('%Y-%m-%d')
           line = f"> **当前版本 v{ver}**（versionCode {vc}）· 构建于 {stamp}"
           new = re.sub(r'<!-- AUTO:VERSION -->.*?<!-- /AUTO:VERSION -->',
                        '<!-- AUTO:VERSION -->\n' + line + '\n<!-- /AUTO:VERSION -->', txt, flags=re.S)
+          # 2026-12-05：版本表里 APK / Service Worker 两行原来靠手改，从 1.1.204 起一路没跟上
+          # （体检「版本号三元一致」就是被这两行拖红的），这里一并由机器人同步
+          if vc:
+              new = re.sub(r'\|\s*APK\s*\|\s*\*\*v[0-9.]+\*\*\s*\|\s*versionCode \d+',
+                           f'| APK | **v{ver}** | versionCode {vc}', new)
+          if cache:
+              new = re.sub(r"(\|\s*Service Worker\s*\|\s*`)[^`]+(`)", lambda m: m.group(1) + cache + m.group(2), new)
           if new != txt:
               open('README.md', 'w', encoding='utf-8').write(new)
               print('README 已更新:', line)
