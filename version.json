@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.219",
-  "versionCode": 406,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v406/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v406/worktime-release.apk",
-  "sha256": "cb450843010b7e2cf4690d04d6c0deb411c046701c9467ca64751a06f50c93ea",
-  "notes": "v1.1.219 写链路空 catch 补出口",
-  "publishedAt": "2026-12-05T02:59:01Z"
+  "versionName": "1.1.220",
+  "versionCode": 407,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v407/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v407/worktime-release.apk",
+  "sha256": "ae37ef166a46bfc94d29acd32665ace8d19d5a28312f368061f88997aaa7f0cf",
+  "notes": "v1.1.220 已修改的日期只列本月：跨月自动隐藏，改动数据保留",
+  "publishedAt": "2026-12-05T12:27:34Z"
 }
