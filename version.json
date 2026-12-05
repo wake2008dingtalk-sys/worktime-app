@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.226",
-  "versionCode": 413,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v413/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v413/worktime-release.apk",
-  "sha256": "fb7b9669a2256f5d41b840bb16a493915e6af2ffbeac3b7ec34a91acc1db5613",
-  "notes": "v1.1.226 恢复「标假期」入口常驻，点它自动切到日历模式",
-  "publishedAt": "2026-12-05T15:45:20Z"
+  "versionName": "1.1.227",
+  "versionCode": 414,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v414/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v414/worktime-release.apk",
+  "sha256": "b64d046b3999b0c1e82008e4816a0ea8a66e85a014c77f6bd311088c3a6fafb7",
+  "notes": "v1.1.227 统计页增加「已标假期」清单，逐条可取消标记",
+  "publishedAt": "2026-12-05T15:58:17Z"
 }
