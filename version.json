@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.222",
-  "versionCode": 409,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v409/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v409/worktime-release.apk",
-  "sha256": "07649034f2b666556a6a7b1be269ffa8001dd1015045cce258696ee305e6c77a",
-  "notes": "v1.1.222 本月按自然月取日；统计表头与合计行浅色适配；表格列宽与隐藏目标列",
-  "publishedAt": "2026-12-05T14:28:35Z"
+  "versionName": "1.1.223",
+  "versionCode": 410,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v410/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v410/worktime-release.apk",
+  "sha256": "5a7ef9db885d50eecf9becbbd4fbb33a582087473b1caaf0c2089ea2574421d8",
+  "notes": "v1.1.223 统计表去灰框、去掉目标列、合计行对齐、月份标签加粗",
+  "publishedAt": "2026-12-05T14:43:56Z"
 }
