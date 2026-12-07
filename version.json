@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.229",
-  "versionCode": 416,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v416/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v416/worktime-release.apk",
-  "sha256": "b25fb57b31227ad2c2d312d56713aee271a0f6b4d478e4bc2430052e5b45d7f7",
-  "notes": "v1.1.229 假期跨月只隐藏不删除，DB.holidays 原样保留，历史数字不变",
-  "publishedAt": "2026-12-05T16:16:41Z"
+  "versionName": "1.1.230",
+  "versionCode": 417,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v417/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v417/worktime-release.apk",
+  "sha256": "81d69da8744f519a3222737e4558a26cd9f6e6bf127b2948ade7ae65172862c4",
+  "notes": "v1.1.230 已标假期计数只算本月，跨月后不再显示「已标 N 天」",
+  "publishedAt": "2026-12-07T16:00:06Z"
 }
