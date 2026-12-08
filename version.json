@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.243",
-  "versionCode": 430,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v430/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v430/worktime-release.apk",
-  "sha256": "f44f9c2af501032e7589949975b7d980ccb9e39b537b4f08871ef588a8da9acd",
-  "notes": "v1.1.243 特殊日期班次默认跟随顶部默认时间，手改后不再覆盖",
-  "publishedAt": "2026-12-08T16:08:13Z"
+  "versionName": "1.1.244",
+  "versionCode": 431,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v431/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v431/worktime-release.apk",
+  "sha256": "a70b4a362de3869940e6c59d1018d1635342517b7fdbf60b40e146f3a15c74a7",
+  "notes": "v1.1.244 旧版特殊日期数据视为未手改，跟随顶部默认时间（不再锁死 09:00/18:00）",
+  "publishedAt": "2026-12-08T16:19:59Z"
 }
