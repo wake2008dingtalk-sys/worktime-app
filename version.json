@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.231",
-  "versionCode": 418,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v418/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v418/worktime-release.apk",
-  "sha256": "d570dd63ff360c63a5e52c5a17c7805b639463980ded688d385cca051453fad0",
-  "notes": "v1.1.231 标假期只载入本月；保存按月份合并，上月标记不再被误删",
-  "publishedAt": "2026-12-08T03:06:11Z"
+  "versionName": "1.1.232",
+  "versionCode": 419,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v419/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v419/worktime-release.apk",
+  "sha256": "c79dba3f060e8025c836abbb1f3505ed49a3663be8a86b8f7cbebb5266117e30",
+  "notes": "v1.1.232 浅色主题下恢复自定义壁纸（--wp 回退逻辑）",
+  "publishedAt": "2026-12-08T03:33:57Z"
 }
