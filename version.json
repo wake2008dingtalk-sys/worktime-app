@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.238",
-  "versionCode": 425,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v425/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v425/worktime-release.apk",
-  "sha256": "c08f3ea857b06fbc2cfc68b8ba6e4b67febb8d6cf273a7e68934a6145e251976",
-  "notes": "v1.1.238 批量补录：改用勾选「使用设置里的班次规则」，勾上即逐日按规则取时间",
-  "publishedAt": "2026-12-08T14:54:10Z"
+  "versionName": "1.1.239",
+  "versionCode": 426,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v426/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v426/worktime-release.apk",
+  "sha256": "d0bd94cf5fdad0eb934bc775ed4b218fc7b9b90c7ac2da003127cf8a0dc260b0",
+  "notes": "v1.1.239 批量补录新增第三种「自定义规则」：按周几独立设置，仅本次生效，不写设置",
+  "publishedAt": "2026-12-08T15:06:03Z"
 }
