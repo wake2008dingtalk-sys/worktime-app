@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.236",
-  "versionCode": 423,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v423/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v423/worktime-release.apk",
-  "sha256": "b53c7974d3572cf5eeaf348c0467d40cd396382feb07bb3a06ada87b46d1d472",
-  "notes": "v1.1.236 批量补录：新增跳过假期/不含未来/补录类型，规则收进可折叠高级面板",
-  "publishedAt": "2026-12-08T14:27:08Z"
+  "versionName": "1.1.237",
+  "versionCode": 424,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v424/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v424/worktime-release.apk",
+  "sha256": "d0a9ab03e73e30c8e1b7b4df20408b737c8c1d387ff91232f3b63d8d39b1b300",
+  "notes": "v1.1.237 批量补录新增「时间来源」：可按当天班次规则（周期/单独设置）逐日取时间",
+  "publishedAt": "2026-12-08T14:44:31Z"
 }
