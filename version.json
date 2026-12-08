@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.234",
-  "versionCode": 421,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v421/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v421/worktime-release.apk",
-  "sha256": "9f7f23e5069ed8f718bd86fb14cf97ad040f51197616a629e18faeea43b33b9b",
-  "notes": "v1.1.234 定位：同精度保留较早点；仅 ≤50m 才移动蓝点，差定位不再甩动",
-  "publishedAt": "2026-12-08T04:00:08Z"
+  "versionName": "1.1.235",
+  "versionCode": 422,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v422/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v422/worktime-release.apk",
+  "sha256": "3e9a2277a57c3e71f71f37ef74f3e6460d95f75e1d12404d75b3720db5cb56f9",
+  "notes": "v1.1.235 回退定位改动：恢复 1.1.232 的采样与绘制行为",
+  "publishedAt": "2026-12-08T04:10:36Z"
 }
