@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.241",
-  "versionCode": 428,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v428/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v428/worktime-release.apk",
-  "sha256": "591f730c11383760810fd969163478af21b86c34a824f41ab2cf696e9f08c626",
-  "notes": "v1.1.241 自定义规则模式：顶部上班/下班作为默认时间，周几未勾「单独」则沿用",
-  "publishedAt": "2026-12-08T15:40:22Z"
+  "versionName": "1.1.242",
+  "versionCode": 429,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v429/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v429/worktime-release.apk",
+  "sha256": "bd8fa6074c54a3d527ca19221091702e970bdfba72a0612b3876fc0f0e7af693",
+  "notes": "v1.1.242 未勾「单独」的周几直接显示顶部默认时间，顶部改动联动",
+  "publishedAt": "2026-12-08T15:56:00Z"
 }
