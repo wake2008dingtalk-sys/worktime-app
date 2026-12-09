@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.245",
-  "versionCode": 432,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v432/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v432/worktime-release.apk",
-  "sha256": "20ee23a5d02fd07b87060cc81d3d60b8426ca9cc54b8c09b0924864246931fcc",
-  "notes": "v1.1.245 地图可折叠：右上角按钮收起为 56px 条，展开时重算围栏与工作点",
-  "publishedAt": "2026-12-09T09:28:09Z"
+  "versionName": "1.1.246",
+  "versionCode": 433,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v433/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v433/worktime-release.apk",
+  "sha256": "66abc11cb8ebff7d716f8b945be3c4f880004a98a6cd868fa93b822bc2cf8b62",
+  "notes": "v1.1.246 地图默认折叠（无历史状态时收起），用户展开后记住",
+  "publishedAt": "2026-12-09T10:08:36Z"
 }
