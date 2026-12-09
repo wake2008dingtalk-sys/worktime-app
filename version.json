@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.246",
-  "versionCode": 433,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v433/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v433/worktime-release.apk",
-  "sha256": "66abc11cb8ebff7d716f8b945be3c4f880004a98a6cd868fa93b822bc2cf8b62",
-  "notes": "v1.1.246 地图默认折叠（无历史状态时收起），用户展开后记住",
-  "publishedAt": "2026-12-09T10:08:36Z"
+  "versionName": "1.1.247",
+  "versionCode": 434,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v434/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v434/worktime-release.apk",
+  "sha256": "7cfe7e6e7123ba2b97f032409d7810fbd885dc496628c9239e5807b9b6b66490",
+  "notes": "v1.1.247 统计表格改月份条(A)+全部月份折叠(C)：跨月显示胶囊与折叠，单月常显指示",
+  "publishedAt": "2026-12-09T13:12:04Z"
 }
