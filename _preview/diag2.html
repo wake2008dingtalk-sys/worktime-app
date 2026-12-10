@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8">
+<style>body{margin:0;font:12px/1.5 monospace;background:#fff}iframe{width:360px;height:640px;border:0}
+#out{padding:6px;white-space:pre-wrap}</style>
+<div id="out">loading…</div>
+<iframe id="f" src="../index.html?v=diag254"></iframe>
+<script>
+setTimeout(function(){
+  var f=document.getElementById('f'), d=f.contentDocument, w=f.contentWindow;
+  var lines=[];
+  try{ d.querySelector('[data-tab="settings"]').click(); }catch(e){ lines.push('click err '+e.message); }
+  setTimeout(function(){
+    lines.push('doc.scrollWidth='+d.documentElement.scrollWidth+' client='+d.documentElement.clientWidth);
+    var bad=[];
+    d.querySelectorAll('body *').forEach(function(el){
+      if(el.scrollWidth > el.clientWidth+4 && el.clientWidth>0 && el.clientWidth<900){
+        bad.push((el.id?'#'+el.id:(el.className||el.tagName).toString().split(' ')[0])+' sw='+el.scrollWidth+' cw='+el.clientWidth);
+      }
+    });
+    lines=lines.concat(bad.slice(0,12));
+    document.getElementById('out').textContent=lines.join('\n');
+  },700);
+},1600);
+</script>

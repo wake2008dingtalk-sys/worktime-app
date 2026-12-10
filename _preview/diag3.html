@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf-8">
+<style>body{margin:0;font:14px/1.6 monospace;background:#fff;padding:10px}iframe{display:none}</style>
+<div id="out">loading…</div>
+<iframe id="f" src="../index.html?v=diag3"></iframe>
+<script>
+setTimeout(function(){
+  var d=document.getElementById('f').contentDocument;
+  var lines=[];
+  try{ d.querySelector('[data-tab="settings"]').click(); }catch(e){ lines.push('click err '+e.message); }
+  setTimeout(function(){
+    lines.push('doc.sw='+d.documentElement.scrollWidth+' / cw='+d.documentElement.clientWidth);
+    var bad=[];
+    Array.prototype.forEach.call(d.querySelectorAll('body *'), function(el){
+      if(el.scrollWidth > el.clientWidth+4 && el.clientWidth>0 && el.clientWidth<900){
+        bad.push((el.id?'#'+el.id:(el.className||el.tagName).toString().split(' ')[0])+' '+el.scrollWidth+'/'+el.clientWidth);
+      }
+    });
+    lines=lines.concat(bad.slice(0,10));
+    document.getElementById('out').textContent=lines.join('\n');
+  },800);
+},1500);
+</script>
