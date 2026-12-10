@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.249",
-  "versionCode": 436,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v436/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v436/worktime-release.apk",
-  "sha256": "ee8ed98cf1a5c6d0d47f726dbfc5925b2b8fb08a414a28266c957df3b9d3b1d5",
-  "notes": "v1.1.249 回退 1.1.248 的横向滑动改动，恢复 1.1.247 表格布局",
-  "publishedAt": "2026-12-10T15:09:25Z"
+  "versionName": "1.1.250",
+  "versionCode": 437,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v437/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v437/worktime-release.apk",
+  "sha256": "57043b02f5fb24a8f1fea52bff1208d807ece9bbad1659183af13ecc00c66567",
+  "notes": "v1.1.250 设置页行布局改为可换行：说明文字独占一行，不再被裁切、不用横向滑",
+  "publishedAt": "2026-12-10T15:28:23Z"
 }
