@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.248",
-  "versionCode": 435,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v435/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v435/worktime-release.apk",
-  "sha256": "fbe83aceeda8f9f313107b3c37422f2c7e7c03a56db461da68f3fa96a9602f72",
-  "notes": "v1.1.248 全面去掉横向滑动：表格固定布局按容器重排，月份条换行，操作按钮竖排",
-  "publishedAt": "2026-12-10T14:57:33Z"
+  "versionName": "1.1.249",
+  "versionCode": 436,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v436/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v436/worktime-release.apk",
+  "sha256": "ee8ed98cf1a5c6d0d47f726dbfc5925b2b8fb08a414a28266c957df3b9d3b1d5",
+  "notes": "v1.1.249 回退 1.1.248 的横向滑动改动，恢复 1.1.247 表格布局",
+  "publishedAt": "2026-12-10T15:09:25Z"
 }
