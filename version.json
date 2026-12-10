@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.253",
-  "versionCode": 440,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v440/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v440/worktime-release.apk",
-  "sha256": "a77e925047ba41559f4d63bd5e9890d814b1139a27e9fe01b20873ba14c8dfe0",
-  "notes": "v1.1.253 全站禁止横向滑动：设置行改为折行，表格纵向滚动横向隐藏、按宽度重排；同步改写 v1.1.40 滚动守卫",
-  "publishedAt": "2026-12-10T16:07:12Z"
+  "versionName": "1.1.254",
+  "versionCode": 441,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v441/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v441/worktime-release.apk",
+  "sha256": "952db3f0cb19fe66296c7458e90aa12051607adcdba0e8868673665b1f764655",
+  "notes": "v1.1.254 页面级滚动容器只允许纵向（overflow:auto 在未声明轴上默认可横向滚，导致整页左右拖）",
+  "publishedAt": "2026-12-10T16:20:22Z"
 }
