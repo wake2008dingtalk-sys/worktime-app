@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.251",
-  "versionCode": 438,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v438/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v438/worktime-release.apk",
-  "sha256": "492273a3ff575133b8a369161260a039290c599c417f567f9fd62bf3a40a4ced",
-  "notes": "v1.1.251 撤销整页折行：只把 5 个带长说明的设置行改两行式，其他行恢复原样",
-  "publishedAt": "2026-12-10T15:41:43Z"
+  "versionName": "1.1.252",
+  "versionCode": 439,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v439/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v439/worktime-release.apk",
+  "sha256": "6d1eeabd0bc12d665ba29ffad635d3190ce56bd5845081928748d295275da3ec",
+  "notes": "v1.1.252 其余带长说明的设置行全部改两行式（共 14 行），总数据管理选择行同步",
+  "publishedAt": "2026-12-10T15:54:46Z"
 }
