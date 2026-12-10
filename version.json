@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.250",
-  "versionCode": 437,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v437/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v437/worktime-release.apk",
-  "sha256": "57043b02f5fb24a8f1fea52bff1208d807ece9bbad1659183af13ecc00c66567",
-  "notes": "v1.1.250 设置页行布局改为可换行：说明文字独占一行，不再被裁切、不用横向滑",
-  "publishedAt": "2026-12-10T15:28:23Z"
+  "versionName": "1.1.251",
+  "versionCode": 438,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v438/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v438/worktime-release.apk",
+  "sha256": "492273a3ff575133b8a369161260a039290c599c417f567f9fd62bf3a40a4ced",
+  "notes": "v1.1.251 撤销整页折行：只把 5 个带长说明的设置行改两行式，其他行恢复原样",
+  "publishedAt": "2026-12-10T15:41:43Z"
 }
