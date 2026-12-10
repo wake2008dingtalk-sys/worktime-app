@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8">
+<style>html,body{margin:0;background:#0b0b0b}iframe{border:0;display:block;margin:0 auto}</style>
+<iframe id="f" src="../index.html?v=set250" width="360" height="820"></iframe>
+<script>
+setTimeout(function(){
+  try{
+    var d=document.getElementById('f').contentDocument;
+    var b=d.querySelector('[data-tab="settings"]');
+    if(b) b.click();
+    var h=d.querySelector('#set-hours-display'); if(h){}
+  }catch(e){document.title='ERR '+e.message;}
+},1500);
+</script>
