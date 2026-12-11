@@ -1882,8 +1882,8 @@ jobs:
                   '\n        try {'
                   '\n            float fs = getResources().getConfiguration().fontScale;'
                   '\n            int zoom = Math.round(100 * fs);'
-                  '\n            if (zoom < 85) zoom = 85;'
-                  '\n            if (zoom > 150) zoom = 150;'
+                  '\n            if (zoom < 80) zoom = 80;'
+                  '\n            if (zoom > 200) zoom = 200;'
                   '\n            if (getBridge() != null && getBridge().getWebView() != null) {'
                   '\n                android.webkit.WebView wv = getBridge().getWebView();'
                   '\n                wv.getSettings().setTextZoom(zoom);'
@@ -1959,6 +1959,21 @@ jobs:
               print('Added services')
           else:
               print('Services already present')
+
+          # 9.5 v1.1.255：configChanges 加 fontScale/density
+          #     不加的话，改系统字体大小会重建 Activity；加上后走 onConfigurationChanged，
+          #     applySystemFontScale() 立即执行，用户滑动字体滑块就能看到变化（不用等 1.2s）。
+          try:
+              m = re.sub(
+                  r'(<activity\b[^>]*?android:configChanges=")([^"]*)(")',
+                  lambda mo: mo.group(1) + (
+                      mo.group(2) if 'fontScale' in mo.group(2)
+                      else '|'.join([x for x in mo.group(2).split('|') if x] + ['fontScale', 'density'])
+                  ) + mo.group(3),
+                  m, count=1)
+              print('manifest configChanges += fontScale/density')
+          except Exception as e:
+              print('configChanges patch skipped: %s' % e)
 
           # 10. T1.1 上架合规：关闭应用数据备份，并生成 Android 12+ 备份排除规则
           def _set_manifest_attr(text, attr, value):
