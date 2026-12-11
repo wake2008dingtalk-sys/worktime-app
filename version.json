@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.254",
-  "versionCode": 441,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v441/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v441/worktime-release.apk",
-  "sha256": "952db3f0cb19fe66296c7458e90aa12051607adcdba0e8868673665b1f764655",
-  "notes": "v1.1.254 页面级滚动容器只允许纵向（overflow:auto 在未声明轴上默认可横向滚，导致整页左右拖）",
-  "publishedAt": "2026-12-10T16:20:22Z"
+  "versionName": "1.1.255",
+  "versionCode": 442,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v442/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v442/worktime-release.apk",
+  "sha256": "3ee7de5e75f4ebb6ae44e3432faac1b2aec9dabf2b22a969ad31c089efde2c59",
+  "notes": "v1.1.255 字体跟随系统：textZoom 上限 150→200，configChanges 加 fontScale/density 使其即时生效",
+  "publishedAt": "2026-12-11T15:46:59Z"
 }
