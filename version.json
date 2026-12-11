@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.255",
-  "versionCode": 442,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v442/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v442/worktime-release.apk",
-  "sha256": "3ee7de5e75f4ebb6ae44e3432faac1b2aec9dabf2b22a969ad31c089efde2c59",
-  "notes": "v1.1.255 字体跟随系统：textZoom 上限 150→200，configChanges 加 fontScale/density 使其即时生效",
-  "publishedAt": "2026-12-11T15:46:59Z"
+  "versionName": "1.1.256",
+  "versionCode": 443,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v443/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v443/worktime-release.apk",
+  "sha256": "77a8389fe7ef7274c22228dfcf8805cccd6fb28327067340815b9a3b658e6eff",
+  "notes": "v1.1.256 今日打卡记录改两行式列表：日期/来源/状态一行，班次/工时/收入一行，操作收进 ⋯",
+  "publishedAt": "2026-12-11T16:06:49Z"
 }
