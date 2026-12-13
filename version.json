@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.257",
-  "versionCode": 444,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v444/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v444/worktime-release.apk",
-  "sha256": "56ad8ec448c310277b87ff8d7c94032f3d1e1ed2457d5ab8dcca9c6c20b4298c",
-  "notes": "v1.1.257 修 ⋯ 展开即收：touch 与 click 双发导致开→关，加 400ms 去重",
-  "publishedAt": "2026-12-13T04:43:32Z"
+  "versionName": "1.1.258",
+  "versionCode": 445,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v445/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v445/worktime-release.apk",
+  "sha256": "a34b1e7d3547b2d1bd15f366751280b1bb5c4619a3ba66c4e2c980a3adfac0d2",
+  "notes": "v1.1.258 定位状态条文字改黑色（壁纸上发灰看不清）",
+  "publishedAt": "2026-12-13T07:53:23Z"
 }
