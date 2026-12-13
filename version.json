@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.258",
-  "versionCode": 445,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v445/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v445/worktime-release.apk",
-  "sha256": "a34b1e7d3547b2d1bd15f366751280b1bb5c4619a3ba66c4e2c980a3adfac0d2",
-  "notes": "v1.1.258 定位状态条文字改黑色（壁纸上发灰看不清）",
-  "publishedAt": "2026-12-13T07:53:23Z"
+  "versionName": "1.1.259",
+  "versionCode": 446,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v446/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v446/worktime-release.apk",
+  "sha256": "c21acc8c4fa9c866e56cd694749640858fe2e9e34b6af46d90c1450e45971fdc",
+  "notes": "v1.1.259 定位状态条字色自适应：采样壁纸亮度，浅壁纸黑字、深壁纸白字",
+  "publishedAt": "2026-12-13T08:02:32Z"
 }
