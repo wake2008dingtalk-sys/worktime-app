@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.260",
-  "versionCode": 448,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v448/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v448/worktime-release.apk",
-  "sha256": "dd4b575c4e7dac4d3ea3a4a58ada7ff70e2ce05b25ae31f8327e14e275600eee",
-  "notes": "ci: build-ios 改用 macos-13 runner",
-  "publishedAt": "2026-12-16T03:18:20Z"
+  "versionName": "1.1.261",
+  "versionCode": 449,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v449/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v449/worktime-release.apk",
+  "sha256": "c78ef291f4c003d67ebe971d4dc2533b8543c08d4c8356e22ec99ace03badbdf",
+  "notes": "v1.1.261 修复应用内更新下载失败：镜像 ghfast.top 失效改用 gh-proxy.com；更新说明跳过 ci/chore 提交（1.1.260 说明曾显示成 CI 提交）",
+  "publishedAt": "2026-12-16T10:50:36Z"
 }
