@@ -1,9 +1,9 @@
 {
   "versionName": "1.1.260",
-  "versionCode": 447,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v447/worktime-release.apk",
-  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v447/worktime-release.apk",
-  "sha256": "5dff6f6f833838ec65b5bc870d83de7728204a9393ddb4e45cb5b15cef4d9e98",
-  "notes": "v1.1.260 新增 iOS 版：Capacitor iOS 工程 + Swift WorkTimePlugin（定位/本地通知/JSON 存储）+ macOS CI 模拟器构建；JS 侧按 ios 分支跳过应用内更新",
-  "publishedAt": "2026-12-16T03:16:45Z"
+  "versionCode": 448,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v448/worktime-release.apk",
+  "apkMirror": "https://ghfast.top/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v448/worktime-release.apk",
+  "sha256": "dd4b575c4e7dac4d3ea3a4a58ada7ff70e2ce05b25ae31f8327e14e275600eee",
+  "notes": "ci: build-ios 改用 macos-13 runner",
+  "publishedAt": "2026-12-16T03:18:20Z"
 }
