@@ -13,6 +13,8 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 30
 
       # v1.1.210：版本号闸门——要发的版本必须严格大于线上，否则拒绝构建
       - name: Version gate
@@ -2829,7 +2831,8 @@ jobs:
           VC=$(grep -o 'versionCode [0-9]*' android/app/build.gradle | head -1 | grep -o '[0-9]*' || echo "")
           [ -z "$VER" ] && echo "未读到版本，跳过" && exit 0
           # 按「字符」截断而不是字节：head -c 会切出半个汉字，version.json 变成非法 UTF-8
-          NOTES=$(git log -1 --pretty=%s | tr -d '"' | python3 -c 'import sys; print(sys.stdin.read().strip()[:110])')
+          # 更新说明取「最近一条真正的功能提交」，跳过 ci/chore/docs/test 这类流水线提交流水
+          NOTES=$(git log -40 --pretty=%s | grep -viE '^(ci|chore|docs?|test|merge|fix:? ci)[:(（ ]' | head -1 | tr -d '"' | python3 -c 'import sys; print((sys.stdin.read().strip() or "常规更新")[:110])')
           SHA=$(awk '{print $1}' release/worktime-release.apk.sha256 2>/dev/null || echo "")
           TMP=$(mktemp -d)
           cd "$TMP"
@@ -2837,7 +2840,7 @@ jobs:
           git remote add origin "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.git"
           git fetch -q --depth=1 origin gh-pages
           git checkout -q -b gh-pages FETCH_HEAD
-          printf '{\n  "versionName": "%s",\n  "versionCode": %s,\n  "apk": "https://github.com/%s/releases/download/v%s/worktime-release.apk",\n  "apkMirror": "https://ghfast.top/https://github.com/%s/releases/download/v%s/worktime-release.apk",\n  "sha256": "%s",\n  "notes": "%s",\n  "publishedAt": "%s"\n}\n' \
+          printf '{\n  "versionName": "%s",\n  "versionCode": %s,\n  "apk": "https://github.com/%s/releases/download/v%s/worktime-release.apk",\n  "apkMirror": "https://gh-proxy.com/https://github.com/%s/releases/download/v%s/worktime-release.apk",\n  "sha256": "%s",\n  "notes": "%s",\n  "publishedAt": "%s"\n}\n' \
             "$VER" "${VC:-0}" "${{ github.repository }}" "${VC}" "${{ github.repository }}" "${VC}" "$SHA" "$NOTES" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > version.json
           cat version.json
           git add version.json
