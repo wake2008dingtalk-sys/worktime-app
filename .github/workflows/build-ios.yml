@@ -71,7 +71,7 @@ jobs:
             target = proj.targets.find { |t| t.name == "App" }
             group = proj.main_group.find_subpath("App", true)
             unless group.files.any? { |f| f.path == "WorkTimePlugin.swift" }
-              ref = group.new_reference("App/WorkTimePlugin.swift")
+              ref = group.new_reference("WorkTimePlugin.swift")
               target.add_file_references([ref])
               proj.save
               puts "added WorkTimePlugin.swift"
@@ -82,9 +82,15 @@ jobs:
 
       - name: Build for simulator (no signing)
         run: |
+          set -o pipefail
           xcodebuild -workspace ios/App/App.xcworkspace \
             -scheme App -configuration Debug \
             -sdk iphonesimulator \
             -destination 'generic/platform=iOS Simulator' \
             CODE_SIGNING_ALLOWED=NO \
-            build | tail -40
+            build > /tmp/ios-build.log 2>&1 || {
+              grep -nE "error:|BUILD FAILED" /tmp/ios-build.log | head -30
+              tail -30 /tmp/ios-build.log
+              exit 1
+            }
+          grep -E "BUILD SUCCEEDED|CompileSwift" /tmp/ios-build.log | tail -8
