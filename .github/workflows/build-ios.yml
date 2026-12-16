@@ -88,9 +88,18 @@ jobs:
             -sdk iphonesimulator \
             -destination 'generic/platform=iOS Simulator' \
             CODE_SIGNING_ALLOWED=NO \
+            -derivedDataPath build/ios \
             build > /tmp/ios-build.log 2>&1 || {
               grep -nE "error:|BUILD FAILED" /tmp/ios-build.log | head -30
               tail -30 /tmp/ios-build.log
               exit 1
             }
           grep -E "BUILD SUCCEEDED|CompileSwift" /tmp/ios-build.log | tail -8
+          ls -lh build/ios/Build/Products/Debug-iphonesimulator/App.app/App
+
+      - name: Upload simulator app artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: WorkTime-ios-simulator-app
+          path: build/ios/Build/Products/Debug-iphonesimulator/App.app
+          if-no-files-found: error
