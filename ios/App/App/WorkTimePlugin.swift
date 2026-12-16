@@ -88,6 +88,14 @@ public class WorkTimePlugin: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDeleg
         call.resolve(["running": defaults.bool(forKey: kService)])
     }
 
+    /// iOS 13 兼容：authorizationStatus 静态方法/实例属性都是 iOS 14+，低版本走旧 API
+    private func authStatus() -> CLAuthorizationStatus {
+        if #available(iOS 14.0, *) {
+            return locManager?.authorizationStatus ?? .notDetermined
+        }
+        return CLLocationManager.authorizationStatus()
+    }
+
     private func ensureLocationManager() {
         if locManager == nil {
             let m = CLLocationManager()
@@ -97,7 +105,7 @@ public class WorkTimePlugin: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDeleg
             m.pausesLocationUpdatesAutomatically = false
             locManager = m
         }
-        let st = locManager!.authorizationStatus
+        let st = authStatus()
         if st == .notDetermined {
             locManager!.requestWhenInUseAuthorization()
         } else if st == .authorizedWhenInUse {
@@ -257,7 +265,7 @@ public class WorkTimePlugin: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDeleg
 
     // MARK: - 权限与诊断
     @objc func isBackgroundLocationGranted(_ call: CAPPluginCall) {
-        let st = CLLocationManager.authorizationStatus()
+        let st = authStatus()
         call.resolve(["granted": st == .authorizedAlways])
     }
 
@@ -273,7 +281,7 @@ public class WorkTimePlugin: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDeleg
     @objc func ensureExactAlarm(_ call: CAPPluginCall) { call.resolve(["granted": true]) }
     @objc func requestBatteryExemption(_ call: CAPPluginCall) { call.resolve(["ignoring": true]) }
     @objc func backgroundDiagnose(_ call: CAPPluginCall) {
-        let st = CLLocationManager.authorizationStatus()
+        let st = authStatus()
         call.resolve([
             "exactAlarm": true,
             "batteryUnrestricted": true,
