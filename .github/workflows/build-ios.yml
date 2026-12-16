@@ -1,0 +1,90 @@
+name: Build iOS (simulator check)
+
+on:
+  push:
+    paths:
+      - 'ios/**'
+      - '.github/workflows/build-ios.yml'
+      - 'index.html'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Generate project config
+        run: |
+          rm -f capacitor.config.js capacitor.config.ts package.json package-lock.json
+          cat > package.json <<'JSONEOF'
+          {
+            "name": "worktime-tracker",
+            "version": "1.0.0",
+            "private": true,
+            "dependencies": {
+              "@capacitor/core": "^6.1.0",
+              "@capacitor/ios": "^6.1.0",
+              "@capacitor/local-notifications": "^6.1.0",
+              "@capacitor/app": "^6.0.0"
+            },
+            "devDependencies": {
+              "@capacitor/cli": "^6.1.0"
+            }
+          }
+          JSONEOF
+          cat > capacitor.config.json <<'JSONEOF'
+          {
+            "appId": "com.worktime.tracker",
+            "appName": "WorkTime",
+            "webDir": "www",
+            "server": { "androidScheme": "https" },
+            "plugins": {
+              "SplashScreen": { "launchShowDuration": 0 }
+            }
+          }
+          JSONEOF
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Prepare web assets
+        run: |
+          mkdir -p www
+          cp index.html manifest.json sw.js www/
+          cp icon-192.png icon-512.png www/
+          cp city-bg.jpg cloudbase-sdk.min.js www/
+
+      - name: Sync iOS project (pod install + copy www)
+        run: |
+          gem install xcodeproj --no-document >/dev/null
+          npx cap sync ios
+
+      - name: Register WorkTimePlugin.swift into App target
+        run: |
+          ruby -rxcodeproj -e '
+            proj = Xcodeproj::Project.open("ios/App/App.xcodeproj")
+            target = proj.targets.find { |t| t.name == "App" }
+            group = proj.main_group.find_subpath("App", true)
+            unless group.files.any? { |f| f.path == "WorkTimePlugin.swift" }
+              ref = group.new_reference("App/WorkTimePlugin.swift")
+              target.add_file_references([ref])
+              proj.save
+              puts "added WorkTimePlugin.swift"
+            else
+              puts "WorkTimePlugin.swift already registered"
+            end
+          '
+
+      - name: Build for simulator (no signing)
+        run: |
+          xcodebuild -workspace ios/App/App.xcworkspace \
+            -scheme App -configuration Debug \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO \
+            build | tail -40
