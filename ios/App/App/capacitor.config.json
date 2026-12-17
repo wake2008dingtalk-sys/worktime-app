@@ -1,0 +1,17 @@
+{
+	"appId": "com.worktime.tracker",
+	"appName": "WorkTime",
+	"webDir": "www",
+	"server": {
+		"androidScheme": "https"
+	},
+	"plugins": {
+		"SplashScreen": {
+			"launchShowDuration": 0
+		}
+	},
+	"packageClassList": [
+		"AppPlugin",
+		"LocalNotificationsPlugin"
+	]
+}
