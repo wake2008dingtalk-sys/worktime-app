@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.261",
-  "versionCode": 449,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v449/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v449/worktime-release.apk",
-  "sha256": "c78ef291f4c003d67ebe971d4dc2533b8543c08d4c8356e22ec99ace03badbdf",
-  "notes": "v1.1.261 修复应用内更新下载失败：镜像 ghfast.top 失效改用 gh-proxy.com；更新说明跳过 ci/chore 提交（1.1.260 说明曾显示成 CI 提交）",
-  "publishedAt": "2026-12-16T10:50:36Z"
+  "versionName": "1.1.262",
+  "versionCode": 450,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v450/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v450/worktime-release.apk",
+  "sha256": "314c800380218e23852ae73383ec5d6a95f1e59d2eb14f6db80a9b3d9726a57d",
+  "notes": "v1.1.262 修复⋯ 长按松手就收回：按下即展开、松手 click 只收尾；点行外收起（录屏实证按住 0.48s 松手即合上）",
+  "publishedAt": "2026-12-17T07:26:34Z"
 }
