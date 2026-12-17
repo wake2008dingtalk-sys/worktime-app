@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.262",
-  "versionCode": 450,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v450/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v450/worktime-release.apk",
-  "sha256": "314c800380218e23852ae73383ec5d6a95f1e59d2eb14f6db80a9b3d9726a57d",
-  "notes": "v1.1.262 修复⋯ 长按松手就收回：按下即展开、松手 click 只收尾；点行外收起（录屏实证按住 0.48s 松手即合上）",
-  "publishedAt": "2026-12-17T07:26:34Z"
+  "versionName": "1.1.263",
+  "versionCode": 451,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v451/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v451/worktime-release.apk",
+  "sha256": "1f1d89cfeceb6ca98c1222447415db5dd50ca949bd714669d5411974dfd54eb4",
+  "notes": "v1.1.263 再修⋯ 松手收回：只绑 pointerdown（触摸后系统补发 mousedown 被当成第二次按下→松手收起）；一次按压只认一个按下事件 + pointerup/cancel 复位",
+  "publishedAt": "2026-12-17T07:45:05Z"
 }
