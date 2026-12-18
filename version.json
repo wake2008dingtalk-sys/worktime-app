@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.265",
-  "versionCode": 453,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v453/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v453/worktime-release.apk",
-  "sha256": "da8e96c008e3384a6288585ee8941952c6aed5a146776e47e3fa65f3a7efe354",
-  "notes": "v1.1.265 新增「未到岗自动休假」：过了下班时间仍无打卡且班次窗口内未进过工作区围栏 → 当天按休假显示（派生、不写 DB.holidays）；有打卡/补录/到围栏自动恢复；设置开关；F58；observabili",
-  "publishedAt": "2026-12-18T01:39:37Z"
+  "versionName": "1.1.266",
+  "versionCode": 454,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v454/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v454/worktime-release.apk",
+  "sha256": "24d1e04109cecc08fff5b9393d422f30cf53e2ad348e8a01a9e69f05deb94572",
+  "notes": "v1.1.266 未到岗自动休假回溯修正：地板日=min(最早记录日, 启用日)，前天没去上班也按休假显示（原来从启用日才生效导致前天不显示）；__wtAutoLeave 加回溯地板日",
+  "publishedAt": "2026-12-18T02:14:02Z"
 }
