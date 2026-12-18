@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.264",
-  "versionCode": 452,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v452/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v452/worktime-release.apk",
-  "sha256": "f3d804b25790a12b70a619ec163b53f639c72caea4d714c3a00a105054f86044",
-  "notes": "v1.1.264 ⋯ 放弃行内开合，改为弹出底部动作面板（记录操作：修正上班/修正下班/删除/取消），重复事件只会重复打开同一面板",
-  "publishedAt": "2026-12-17T07:57:20Z"
+  "versionName": "1.1.265",
+  "versionCode": 453,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v453/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v453/worktime-release.apk",
+  "sha256": "da8e96c008e3384a6288585ee8941952c6aed5a146776e47e3fa65f3a7efe354",
+  "notes": "v1.1.265 新增「未到岗自动休假」：过了下班时间仍无打卡且班次窗口内未进过工作区围栏 → 当天按休假显示（派生、不写 DB.holidays）；有打卡/补录/到围栏自动恢复；设置开关；F58；observabili",
+  "publishedAt": "2026-12-18T01:39:37Z"
 }
