@@ -853,5 +853,20 @@
       "android",
       "ios"
     ]
+  },
+  {
+    "id": "F58",
+    "group": "打卡与定位",
+    "name": "未到岗自动休假",
+    "entry": "auto-leave-miss",
+    "impl": "isAutoHoliday / effectiveHolSet",
+    "storage": "",
+    "sync": false,
+    "since": "1.0.0",
+    "desc": "过了下班时间仍无打卡、班次窗口内也没进过围栏 → 当天按休假显示（派生、不写假期数组）；当天打卡/补录/到过围栏自动恢复",
+    "platforms": [
+      "android",
+      "ios"
+    ]
   }
 ]
