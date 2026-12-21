@@ -17,7 +17,7 @@
 |---|---|---|
 | APK | **v1.1.267** | versionCode 455 · 写链路的空 catch 补出口（129 处里 16 处写存储/写库/同步） |
 | Service Worker | `worktime-v252` | 改动页面后必须同步 +1，否则老缓存不更新 |
-| 小程序 | **1.1.58** | 已上线（2026-11-30），含「假期 N 天」显示 |
+| 小程序 | **1.1.75** | 已上线（2026-12-18），含「未到岗自动休假」与 APK 1.1.267 同口径 |
 | 云函数 | `sync` / `updateSettings` / `updateRecord` / `clearRecords` | 见 `云函数补丁-可选/` |
 
 构建产物：GitHub Actions → artifact `worktime-release-signed` → `worktime-release.apk`（已签名）。
