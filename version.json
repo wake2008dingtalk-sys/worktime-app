@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.273",
-  "versionCode": 461,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v461/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v461/worktime-release.apk",
-  "sha256": "751bc0e1c97fcfdf4fb2ca59f3bcadb58bafd703fe5cf24751b5bf6eeb50ab49",
-  "notes": "v1.1.273 新增「当日跟随设置变动」勾选（每日工时旁，默认开）：仅今日处于工作状态（已签到未签退）时，改默认设置立刻应用到今天的班次（dayConfigMap[today].followToday 盖过周几规则/单",
-  "publishedAt": "2026-12-22T12:59:46Z"
+  "versionName": "1.1.274",
+  "versionCode": 462,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v462/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v462/worktime-release.apk",
+  "sha256": "31650f79b2bd73d371d6aebdaf17d3a37f1975a7c23e84b16b4db562f3a3e423",
+  "notes": "v1.1.274 修改动即存盖掉具体提示：去掉输入框 change/blur 后的通用 toast(已保存)，保存后显示「今日已跟随新设置/已同步周期班次/今天仍按周期班次…」",
+  "publishedAt": "2026-12-22T13:11:18Z"
 }
