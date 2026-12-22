@@ -15,9 +15,9 @@
 
 | 项目 | 版本 | 说明 |
 |---|---|---|
-| APK | **v1.1.272** | versionCode 460 · 改默认上下班/午休时同步周期班次里的旧默认值（不再被周几规则盖住） |
+| APK | **v1.1.272** | versionCode 460 · 改默认上下班/午休时同步周期班次旧默认值 + 升级一次性对齐旧版残留 |
 | Service Worker | `worktime-v257` | 改动页面后必须同步 +1，否则老缓存不更新 |
-| 小程序 | **1.1.78** | 已上传（2026-12-22），改默认时间同步周期班次，与 APK 1.1.271 同口径 |
+| 小程序 | **1.1.78** | 已上传（2026-12-22），改默认时间同步周期班次，与 APK 1.1.272 同口径 |
 | 云函数 | `sync` / `updateSettings` / `updateRecord` / `clearRecords` | 见 `云函数补丁-可选/` |
 
 构建产物：GitHub Actions → artifact `worktime-release-signed` → `worktime-release.apk`（已签名）。
