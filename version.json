@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.271",
-  "versionCode": 459,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v459/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v459/worktime-release.apk",
-  "sha256": "8f07ac241bba32a6e30ded2d43c6192cc509a6e60e3f49ef61f0c6dcbf785eab",
-  "notes": "v1.1.271 修改默认下班时间被周期班次盖住：changeDefaults 同步等于旧默认值的周几规则字段；仍不同则 toast 点名+每日工时旁注；小程序 1.1.78 同口径；守卫 test_v1271",
-  "publishedAt": "2026-12-22T12:12:03Z"
+  "versionName": "1.1.272",
+  "versionCode": 460,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v460/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v460/worktime-release.apk",
+  "sha256": "38fedae295f1ddf654f2e3ff6db6bd6242911a5b34d2c9aeac0ea5884c4e21be",
+  "notes": "v1.1.272 升级即修复「改了每日下班时间仍显示 13.5h」：normalizeDB 一次性对齐旧版残留周期班次（规则全一致且≠默认才对齐；历史快照固化之后；云端旧设置拉下也迁移回传）；启动落盘+toast",
+  "publishedAt": "2026-12-22T12:27:08Z"
 }
