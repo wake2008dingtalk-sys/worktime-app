@@ -1,7 +1,7 @@
 # WorkTime · 个人工时打卡
 
 <!-- AUTO:VERSION -->
-> **当前版本 v1.1.270**（versionCode 458）· 构建于 2026-12-22
+> **当前版本 v1.1.271**（versionCode 459）· 构建于 2026-12-22
 <!-- /AUTO:VERSION -->
 
 
@@ -15,8 +15,8 @@
 
 | 项目 | 版本 | 说明 |
 |---|---|---|
-| APK | **v1.1.270** | versionCode 458 · 自动假期只标当月（过去月份不再自动标假） |
-| Service Worker | `worktime-v255` | 改动页面后必须同步 +1，否则老缓存不更新 |
+| APK | **v1.1.271** | versionCode 459 · 自动假期只标当月（过去月份不再自动标假） |
+| Service Worker | `worktime-v256` | 改动页面后必须同步 +1，否则老缓存不更新 |
 | 小程序 | **1.1.77** | 已上传（2026-12-22），自动假期只标当月，与 APK 1.1.270 同口径 |
 | 云函数 | `sync` / `updateSettings` / `updateRecord` / `clearRecords` | 见 `云函数补丁-可选/` |
 
