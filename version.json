@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.274",
-  "versionCode": 462,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v462/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v462/worktime-release.apk",
-  "sha256": "31650f79b2bd73d371d6aebdaf17d3a37f1975a7c23e84b16b4db562f3a3e423",
-  "notes": "v1.1.274 修改动即存盖掉具体提示：去掉输入框 change/blur 后的通用 toast(已保存)，保存后显示「今日已跟随新设置/已同步周期班次/今天仍按周期班次…」",
-  "publishedAt": "2026-12-22T13:11:18Z"
+  "versionName": "1.1.275",
+  "versionCode": 463,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v463/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v463/worktime-release.apk",
+  "sha256": "67b9c4b0261121a53a2e5903e0d43b473a3534c3619ad9b2e3b08c7f1fa08442",
+  "notes": "v1.1.275 自动休假标记固化：自动判定出的休假日写入 DB.holidays（holSaveTo 同步云端）；取消未到岗自动休假/跨月/改设置都不消失不改变；取消前先固化；首次启动一次性补回旧版已消失的自动假；守卫",
+  "publishedAt": "2026-12-22T14:37:23Z"
 }
