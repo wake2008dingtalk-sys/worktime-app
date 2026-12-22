@@ -1,7 +1,7 @@
 # WorkTime · 个人工时打卡
 
 <!-- AUTO:VERSION -->
-> **当前版本 v1.1.268**（versionCode 456）· 构建于 2026-12-22
+> **当前版本 v1.1.269**（versionCode 457）· 构建于 2026-12-22
 <!-- /AUTO:VERSION -->
 
 
@@ -15,8 +15,8 @@
 
 | 项目 | 版本 | 说明 |
 |---|---|---|
-| APK | **v1.1.268** | versionCode 456 · 写链路的空 catch 补出口（129 处里 16 处写存储/写库/同步） |
-| Service Worker | `worktime-v253` | 改动页面后必须同步 +1，否则老缓存不更新 |
+| APK | **v1.1.269** | versionCode 457 · 写链路的空 catch 补出口（129 处里 16 处写存储/写库/同步） |
+| Service Worker | `worktime-v254` | 改动页面后必须同步 +1，否则老缓存不更新 |
 | 小程序 | **1.1.75** | 已上线（2026-12-18），含「未到岗自动休假」与 APK 1.1.267 同口径 |
 | 云函数 | `sync` / `updateSettings` / `updateRecord` / `clearRecords` | 见 `云函数补丁-可选/` |
 
