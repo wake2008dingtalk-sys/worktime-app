@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.272",
-  "versionCode": 460,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v460/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v460/worktime-release.apk",
-  "sha256": "38fedae295f1ddf654f2e3ff6db6bd6242911a5b34d2c9aeac0ea5884c4e21be",
-  "notes": "v1.1.272 升级即修复「改了每日下班时间仍显示 13.5h」：normalizeDB 一次性对齐旧版残留周期班次（规则全一致且≠默认才对齐；历史快照固化之后；云端旧设置拉下也迁移回传）；启动落盘+toast",
-  "publishedAt": "2026-12-22T12:27:08Z"
+  "versionName": "1.1.273",
+  "versionCode": 461,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v461/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v461/worktime-release.apk",
+  "sha256": "751bc0e1c97fcfdf4fb2ca59f3bcadb58bafd703fe5cf24751b5bf6eeb50ab49",
+  "notes": "v1.1.273 新增「当日跟随设置变动」勾选（每日工时旁，默认开）：仅今日处于工作状态（已签到未签退）时，改默认设置立刻应用到今天的班次（dayConfigMap[today].followToday 盖过周几规则/单",
+  "publishedAt": "2026-12-22T12:59:46Z"
 }
