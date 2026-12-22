@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.275",
-  "versionCode": 463,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v463/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v463/worktime-release.apk",
-  "sha256": "67b9c4b0261121a53a2e5903e0d43b473a3534c3619ad9b2e3b08c7f1fa08442",
-  "notes": "v1.1.275 自动休假标记固化：自动判定出的休假日写入 DB.holidays（holSaveTo 同步云端）；取消未到岗自动休假/跨月/改设置都不消失不改变；取消前先固化；首次启动一次性补回旧版已消失的自动假；守卫",
-  "publishedAt": "2026-12-22T14:37:23Z"
+  "versionName": "1.1.276",
+  "versionCode": 464,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v464/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v464/worktime-release.apk",
+  "sha256": "a7266e7ff94d382ac5d52499a4fc77f803ac30a1939e01c01484cdf71ea0cb2c",
+  "notes": "v1.1.276 设置页「每日工时」更名「每班工时」：按天目标弹窗标题同步；守卫 test_v1276",
+  "publishedAt": "2026-12-22T15:06:59Z"
 }
