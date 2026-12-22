@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.267",
-  "versionCode": 455,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v455/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v455/worktime-release.apk",
-  "sha256": "1d5a195d842351da5f4480aaa103137f5a0e7d41e92f4ef51a2ba3a28e5be466",
-  "notes": "v1.1.267 自动休假证据入云：fenceSeen/autoLeaveSince 随设置上传并合并下载（小程序 1.1.75 同口径对口）；新守卫 test_v1265/v1267(mjs)",
-  "publishedAt": "2026-12-18T02:37:27Z"
+  "versionName": "1.1.268",
+  "versionCode": 456,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v456/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v456/worktime-release.apk",
+  "sha256": "bdf499d90002f03b22f99625832c85ce42adb910c4c152e921ec7a1080eacb52",
+  "notes": "v1.1.268 早退自动签退：未到下班离开围栏连确认2次→按首次出围栏所在整点落库 + 早班标记（source=auto_early）；工时按上班→整点扣午休自动算、目标不变；原生新增 floorToHourMs/ou",
+  "publishedAt": "2026-12-22T08:44:25Z"
 }
