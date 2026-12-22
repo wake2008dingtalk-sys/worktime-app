@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.270",
-  "versionCode": 458,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v458/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v458/worktime-release.apk",
-  "sha256": "dd54854a054badf8a0621ea5338c423786db54a0835871919a49534fb47bac4a",
-  "notes": "v1.1.270 自动假期只标当月：已过去月份不再自动标假（isAutoHoliday 月份限制 + effectiveHolSet 枚举起点收到当月1日）；显式假期不受影响；守卫 test_v1265/v1267 补断",
-  "publishedAt": "2026-12-22T10:34:31Z"
+  "versionName": "1.1.271",
+  "versionCode": 459,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v459/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v459/worktime-release.apk",
+  "sha256": "8f07ac241bba32a6e30ded2d43c6192cc509a6e60e3f49ef61f0c6dcbf785eab",
+  "notes": "v1.1.271 修改默认下班时间被周期班次盖住：changeDefaults 同步等于旧默认值的周几规则字段；仍不同则 toast 点名+每日工时旁注；小程序 1.1.78 同口径；守卫 test_v1271",
+  "publishedAt": "2026-12-22T12:12:03Z"
 }
