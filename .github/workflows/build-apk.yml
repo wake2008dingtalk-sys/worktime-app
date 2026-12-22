@@ -516,7 +516,7 @@ jobs:
                               try {
                                   java.io.File dbFile = new java.io.File(getFilesDir(), "worktime.db");
                                   db = android.database.sqlite.SQLiteDatabase.openOrCreateDatabase(dbFile, null);
-                                  db.execSQL("CREATE TABLE IF NOT EXISTS records (id TEXT PRIMARY KEY, type TEXT, time INTEGER, lat REAL, lng REAL, acc REAL, dateKey TEXT, source TEXT)");
+                                  db.execSQL("CREATE TABLE IF NOT EXISTS records (id TEXT PRIMARY KEY, type TEXT, time INTEGER, lat REAL, lng REAL, acc REAL, dateKey TEXT, source TEXT, deleted INTEGER DEFAULT 0)");
                                   ContentValues cv = new ContentValues();
                                   cv.put("id", "native_" + UUID.randomUUID().toString());
                                   cv.put("type", type);
@@ -898,7 +898,9 @@ jobs:
                           File dbFile = new File(getContext().getFilesDir(), "worktime.db");
                           sqliteDb = SQLiteDatabase.openOrCreateDatabase(dbFile, null);
                           sqliteDb.execSQL("CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT)");
-                          sqliteDb.execSQL("CREATE TABLE IF NOT EXISTS records (id TEXT PRIMARY KEY, type TEXT, time INTEGER, lat REAL, lng REAL, acc REAL, dateKey TEXT, source TEXT)");
+                          sqliteDb.execSQL("CREATE TABLE IF NOT EXISTS records (id TEXT PRIMARY KEY, type TEXT, time INTEGER, lat REAL, lng REAL, acc REAL, dateKey TEXT, source TEXT, deleted INTEGER DEFAULT 0)");
+                          /* v1.1.269：老库补 deleted 列（软删除墓碑随 SQLite 保留，避免恢复时复活） */
+                          try { sqliteDb.execSQL("ALTER TABLE records ADD COLUMN deleted INTEGER DEFAULT 0"); } catch (Exception ignored) {}
                       }
                       return sqliteDb;
                   }
@@ -911,13 +913,15 @@ jobs:
                           // v107fix: wrap the whole rewrite in a transaction. Previously it deleted
                           // the entire records table first and re-inserted row by row WITHOUT a
                           // transaction - a crash mid-write left the primary persistence layer empty.
+                          // v1.1.269：不再先 DELETE 整表。JS 的 DB 可能还没读回原生刚写入的当天记录
+                          // （自动签到只写 SQLite），整表覆盖会把当天记录直接删掉；改为逐条 upsert
+                          // 并保留 SQLite 里已有的、JS 这次没带到的行。
                           db.beginTransaction();
                           try {
                               ContentValues cv = new ContentValues();
                               cv.put("key", "main");
                               cv.put("value", settingsJson);
                               db.replace("settings", null, cv);
-                              db.delete("records", null, null);
                               String recordsStr = call.getString("records", "{\\\"records\\\":[]}");
                               org.json.JSONObject recordsObj = new org.json.JSONObject(recordsStr);
                               org.json.JSONArray arr = recordsObj.getJSONArray("records");
@@ -935,6 +939,7 @@ jobs:
                                       rcv.put("acc", rec.isNull("acc") ? null : Double.valueOf(rec.optDouble("acc", 0)));
                                       rcv.put("dateKey", rec.optString("dateKey", ""));
                                       rcv.put("source", rec.optString("source", ""));
+                                      rcv.put("deleted", rec.optBoolean("deleted", false) ? 1 : 0);
                                       db.replace("records", null, rcv);
                                   }
                               }
@@ -963,7 +968,7 @@ jobs:
                           c.close();
                           org.json.JSONObject data = new org.json.JSONObject();
                           data.put("settings", new org.json.JSONObject(settingsJson));
-                          Cursor rc = db.rawQuery("SELECT id, type, time, lat, lng, acc, dateKey, source FROM records ORDER BY time", null);
+                          Cursor rc = db.rawQuery("SELECT id, type, time, lat, lng, acc, dateKey, source, deleted FROM records ORDER BY time", null);
                           org.json.JSONArray recordsArr = new org.json.JSONArray();
                           while (rc.moveToNext()) {
                               org.json.JSONObject rec = new org.json.JSONObject();
@@ -975,6 +980,7 @@ jobs:
                               rec.put("acc", rc.isNull(5) ? org.json.JSONObject.NULL : rc.getDouble(5));
                               rec.put("dateKey", rc.getString(6));
                               rec.put("source", rc.getString(7));
+                              rec.put("deleted", !rc.isNull(8) && rc.getInt(8) != 0);
                               recordsArr.put(rec);
                           }
                           rc.close();
