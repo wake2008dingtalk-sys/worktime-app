@@ -868,5 +868,20 @@
       "android",
       "ios"
     ]
+  },
+  {
+    "id": "F59",
+    "group": "打卡与定位",
+    "name": "早退自动签退（整点取整+早班标记）",
+    "entry": "native-early-out",
+    "impl": "WorkTimeService.floorToHourMs / computeShifts.earlyOut",
+    "storage": "",
+    "sync": false,
+    "since": "1.1.268",
+    "desc": "未到下班离开工作区：连续2次出围栏→自动签退；下班时刻按首次出围栏所在整点向下取整（7:00–21:00 班：14:10→14:00、15:03/15:10/15:58→15:00、16:01→16:00）；记录标「早班」，工时按上班→该整点扣午休自动算，目标不变；不早于上班时刻；小程序1.1.76同口径",
+    "platforms": [
+      "android"
+    ],
+    "iosNote": "自动签退判定在 Android 原生 WorkTimeService；iOS 原生插件当前仅做围栏自动签到，展示/计算逻辑已同源"
   }
 ]

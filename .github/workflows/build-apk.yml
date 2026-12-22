@@ -397,6 +397,8 @@ jobs:
                                ed.putBoolean("on_duty", false);
                                ed.putString("last_sign", "");
                                ed.putInt("outside_count", 0); // v108: 同时重置防漂移计数
+                               ed.putLong("outside_first_ms", 0L); // v1.1.268：早班自动签退的首次出围栏时刻
+                               ed.putLong("last_in_ms", 0L);
                                ed.putLong("last_check_date", todayStart);
                                ed.apply();
                                Log.i(TAG, "New day detected, reset duty status");
@@ -431,17 +433,33 @@ jobs:
                                        + " inWin=[" + inWinStart + "," + inWinEnd + "] now=" + nowMs + " endMs=" + endMs + " offDay=" + offDay);
                                    if (autoCheckIn && inside && !onDuty && !"in".equals(lastSign)
                                        && (offDay || (nowMs >= inWinStart && nowMs <= inWinEnd))) {
-                                       sign("in", nowMs, lat, lng, acc);
+                                       sign("in", nowMs, lat, lng, acc, false);
                                    } else if (autoCheckIn && !inside && onDuty && "in".equals(lastSign) && nowMs >= endMs) {
                                        // v108: 防 GPS 漂移误签退——连续 2 次定位都在围栏外才确认签退
                                        int oc = sp.getInt("outside_count", 0) + 1;
-                                       sp.edit().putInt("outside_count", oc).apply();
+                                       sp.edit().putInt("outside_count", oc).putLong("outside_first_ms", 0L).apply();
                                        Log.i(TAG, "Outside fence after work, count=" + oc);
                                        if (oc >= 2) {
-                                           sign("out", nowMs, lat, lng, acc);
+                                           sign("out", nowMs, lat, lng, acc, false);
+                                       }
+                                   } else if (autoCheckIn && !inside && onDuty && "in".equals(lastSign) && nowMs < endMs) {
+                                       /* v1.1.268：任意早退自动签退——未到下班时间离开工作地，连续 2 次在围栏外
+                                          即确认；下班记录按「首次发现出围栏所在小时的整点」向下取整并打早班标记
+                                          (source=auto_early)。例 7:00–21:00 上班：14:10 离岗→14:00；15:03/15:10/15:58
+                                          →15:00；16:01→16:00。工时由 JS 按 上班→该整点 自动算。 */
+                                       long firstOut = sp.getLong("outside_first_ms", 0L);
+                                       int oc = sp.getInt("outside_count", 0) + 1;
+                                       if (firstOut <= 0L) firstOut = nowMs;
+                                       sp.edit().putInt("outside_count", oc).putLong("outside_first_ms", firstOut).apply();
+                                       Log.i(TAG, "Outside fence early, count=" + oc + " firstOut=" + firstOut);
+                                       if (oc >= 2) {
+                                           long rounded = floorToHourMs(firstOut);
+                                           long lastIn = sp.getLong("last_in_ms", 0L);
+                                           if (lastIn > 0L && rounded <= lastIn) rounded = nowMs; // 上班不足整点即离岗，不把下班记到上班前
+                                           sign("out", rounded, lat, lng, acc, true);
                                        }
                                    } else if (inside && sp.getInt("outside_count", 0) != 0) {
-                                       sp.edit().putInt("outside_count", 0).apply();
+                                       sp.edit().putInt("outside_count", 0).putLong("outside_first_ms", 0L).apply();
                                    }
                                    // 重新设置下一次闹钟
                                    scheduleAlarm();
@@ -455,29 +473,43 @@ jobs:
                       }
                       // v108: 签到落库 + 真实事件通知 + 广播。此前只写 SharedPreferences 并发一条
                       // 无人接收的广播——记录不进 SQLite，App 下次打开看不到任何打卡记录。
-                      private void sign(String type, long timeMs, double lat, double lng, float acc) {
-                          insertRecordToDb(type, timeMs, lat, lng, acc);
+                      // v1.1.268：把时刻向下取整到整点（本地时区）
+                      private long floorToHourMs(long ms) {
+                          Calendar cc = Calendar.getInstance();
+                          cc.setTimeInMillis(ms);
+                          cc.set(Calendar.MINUTE, 0);
+                          cc.set(Calendar.SECOND, 0);
+                          cc.set(Calendar.MILLISECOND, 0);
+                          return cc.getTimeInMillis();
+                      }
+                      private void sign(String type, long timeMs, double lat, double lng, float acc, boolean early) {
+                          insertRecordToDb(type, timeMs, lat, lng, acc, early ? "auto_early" : "auto_native");
                           SharedPreferences sp = getSharedPreferences("worktime_prefs", MODE_PRIVATE);
                           SharedPreferences.Editor ed = sp.edit();
                           ed.putBoolean("on_duty", "in".equals(type));
                           ed.putString("last_sign", type);
                           ed.putInt("outside_count", 0);
+                          ed.putLong("outside_first_ms", 0L);
+                          if ("in".equals(type)) ed.putLong("last_in_ms", timeMs);
                           ed.apply();
-                          Log.i(TAG, "Signed " + type + " at " + timeMs);
+                          Log.i(TAG, "Signed " + type + " at " + timeMs + " early=" + early);
                           String timeStr = new SimpleDateFormat("HH:mm", Locale.getDefault()).format(new Date(timeMs));
                           if ("in".equals(type)) {
                               NotificationHelper.notifyEvent(this, "已自动签到上班", "到达工作地点，" + timeStr + " 打卡成功");
+                          } else if (early) {
+                              NotificationHelper.notifyEvent(this, "已自动签退下班（早班）", "早退按整点记：" + timeStr + " 打卡成功");
                           } else {
                               NotificationHelper.notifyEvent(this, "已自动签退下班", "离开工作地点，" + timeStr + " 打卡成功");
                           }
                           Intent intent = new Intent("com.worktime.tracker.SIGN_EVENT");
                           intent.putExtra("type", type);
                           intent.putExtra("time", timeMs);
+                          intent.putExtra("early", early);
                           sendBroadcast(intent);
                       }
                       // v108: 后台签到直接写 SQLite records 表（表结构与 WorkTimePlugin.sqliteSave 一致）。
                       // App 前台可能同时持有写连接，冲突时 busy 重试 3 次。
-                      private void insertRecordToDb(String type, long timeMs, double lat, double lng, float acc) {
+                      private void insertRecordToDb(String type, long timeMs, double lat, double lng, float acc, String sourceTag) {
                           int retries = 3;
                           while (retries-- > 0) {
                               android.database.sqlite.SQLiteDatabase db = null;
@@ -493,7 +525,7 @@ jobs:
                                   cv.put("lng", lng);
                                   cv.put("acc", (double) acc);
                                   cv.put("dateKey", new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(new Date(timeMs)));
-                                  cv.put("source", "auto_native");
+                                  cv.put("source", sourceTag);
                                   db.replace("records", null, cv);
                                   Log.i(TAG, "Record saved to SQLite: " + type + " " + timeMs);
                                   return;
@@ -777,6 +809,7 @@ jobs:
                                   JSObject data = new JSObject();
                                   data.put("type", intent.getStringExtra("type"));
                                   data.put("time", intent.getLongExtra("time", 0));
+                                  data.put("early", intent.getBooleanExtra("early", false));
                                   notifyListeners("signEvent", data);
                               }
                           };
@@ -979,6 +1012,23 @@ jobs:
                           if (data.has("offDay")) ed.putBoolean("off_day", data.optBoolean("offDay", false));
                           ed.apply();
                           call.resolve();
+                      }
+                      /* v1.1.268：JS 前台签到/手动打卡后，把当前在岗状态写回原生服务，
+                         原生才能继续做早退自动签退，也避免原生以为未签到重复补签。 */
+                      @PluginMethod
+                      public void syncDutyState(PluginCall call) {
+                          try {
+                              SharedPreferences sp = getContext().getSharedPreferences("worktime_prefs", Context.MODE_PRIVATE);
+                              SharedPreferences.Editor ed = sp.edit();
+                              org.json.JSONObject d = call.getData();
+                              if (d.has("onDuty")) ed.putBoolean("on_duty", d.optBoolean("onDuty", false));
+                              if (d.has("lastSign")) ed.putString("last_sign", d.optString("lastSign", ""));
+                              if (d.has("lastInMs")) ed.putLong("last_in_ms", d.optLong("lastInMs", 0L));
+                              ed.apply();
+                              call.resolve();
+                          } catch (Exception e) {
+                              call.reject(e.getMessage());
+                          }
                       }
                       @PluginMethod
                       public void isBackgroundLocationGranted(PluginCall call) {
