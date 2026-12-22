@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.268",
-  "versionCode": 456,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v456/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v456/worktime-release.apk",
-  "sha256": "bdf499d90002f03b22f99625832c85ce42adb910c4c152e921ec7a1080eacb52",
-  "notes": "v1.1.268 早退自动签退：未到下班离开围栏连确认2次→按首次出围栏所在整点落库 + 早班标记（source=auto_early）；工时按上班→整点扣午休自动算、目标不变；原生新增 floorToHourMs/ou",
-  "publishedAt": "2026-12-22T08:44:25Z"
+  "versionName": "1.1.269",
+  "versionCode": 457,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v457/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v457/worktime-release.apk",
+  "sha256": "f58fe880a3661fa743afe0d95a6b8c1241194881cbe5bc41e27973afd1e729f5",
+  "notes": "v1.1.269 修 APK 更新/冷启动丢当天签到记录：开场读库闸门（首读 SQLite 前禁止落盘、IDB/云同步延后）+ 原生 SQLite 改逐条 upsert 不整表删（补 deleted 列）+ 更新前刷新原",
+  "publishedAt": "2026-12-22T10:06:40Z"
 }
