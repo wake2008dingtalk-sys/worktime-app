@@ -441,7 +441,7 @@ jobs:
                                                /* v1.1.278：午休/短暂离开被误判早退后，只要下班前回到围栏就撤销这条 auto_early 签退，恢复在岗继续上班 */
                                                sp.edit().putBoolean("on_duty", true).putString("last_sign", "in").putInt("outside_count", 0).putLong("outside_first_ms", 0L).apply();
                                                Log.i(TAG, "Inside after auto_early: cancel early sign-out for " + todayDk278);
-                                               NotificationHelper.notifyEvent(this, "已回到工作地点", "早班自动签退已撤销，继续上班");
+                                               NotificationHelper.notifyEvent(WorkTimeService.this, "已回到工作地点", "早班自动签退已撤销，继续上班");
                                                Intent ci278 = new Intent("com.worktime.tracker.SIGN_EVENT");
                                                ci278.putExtra("type", "cancel_early");
                                                ci278.putExtra("time", nowMs);
