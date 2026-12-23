@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.278",
-  "versionCode": 467,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v467/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v467/worktime-release.apk",
-  "sha256": "43390672b886e50ce04b7928cfccb88362edeb671b6380613d2d4abbc84b5be3",
-  "notes": "fix(java): 回调内 NotificationHelper.notifyEvent 用 WorkTimeService.this",
-  "publishedAt": "2026-12-23T13:29:38Z"
+  "versionName": "1.1.279",
+  "versionCode": 468,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v468/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v468/worktime-release.apk",
+  "sha256": "fba374885b669f9d30f044d8dc83c02af011b092abbf5082d5c247647ba9d04d",
+  "notes": "v1.1.279 一次性修正 12-23（12:00 误判早退 → 19:00 正常下班，恢复 11h30m）与 12-22（补 21:00 下班，消昨日未签退提示）；守卫 test_v1279",
+  "publishedAt": "2026-12-23T14:28:42Z"
 }
