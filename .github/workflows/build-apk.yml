@@ -397,6 +397,7 @@ jobs:
                                ed.putBoolean("on_duty", false);
                                ed.putString("last_sign", "");
                                ed.putInt("outside_count", 0); // v108: 同时重置防漂移计数
+                               ed.putInt("inside_count", 0);
                                ed.putLong("outside_first_ms", 0L); // v1.1.268：早班自动签退的首次出围栏时刻
                                ed.putLong("last_in_ms", 0L);
                                ed.putLong("last_check_date", todayStart);
@@ -431,35 +432,53 @@ jobs:
                                    boolean offDay = sp.getBoolean("off_day", false);
                                    Log.i(TAG, "Check: inside=" + inside + " onDuty=" + onDuty + " lastSign=" + lastSign
                                        + " inWin=[" + inWinStart + "," + inWinEnd + "] now=" + nowMs + " endMs=" + endMs + " offDay=" + offDay);
-                                   if (autoCheckIn && inside && !onDuty && !"in".equals(lastSign)
-                                       && (offDay || (nowMs >= inWinStart && nowMs <= inWinEnd))) {
-                                       sign("in", nowMs, lat, lng, acc, false);
-                                   } else if (autoCheckIn && !inside && onDuty && "in".equals(lastSign) && nowMs >= endMs) {
-                                       // v108: 防 GPS 漂移误签退——连续 2 次定位都在围栏外才确认签退
-                                       int oc = sp.getInt("outside_count", 0) + 1;
-                                       sp.edit().putInt("outside_count", oc).putLong("outside_first_ms", 0L).apply();
-                                       Log.i(TAG, "Outside fence after work, count=" + oc);
-                                       if (oc >= 2) {
-                                           sign("out", nowMs, lat, lng, acc, false);
+                                   if (inside) {
+                                       int ic278 = sp.getInt("inside_count", 0) + 1;
+                                       sp.edit().putInt("inside_count", ic278).putInt("outside_count", 0).putLong("outside_first_ms", 0L).apply();
+                                       if (autoCheckIn && !onDuty) {
+                                           String todayDk278 = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(new Date(nowMs));
+                                           if ("out".equals(lastSign) && nowMs < endMs && markAutoEarlyDeletedToday(todayDk278) > 0) {
+                                               /* v1.1.278：午休/短暂离开被误判早退后，只要下班前回到围栏就撤销这条 auto_early 签退，恢复在岗继续上班 */
+                                               sp.edit().putBoolean("on_duty", true).putString("last_sign", "in").putInt("outside_count", 0).putLong("outside_first_ms", 0L).apply();
+                                               Log.i(TAG, "Inside after auto_early: cancel early sign-out for " + todayDk278);
+                                               NotificationHelper.notifyEvent(this, "已回到工作地点", "早班自动签退已撤销，继续上班");
+                                               Intent ci278 = new Intent("com.worktime.tracker.SIGN_EVENT");
+                                               ci278.putExtra("type", "cancel_early");
+                                               ci278.putExtra("time", nowMs);
+                                               ci278.putExtra("early", false);
+                                               sendBroadcast(ci278);
+                                           } else if (!"in".equals(lastSign) && ic278 >= 2
+                                               && (offDay || (nowMs >= inWinStart && nowMs <= inWinEnd))) {
+                                               /* v1.1.278：进围栏也要连续 2 次采样确认，避免边界 GPS 抖动反复签进/签出 */
+                                               sign("in", nowMs, lat, lng, acc, false);
+                                           }
                                        }
-                                   } else if (autoCheckIn && !inside && onDuty && "in".equals(lastSign) && nowMs < endMs) {
-                                       /* v1.1.268：任意早退自动签退——未到下班时间离开工作地，连续 2 次在围栏外
-                                          即确认；下班记录按「首次发现出围栏所在小时的整点」向下取整并打早班标记
-                                          (source=auto_early)。例 7:00–21:00 上班：14:10 离岗→14:00；15:03/15:10/15:58
-                                          →15:00；16:01→16:00。工时由 JS 按 上班→该整点 自动算。 */
-                                       long firstOut = sp.getLong("outside_first_ms", 0L);
-                                       int oc = sp.getInt("outside_count", 0) + 1;
-                                       if (firstOut <= 0L) firstOut = nowMs;
-                                       sp.edit().putInt("outside_count", oc).putLong("outside_first_ms", firstOut).apply();
-                                       Log.i(TAG, "Outside fence early, count=" + oc + " firstOut=" + firstOut);
-                                       if (oc >= 2) {
-                                           long rounded = floorToHourMs(firstOut);
-                                           long lastIn = sp.getLong("last_in_ms", 0L);
-                                           if (lastIn > 0L && rounded <= lastIn) rounded = nowMs; // 上班不足整点即离岗，不把下班记到上班前
-                                           sign("out", rounded, lat, lng, acc, true);
+                                   } else {
+                                       sp.edit().putInt("inside_count", 0).apply();
+                                       if (autoCheckIn && onDuty && "in".equals(lastSign) && nowMs >= endMs) {
+                                           long fo278 = sp.getLong("outside_first_ms", 0L);
+                                           int oc = sp.getInt("outside_count", 0) + 1;
+                                           if (fo278 <= 0L) fo278 = nowMs;
+                                           sp.edit().putInt("outside_count", oc).putLong("outside_first_ms", fo278).apply();
+                                           Log.i(TAG, "Outside fence after work, count=" + oc + " firstOut=" + fo278);
+                                           if (oc >= 2 && nowMs - fo278 >= 15000L) {
+                                               sign("out", nowMs, lat, lng, acc, false);
+                                           }
+                                       } else if (autoCheckIn && onDuty && "in".equals(lastSign) && nowMs < endMs) {
+                                           long firstOut = sp.getLong("outside_first_ms", 0L);
+                                           int oc = sp.getInt("outside_count", 0) + 1;
+                                           if (firstOut <= 0L) firstOut = nowMs;
+                                           sp.edit().putInt("outside_count", oc).putLong("outside_first_ms", firstOut).apply();
+                                           Log.i(TAG, "Outside fence early, count=" + oc + " firstOut=" + firstOut);
+                                           if (oc >= 2 && nowMs - firstOut >= 15000L) {
+                                               long rounded = floorToHourMs(firstOut);
+                                               long lastIn = sp.getLong("last_in_ms", 0L);
+                                               if (lastIn > 0L && rounded <= lastIn) rounded = nowMs; // 上班不足整点即离岗，不把下班记到上班前
+                                               sign("out", rounded, lat, lng, acc, true);
+                                           }
+                                       } else if (sp.getInt("outside_count", 0) != 0) {
+                                           sp.edit().putInt("outside_count", 0).putLong("outside_first_ms", 0L).apply();
                                        }
-                                   } else if (inside && sp.getInt("outside_count", 0) != 0) {
-                                       sp.edit().putInt("outside_count", 0).putLong("outside_first_ms", 0L).apply();
                                    }
                                    // 重新设置下一次闹钟
                                    scheduleAlarm();
@@ -483,16 +502,18 @@ jobs:
                           return cc.getTimeInMillis();
                       }
                       private void sign(String type, long timeMs, double lat, double lng, float acc, boolean early) {
-                          insertRecordToDb(type, timeMs, lat, lng, acc, early ? "auto_early" : "auto_native");
+                          boolean inserted278 = insertRecordToDb(type, timeMs, lat, lng, acc, early ? "auto_early" : "auto_native");
                           SharedPreferences sp = getSharedPreferences("worktime_prefs", MODE_PRIVATE);
                           SharedPreferences.Editor ed = sp.edit();
                           ed.putBoolean("on_duty", "in".equals(type));
                           ed.putString("last_sign", type);
                           ed.putInt("outside_count", 0);
+                          ed.putInt("inside_count", 0);
                           ed.putLong("outside_first_ms", 0L);
                           if ("in".equals(type)) ed.putLong("last_in_ms", timeMs);
                           ed.apply();
-                          Log.i(TAG, "Signed " + type + " at " + timeMs + " early=" + early);
+                          Log.i(TAG, "Signed " + type + " at " + timeMs + " early=" + early + " inserted=" + inserted278);
+                          if (!inserted278) { Log.i(TAG, "Duplicate auto " + type + " today: skip notify/broadcast"); return; }
                           String timeStr = new SimpleDateFormat("HH:mm", Locale.getDefault()).format(new Date(timeMs));
                           if ("in".equals(type)) {
                               NotificationHelper.notifyEvent(this, "已自动签到上班", "到达工作地点，" + timeStr + " 打卡成功");
@@ -509,7 +530,35 @@ jobs:
                       }
                       // v108: 后台签到直接写 SQLite records 表（表结构与 WorkTimePlugin.sqliteSave 一致）。
                       // App 前台可能同时持有写连接，冲突时 busy 重试 3 次。
-                      private void insertRecordToDb(String type, long timeMs, double lat, double lng, float acc, String sourceTag) {
+                      private boolean hasActiveRecord278(String dateKey, String type) {
+                          android.database.sqlite.SQLiteDatabase db = null;
+                          try {
+                              db = android.database.sqlite.SQLiteDatabase.openOrCreateDatabase(new java.io.File(getFilesDir(), "worktime.db"), null);
+                              android.database.Cursor c = db.rawQuery("SELECT COUNT(*) FROM records WHERE dateKey=? AND type=? AND COALESCE(deleted,0)=0", new String[]{dateKey, type});
+                              int n278 = 0;
+                              if (c.moveToFirst()) n278 = c.getInt(0);
+                              c.close();
+                              return n278 > 0;
+                          } catch (Exception e) { Log.w(TAG, "hasActiveRecord fail: " + e.getMessage()); return false; }
+                          finally { if (db != null) try { db.close(); } catch (Exception e) {} }
+                      }
+                      private int markAutoEarlyDeletedToday(String dateKey) {
+                          android.database.sqlite.SQLiteDatabase db = null;
+                          try {
+                              db = android.database.sqlite.SQLiteDatabase.openOrCreateDatabase(new java.io.File(getFilesDir(), "worktime.db"), null);
+                              ContentValues cv278 = new ContentValues();
+                              cv278.put("deleted", 1);
+                              return db.update("records", cv278, "dateKey=? AND type=? AND source=? AND COALESCE(deleted,0)=0", new String[]{dateKey, "out", "auto_early"});
+                          } catch (Exception e) { Log.w(TAG, "markAutoEarlyDeletedToday fail: " + e.getMessage()); return 0; }
+                          finally { if (db != null) try { db.close(); } catch (Exception e) {} }
+                      }
+                      private boolean insertRecordToDb(String type, long timeMs, double lat, double lng, float acc, String sourceTag) {
+                          /* v1.1.278：原生侧同一天同类型只留一条（JS 手动打卡已保存到 SQLite 时不再重复写 in/out） */
+                          String dk278 = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(new Date(timeMs));
+                          if (hasActiveRecord278(dk278, type)) {
+                              Log.i(TAG, "Skip duplicate native " + type + " for " + dk278);
+                              return false;
+                          }
                           int retries = 3;
                           while (retries-- > 0) {
                               android.database.sqlite.SQLiteDatabase db = null;
@@ -528,7 +577,7 @@ jobs:
                                   cv.put("source", sourceTag);
                                   db.replace("records", null, cv);
                                   Log.i(TAG, "Record saved to SQLite: " + type + " " + timeMs);
-                                  return;
+                                  return true;
                               } catch (Exception e) {
                                   Log.w(TAG, "DB write failed, retries left=" + retries + ": " + e.getMessage());
                                   try { Thread.sleep(300); } catch (InterruptedException ie) {}
@@ -537,6 +586,7 @@ jobs:
                               }
                           }
                           Log.e(TAG, "Failed to save record to SQLite after retries");
+                          return false;
                       }
                        private void scheduleShiftAlarm() {
                               // v1.1.206：除了 60 秒轮询，再给「上班时刻」下一个 setAlarmClock。
