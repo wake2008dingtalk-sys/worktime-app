@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.277",
-  "versionCode": 465,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v465/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v465/worktime-release.apk",
-  "sha256": "dc984cf75edc053b740ab2bbf65f8756357e8148485fc3e6878fa4afb5c7066b",
-  "notes": "v1.1.277 修后台签退后回前台仍提示未签退：签退广播监听提前独立注册 + appStateChange/resume/focus/pageshow/30s 轮询对账 SQLite 并刷新；__wtDuty 诊断；守",
-  "publishedAt": "2026-12-22T15:32:33Z"
+  "versionName": "1.1.278",
+  "versionCode": 467,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v467/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v467/worktime-release.apk",
+  "sha256": "43390672b886e50ce04b7928cfccb88362edeb671b6380613d2d4abbc84b5be3",
+  "notes": "fix(java): 回调内 NotificationHelper.notifyEvent 用 WorkTimeService.this",
+  "publishedAt": "2026-12-23T13:29:38Z"
 }
