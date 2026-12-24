@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.280",
-  "versionCode": 469,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v469/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v469/worktime-release.apk",
-  "sha256": "1c7666b0539f988abe9904fe251e5a55a30fe2018570def9e42eac843e4134fe",
-  "notes": "v1.1.280 修更新后部分设置回默认/旧值：上传成功按云端 updatedAt 校准 _cloudUpdatedAt、待上传标记/本地修改时刻持久化且云端旧设置不得覆盖未上传改动；SQLite 设置补全 holida",
-  "publishedAt": "2026-12-24T01:02:40Z"
+  "versionName": "1.1.281",
+  "versionCode": 470,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v470/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v470/worktime-release.apk",
+  "sha256": "9a6f86128e0313b9580c1b2acb61fa222eee095cc82dc4f850a1b8239f7843d0",
+  "notes": "v1.1.281 地图每次重启默认收起：启动无条件 apply(true)，不沿用上次展开态；wt_map_collapsed 不再进 SQLite _uiPrefs 备份；守卫 test_v1281",
+  "publishedAt": "2026-12-24T02:10:11Z"
 }
