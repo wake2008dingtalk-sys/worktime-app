@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.281",
-  "versionCode": 470,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v470/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v470/worktime-release.apk",
-  "sha256": "9a6f86128e0313b9580c1b2acb61fa222eee095cc82dc4f850a1b8239f7843d0",
-  "notes": "v1.1.281 地图每次重启默认收起：启动无条件 apply(true)，不沿用上次展开态；wt_map_collapsed 不再进 SQLite _uiPrefs 备份；守卫 test_v1281",
-  "publishedAt": "2026-12-24T02:10:11Z"
+  "versionName": "1.1.282",
+  "versionCode": 471,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v471/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v471/worktime-release.apk",
+  "sha256": "012466f234b7a473c04f1dfa37f45f74a81829f6017ded5f55a9f554a83a7188",
+  "notes": "v1.1.282 修图层入口被折叠键盖住：地图工具栏下移到折叠键下方 top:62，图层/路况/回工作点三键全露出；守卫 test_v1282",
+  "publishedAt": "2026-12-24T03:55:05Z"
 }
