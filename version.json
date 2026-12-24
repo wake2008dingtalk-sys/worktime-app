@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.279",
-  "versionCode": 468,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v468/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v468/worktime-release.apk",
-  "sha256": "fba374885b669f9d30f044d8dc83c02af011b092abbf5082d5c247647ba9d04d",
-  "notes": "v1.1.279 一次性修正 12-23（12:00 误判早退 → 19:00 正常下班，恢复 11h30m）与 12-22（补 21:00 下班，消昨日未签退提示）；守卫 test_v1279",
-  "publishedAt": "2026-12-23T14:28:42Z"
+  "versionName": "1.1.280",
+  "versionCode": 469,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v469/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v469/worktime-release.apk",
+  "sha256": "1c7666b0539f988abe9904fe251e5a55a30fe2018570def9e42eac843e4134fe",
+  "notes": "v1.1.280 修更新后部分设置回默认/旧值：上传成功按云端 updatedAt 校准 _cloudUpdatedAt、待上传标记/本地修改时刻持久化且云端旧设置不得覆盖未上传改动；SQLite 设置补全 holida",
+  "publishedAt": "2026-12-24T01:02:40Z"
 }
