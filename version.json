@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.282",
-  "versionCode": 471,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v471/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v471/worktime-release.apk",
-  "sha256": "012466f234b7a473c04f1dfa37f45f74a81829f6017ded5f55a9f554a83a7188",
-  "notes": "v1.1.282 修图层入口被折叠键盖住：地图工具栏下移到折叠键下方 top:62，图层/路况/回工作点三键全露出；守卫 test_v1282",
-  "publishedAt": "2026-12-24T03:55:05Z"
+  "versionName": "1.1.283",
+  "versionCode": 472,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v472/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v472/worktime-release.apk",
+  "sha256": "ce1549b14c4cf80e77749444442336c4c29bc45d99a53353d1bf4c90c785cb2e",
+  "notes": "v1.1.283 只升版本号，无功能改动（供真机测试更新链路）",
+  "publishedAt": "2026-12-24T05:04:26Z"
 }
