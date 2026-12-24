@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.283",
-  "versionCode": 472,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v472/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v472/worktime-release.apk",
-  "sha256": "ce1549b14c4cf80e77749444442336c4c29bc45d99a53353d1bf4c90c785cb2e",
-  "notes": "v1.1.283 只升版本号，无功能改动（供真机测试更新链路）",
-  "publishedAt": "2026-12-24T05:04:26Z"
+  "versionName": "1.1.284",
+  "versionCode": 473,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v473/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v473/worktime-release.apk",
+  "sha256": "d8cb00b9f81541465afb1178b95effadf4643aa9ff0ee42fa93167b3e519c3ed",
+  "notes": "v1.1.284 早班签退口径收口：统一重算当天本地通知（早班/手动签退后撤销 1002 到点签退提醒，撤销早班后重排；设置/记录/对账/恢复均触发）；记录行早班主显实际整点 21:00 且只标早班不挂正常；守卫 tes",
+  "publishedAt": "2026-12-24T14:29:00Z"
 }
