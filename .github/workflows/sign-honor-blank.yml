@@ -1,0 +1,50 @@
+name: Sign Honor blank package
+
+# 荣耀/OPPO/vivo/小米「应用验证」需要上传用正式包同一签名证书签过的空白包（官方 com.hihonor.localdev）。
+# 本工作流只做一件事：用 release keystore（Secrets）对已提交的官方空白包签名，并核对证书 MD5 与正式包一致。
+on:
+  workflow_dispatch:
+
+jobs:
+  sign:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check blank package
+        run: |
+          set -e
+          ls -la scripts/honor-blank/app-release-unsigned.apk
+          sha256sum scripts/honor-blank/app-release-unsigned.apk
+
+      - name: Sign blank package with release keystore
+        run: |
+          set -e
+          echo "$KEYSTORE_BASE64" | base64 -d > /tmp/release.keystore
+          mkdir -p out
+          $ANDROID_HOME/build-tools/34.0.0/zipalign -p 4 scripts/honor-blank/app-release-unsigned.apk /tmp/aligned.apk
+          # 与正式包同参数：v1+v2+v3 全开，minSdk 24 也不至于缺 v1 证书
+          $ANDROID_HOME/build-tools/34.0.0/apksigner sign \
+            --ks /tmp/release.keystore --ks-key-alias "$KEY_ALIAS" \
+            --ks-pass pass:"$KEYSTORE_PASSWORD" \
+            --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true \
+            --out out/WorkTime-honor-signed.apk /tmp/aligned.apk
+          $ANDROID_HOME/build-tools/34.0.0/apksigner verify --verbose --print-certs out/WorkTime-honor-signed.apk | tee out/verify.txt
+          # 证书 MD5 必须等于正式发布包签名证书 4C:74:FD:78:03:7F:7F:CC:F2:7C:6F:CB:69:02:E7:5B
+          grep -qi "4c74fd78037f7fccf27c6fcb6902e75b" out/verify.txt
+          echo "Certificate MD5 matches release APK"
+          sha256sum out/WorkTime-honor-signed.apk | tee out/WorkTime-honor-signed.apk.sha256
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+
+      - name: Upload signed blank package
+        uses: actions/upload-artifact@v4
+        with:
+          name: WorkTime-honor-signed
+          path: out/WorkTime-honor-signed.apk
+          retention-days: 30
