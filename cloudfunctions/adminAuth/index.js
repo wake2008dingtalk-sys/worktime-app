@@ -5,13 +5,21 @@
 //   环境变量：ADMIN_EMAIL（默认 3677877935@qq.com）、SMTP_HOST（默认 smtp.qq.com）、
 //             SMTP_PORT（默认 465）、SMTP_USER（默认同 ADMIN_EMAIL）、SMTP_PASS（QQ 邮箱 SMTP 授权码，必需）。
 //   （可选）AUTH_SALT：验证码哈希盐，建议在云开发控制台补一个随机串。
-const cloud = require('wx-server-sdk')
-const crypto = require('crypto')
-const nodemailer = require('nodemailer')
-
-cloud.init()
-const db = cloud.database()
-const _ = db.command
+let __bootErr = null
+let cloud = null
+let crypto = null
+let nodemailer = null
+try {
+  cloud = require('wx-server-sdk')
+  crypto = require('crypto')
+  nodemailer = require('nodemailer')
+  cloud.init()
+} catch (e) { __bootErr = e }
+let db = null
+let _ = null
+if (!__bootErr) {
+  try { db = cloud.database(); _ = db.command } catch (e) { __bootErr = e }
+}
 
 const C_CODES = 'adminAuthCodes'
 const C_DEVICES = 'adminDevices'
@@ -222,6 +230,11 @@ async function handleCheck(ev) {
 
 exports.main = async (event) => {
   const ev = event || {}
+  if (__bootErr) {
+    const msg = (__bootErr && (__bootErr.message || __bootErr)) || String(__bootErr)
+    console.error('[adminAuth] boot error:', __bootErr && (__bootErr.stack || msg))
+    return { code: 500, message: '云函数启动失败：' + msg }
+  }
   try {
     await ensureCollections()
     if (ev.action === 'request') return await handleRequest(ev)

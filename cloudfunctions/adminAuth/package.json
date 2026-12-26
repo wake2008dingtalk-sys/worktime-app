@@ -5,6 +5,10 @@
   "main": "index.js",
   "dependencies": {
     "wx-server-sdk": "~2.6.3",
-    "nodemailer": "^6.9.16"
+    "nodemailer": "^6.9.16",
+    "sax": "1.2.4"
+  },
+  "overrides": {
+    "sax": "1.2.4"
   }
 }
