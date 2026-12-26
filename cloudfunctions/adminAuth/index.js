@@ -396,7 +396,7 @@ async function handleSuperList(ev) {
   let devices = []
   let logs = []
   try {
-    const dres = await db.collection(C_DEVICES).where({}).limit(100).get()
+    const dres = await db.collection(C_DEVICES).where({ _id: _.exists(true) }).limit(100).get()
     devices = (dres.data || []).map(function (d) {
       return {
         deviceId: d.deviceId || '',
@@ -409,7 +409,7 @@ async function handleSuperList(ev) {
     }).sort(function (a, b) { return (b.lastSeenAt || 0) - (a.lastSeenAt || 0) })
   } catch (e) { console.error('[adminAuth] super list devices:', e && (e.message || e)) }
   try {
-    const lres = await db.collection(C_LOGS).where({}).limit(200).get()
+    const lres = await db.collection(C_LOGS).where({ _id: _.exists(true) }).limit(200).get()
     logs = (lres.data || []).map(function (x) {
       return { event: x.event || '', deviceId: x.deviceId || '', targetDeviceId: x.targetDeviceId || '', at: Number(x.at || 0) }
     }).sort(function (a, b) { return (b.at || 0) - (a.at || 0) }).slice(0, 50)
