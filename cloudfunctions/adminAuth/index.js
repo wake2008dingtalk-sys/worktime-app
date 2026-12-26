@@ -40,6 +40,14 @@ function maskEmail(email) {
   const tail = name.length >= 6 ? name.slice(-2) : name.slice(-1)
   return head + '***' + tail + dom
 }
+function loadLocalSecret() {
+  /* 兼容部署目录内的本地密钥文件 smtp.local.json（{ "SMTP_PASS": "..." }），仅本地封存、不入仓库/交付包；
+     若云端已配置环境变量 SMTP_PASS，则环境变量优先。 */
+  try {
+    const cfg = require('./smtp.local.json')
+    return cfg && typeof cfg.SMTP_PASS === 'string' ? cfg.SMTP_PASS : ''
+  } catch (e) { return '' }
+}
 function getCfg() {
   const adminEmail = String(process.env.ADMIN_EMAIL || '3677877935@qq.com').trim()
   const port = Number(process.env.SMTP_PORT || 465)
@@ -49,7 +57,7 @@ function getCfg() {
     port,
     secure: port === 465,
     user: process.env.SMTP_USER || adminEmail,
-    pass: process.env.SMTP_PASS || ''
+    pass: process.env.SMTP_PASS || loadLocalSecret()
   }
 }
 function codeDocId(deviceId) { return 'c_' + sha256('code:' + deviceId).slice(0, 32) }
