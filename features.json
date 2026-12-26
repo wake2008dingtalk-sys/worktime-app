@@ -912,5 +912,19 @@
     "platforms": [
       "android"
     ]
+  },
+  {
+    "id": "F62",
+    "group": "系统",
+    "name": "超级管理员",
+    "entry": "wt-super-row",
+    "impl": "adminAuth superRequest/superVerify/superList/superRevoke/superLogout / wt-super-page",
+    "storage": "wt_super_session(sessionStorage)",
+    "sync": false,
+    "since": "1.1.286",
+    "desc": "仅 Android APK 生效：设置→更多→超级管理员。获取权限须同时通过三项：完整开发者个人邮箱、发到该邮箱的 6 位验证码（5 分钟有效）、专用混合密码（服务端 PBKDF2 哈希存放于云函数环境变量/本地密钥文件，不进 APK/仓库）；通过后返回 30 分钟有效的超级管理员会话令牌（sessionStorage 保存，云端 adminSuperSessions 只存令牌哈希）。管理页可查看已授权设备（设备名/标识/授权时间/最近活动/有效期/本机标记）与最近验证日志，可收回其他设备授权（不能收回本机，收回后对方下次联网复核即回授权锁屏），退出或过期需重新验证；邮箱或密码错误 15 分钟内累计 8 次触发限流。",
+    "platforms": [
+      "android"
+    ]
   }
 ]
