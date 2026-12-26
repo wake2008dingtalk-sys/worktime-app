@@ -898,5 +898,19 @@
       "android",
       "ios"
     ]
+  },
+  {
+    "id": "F61",
+    "group": "系统",
+    "name": "管理员授权锁",
+    "entry": "wt-admin-lock",
+    "impl": "wtAdminLockGate / adminAuth",
+    "storage": "wt_admin_license",
+    "sync": false,
+    "since": "1.1.285",
+    "desc": "仅 Android APK 生效：启动最前面过闸，未授权只显示全屏管理员授权锁，不进入主界面、不恢复数据、不启定位/签到/通知/云同步；点「申请授权码」由云函数 adminAuth 生成 6 位一次性验证码（5 分钟有效、同设备 60 秒冷却、每日 40 封上限）发送到管理员个人邮箱 ADMIN_EMAIL；管理员把码给使用者输入核对，通过后云函数把该设备写入管理员授权设备白名单 adminDevices 并返回设备令牌；令牌存本机 localStorage 与 SQLite _uiPrefs 备份，之后启动本地校验即放行并后台 check 复核，云端删除该设备记录即收回授权（下次联网启动回锁）；管理员本人手机同样首次输一次邮箱码即进白名单长期免输；iOS/小程序不启用",
+    "platforms": [
+      "android"
+    ]
   }
 ]

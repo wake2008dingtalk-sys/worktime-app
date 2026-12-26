@@ -1,0 +1,10 @@
+{
+  "name": "adminAuth",
+  "version": "1.0.0",
+  "description": "WorkTime 管理员授权锁云函数（QQ 邮箱验证码 -> 设备白名单）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3",
+    "nodemailer": "^6.9.16"
+  }
+}
