@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.284",
-  "versionCode": 473,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v473/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v473/worktime-release.apk",
-  "sha256": "d8cb00b9f81541465afb1178b95effadf4643aa9ff0ee42fa93167b3e519c3ed",
-  "notes": "v1.1.284 早班签退口径收口：统一重算当天本地通知（早班/手动签退后撤销 1002 到点签退提醒，撤销早班后重排；设置/记录/对账/恢复均触发）；记录行早班主显实际整点 21:00 且只标早班不挂正常；守卫 tes",
-  "publishedAt": "2026-12-24T14:29:00Z"
+  "versionName": "1.1.285",
+  "versionCode": 474,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v474/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v474/worktime-release.apk",
+  "sha256": "09a9801ec160672afa8e04f4abedbc2682fc925ca072fe68aa3c3677a74896b3",
+  "notes": "v1.1.285 新增 Android 管理员授权锁：启动最前过闸（无授权只显示锁屏，不恢复数据/不启定位签退通知/不同步）；云函数 adminAuth 向管理员邮箱发 6 位一次性验证码，校验后写入管理员授权设备白名单",
+  "publishedAt": "2026-12-26T09:56:18Z"
 }
