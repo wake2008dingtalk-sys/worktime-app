@@ -926,5 +926,19 @@
     "platforms": [
       "android"
     ]
+  },
+  {
+    "id": "F63",
+    "group": "系统",
+    "name": "超级管理员进阶（设备设置/审计/SMTP测试/改密）",
+    "entry": "wt-super-page",
+    "impl": "adminAuth superUpdateDevice/superCleanupDevices/superTestMail/superPasswordRequest/superPasswordChange / wt-super-edit / wt-pw-*",
+    "storage": "adminSecurity(superPass pwv)",
+    "sync": false,
+    "since": "1.1.287",
+    "desc": "仅 Android APK 生效，超级管理员解锁后可用：①编辑设备备注（显示为设备名，最多24字）、设置有效期（保持当前/长期/7/30/90天）、冻结/解冻设备（冻结后 check 返回 frozen 拒绝放行；重新授权或解冻恢复；不能冻结/过期当前设备）；②清理 90 天未活动设备（跳过冻结与本机，同时删超管会话）；③发送 SMTP 测试邮件；④修改专用混合密码（需完整邮箱+旧密码+发到邮箱的6位改密验证码；PBKDF2 新盐新哈希存 adminSecurity/superPass 并递增 pwv 使全部超管会话失效）；⑤超管操作全审计（super_list/super_update_device/super_cleanup/super_test_mail/super_password_request/super_change_password/super_logout 等带 detail 写入 adminAuthLogs）。",
+    "platforms": [
+      "android"
+    ]
   }
 ]

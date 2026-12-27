@@ -26,6 +26,7 @@ const C_DEVICES = 'adminDevices'
 const C_LOGS = 'adminAuthLogs'
 const C_SUPER_CODES = 'adminSuperCodes'
 const C_SUPER_SESSIONS = 'adminSuperSessions'
+const C_SECURITY = 'adminSecurity'
 const CODE_TTL_MS = 5 * 60 * 1000
 const SUPER_SESSION_TTL_MS = 30 * 60 * 1000
 const SUPER_MAX_FAILS = 8
@@ -83,6 +84,20 @@ function getSuperCfg() {
     hash: String(process.env.SUPER_PASS_HASH || sec.SUPER_PASS_HASH || '')
   }
 }
+async function loadSecurity() {
+  try {
+    const r = await db.collection(C_SECURITY).doc('superPass').get()
+    return r && r.data ? r.data : null
+  } catch (e) { return null }
+}
+async function getSuperCfgAsync() {
+  const base = getSuperCfg()
+  const sec = await loadSecurity()
+  if (sec && typeof sec.hash === 'string' && sec.hash && typeof sec.salt === 'string' && sec.salt) {
+    return { salt: sec.salt, hash: sec.hash, pwv: Number(sec.pwv || 0) }
+  }
+  return { salt: base.salt, hash: base.hash, pwv: 0 }
+}
 function hashSuperPass(pass, salt) {
   return crypto.pbkdf2Sync(String(pass || ''), String(salt || ''), 12000, 32, 'sha256').toString('hex')
 }
@@ -99,7 +114,7 @@ function dayStartMs() {
   return now - ((now + tz) % (24 * 3600 * 1000))
 }
 async function ensureCollections() {
-  const names = [C_CODES, C_DEVICES, C_LOGS, C_SUPER_CODES, C_SUPER_SESSIONS]
+  const names = [C_CODES, C_DEVICES, C_LOGS, C_SUPER_CODES, C_SUPER_SESSIONS, C_SECURITY]
   for (let i = 0; i < names.length; i++) {
     try { await db.createCollection(names[i]) } catch (e) {
       const m = (e && e.message) || ''
@@ -131,29 +146,35 @@ async function sendCodeEmail(cfg, code, meta) {
     greetingTimeout: 8000,
     socketTimeout: 15000
   })
-  const isSuper = !!(meta && meta.kind === 'super')
+  const kind = (meta && meta.kind) || 'auth'
+  const isSuper = kind === 'super'
+  const isChange = kind === 'change'
   const timeStr = new Date(meta.at).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' })
   const lines = [
-    isSuper ? 'WorkTime 超级管理员验证' : 'WorkTime 管理员授权锁',
+    isChange ? 'WorkTime 超级管理员改密' : (isSuper ? 'WorkTime 超级管理员验证' : 'WorkTime 管理员授权锁'),
     '',
     '验证码：' + code + '（5 分钟内有效，仅可使用一次）'
   ]
   if (isSuper) lines.push('用途：App 内获取超级管理员权限（查看/管理授权设备与验证日志）')
+  if (isChange) lines.push('用途：修改 App 内超级管理员的专用混合密码')
   lines.push(
     '申请设备：' + (meta.deviceName || '未知设备'),
     '设备标识尾号：' + String(meta.deviceId).slice(-6),
     '申请时间：' + timeStr,
     '',
-    isSuper ? '如果这不是你本人发起的超级管理员验证，请忽略本邮件；不要把验证码告诉任何人。'
+    isSuper || isChange ? '如果这不是你本人发起的超级管理员操作，请立即忽略本邮件；不要把验证码告诉任何人。'
             : '如果这不是你本人发起的授权申请，请忽略本邮件；不要把验证码告诉不信任的人。'
   )
   const text = lines.join('\n')
-  await transporter.sendMail({
-    from: '"WorkTime 管理员授权" <' + cfg.user + '>',
-    to: cfg.adminEmail,
-    subject: isSuper ? 'WorkTime 超级管理员验证码' : 'WorkTime 管理员授权验证码',
-    text
-  })
+  await sendCodeEmail_subject(cfg, text, isChange ? 'WorkTime 超级管理员改密验证码' : (isSuper ? 'WorkTime 超级管理员验证码' : 'WorkTime 管理员授权验证码'))
+  async function sendCodeEmail_subject(c, txt, subj) {
+    await transporter.sendMail({
+      from: '"WorkTime 管理员授权" <' + c.user + '>',
+      to: c.adminEmail,
+      subject: subj,
+      text: txt
+    })
+  }
 }
 
 async function handleRequest(ev) {
@@ -220,6 +241,7 @@ async function handleVerify(ev) {
   }
   const token = crypto.randomBytes(24).toString('hex')
   const did = deviceDocId(deviceId)
+  const prevDev = await getDoc(C_DEVICES, did)
   await db.collection(C_CODES).doc(cid).update({ data: { used: true, usedAt: now } })
   await db.collection(C_DEVICES).doc(did).set({
     data: {
@@ -228,7 +250,9 @@ async function handleVerify(ev) {
       authorizedAt: now,
       lastSeenAt: now,
       expiresAt: null,
-      deviceName: String(ev.deviceName || rec.deviceName || '').slice(0, 64)
+      deviceName: String(ev.deviceName || rec.deviceName || '').slice(0, 64),
+      note: prevDev && typeof prevDev.note === 'string' ? prevDev.note : '',
+      frozen: false
     }
   })
   try { await db.collection(C_LOGS).add({ data: { event: 'verify', deviceId, at: now } }) } catch (e) {}
@@ -244,6 +268,9 @@ async function handleCheck(ev) {
   if (!rec) return { code: 0, data: { authorized: false, reason: 'not_found' } }
   if (rec.expiresAt != null && Date.now() > Number(rec.expiresAt)) {
     return { code: 0, data: { authorized: false, reason: 'expired' } }
+  }
+  if (rec.frozen === true) {
+    return { code: 0, data: { authorized: false, reason: 'frozen' } }
   }
   if (!safeEq(sha256(token), rec.tokenHash)) {
     return { code: 0, data: { authorized: false, reason: 'token_mismatch' } }
@@ -272,16 +299,16 @@ async function superFailCount(deviceId, sinceMs) {
 async function addAuthLog(data) {
   try { await db.collection(C_LOGS).add({ data: data }) } catch (e) {}
 }
-function checkSuperIdentity(ev) {
+async function checkSuperIdentity(ev) {
   const cfg = getCfg()
-  const scfg = getSuperCfg()
+  const scfg = await getSuperCfgAsync()
   if (!scfg.hash || !scfg.salt) return { code: 503, message: '管理员尚未配置超级管理员混合密码' }
   const email = String(ev.email || '').trim().toLowerCase()
   const password = String(ev.password || '')
   const emailOk = !!email && email === cfg.adminEmail.toLowerCase()
   const passOk = !!password && safeEq(hashSuperPass(password, scfg.salt), scfg.hash)
   if (!emailOk || !passOk) return { code: 403, message: '邮箱或混合密码不正确' }
-  return { code: 0 }
+  return { code: 0, cfg, scfg }
 }
 
 async function handleSuperRequest(ev) {
@@ -291,12 +318,12 @@ async function handleSuperRequest(ev) {
   if (await superFailCount(deviceId, now - SUPER_FAIL_WINDOW_MS) >= SUPER_MAX_FAILS) {
     return { code: 429, message: '尝试次数过多，请 15 分钟后再试' }
   }
-  const idr = checkSuperIdentity(ev)
+  const idr = await checkSuperIdentity(ev)
   if (idr.code !== 0) {
     if (idr.code === 403) await addAuthLog({ event: 'super_fail', deviceId, at: now })
     return idr
   }
-  const cfg = getCfg()
+  const cfg = idr.cfg || getCfg()
   if (!cfg.pass) {
     return { code: 503, message: '管理员尚未配置邮箱 SMTP 授权码（云函数环境变量 SMTP_PASS），暂时无法发送验证码' }
   }
@@ -349,7 +376,7 @@ async function handleSuperVerify(ev) {
   if (await superFailCount(deviceId, now - SUPER_FAIL_WINDOW_MS) >= SUPER_MAX_FAILS) {
     return { code: 429, message: '尝试次数过多，请 15 分钟后再试' }
   }
-  const idr = checkSuperIdentity(ev)
+  const idr = await checkSuperIdentity(ev)
   if (idr.code !== 0) {
     if (idr.code === 403) await addAuthLog({ event: 'super_fail', deviceId, at: now })
     return idr
@@ -372,7 +399,7 @@ async function handleSuperVerify(ev) {
   const expiresAt = now + SUPER_SESSION_TTL_MS
   await db.collection(C_SUPER_CODES).doc(cid).update({ data: { used: true, usedAt: now } })
   await db.collection(C_SUPER_SESSIONS).doc(superSessionDocId(deviceId)).set({
-    data: { deviceId, tokenHash: sha256(token), createdAt: now, expiresAt }
+    data: { deviceId, tokenHash: sha256(token), createdAt: now, expiresAt, pwv: Number((idr.scfg && idr.scfg.pwv) || 0) }
   })
   await addAuthLog({ event: 'super_verify', deviceId, at: now })
   return { code: 0, data: { superToken: token, expiresAt, ttlSec: SUPER_SESSION_TTL_MS / 1000 } }
@@ -385,6 +412,10 @@ async function verifySuperSession(ev) {
   const rec = await getDoc(C_SUPER_SESSIONS, superSessionDocId(deviceId))
   if (!rec || !safeEq(sha256(token), rec.tokenHash) || Date.now() > Number(rec.expiresAt || 0)) {
     return { code: 401, message: '超级管理员验证已过期，请重新验证' }
+  }
+  const cur = await getSuperCfgAsync()
+  if (Number(rec.pwv || 0) !== Number(cur.pwv || 0)) {
+    return { code: 401, message: '混合密码已变更，请重新验证超级管理员' }
   }
   return { code: 0, rec }
 }
@@ -404,6 +435,8 @@ async function handleSuperList(ev) {
         authorizedAt: Number(d.authorizedAt || 0),
         lastSeenAt: Number(d.lastSeenAt || 0),
         expiresAt: d.expiresAt == null ? null : Number(d.expiresAt),
+        note: typeof d.note === 'string' ? d.note : '',
+        frozen: d.frozen === true,
         current: d.deviceId === deviceId
       }
     }).sort(function (a, b) { return (b.lastSeenAt || 0) - (a.lastSeenAt || 0) })
@@ -411,9 +444,10 @@ async function handleSuperList(ev) {
   try {
     const lres = await db.collection(C_LOGS).where({ _id: _.exists(true) }).limit(200).get()
     logs = (lres.data || []).map(function (x) {
-      return { event: x.event || '', deviceId: x.deviceId || '', targetDeviceId: x.targetDeviceId || '', at: Number(x.at || 0) }
+      return { event: x.event || '', deviceId: x.deviceId || '', targetDeviceId: x.targetDeviceId || '', detail: String(x.detail || '').slice(0, 160), at: Number(x.at || 0) }
     }).sort(function (a, b) { return (b.at || 0) - (a.at || 0) }).slice(0, 50)
   } catch (e) { console.error('[adminAuth] super list logs:', e && (e.message || e)) }
+  await addAuthLog({ event: 'super_list', deviceId, at: Date.now() })
   return { code: 0, data: { devices, logs, serverTime: Date.now() } }
 }
 
@@ -442,8 +476,215 @@ async function handleSuperLogout(ev) {
   const deviceId = String(ev.deviceId || '')
   if (DEVICE_RE.test(deviceId)) {
     try { await db.collection(C_SUPER_SESSIONS).doc(superSessionDocId(deviceId)).remove() } catch (e) {}
+    await addAuthLog({ event: 'super_logout', deviceId, at: Date.now() })
   }
   return { code: 0, message: '已退出超级管理员' }
+}
+
+/* ===== v1.1.287 超级管理员进阶：设备备注/有效期/冻结解冻、批量清理、SMTP 测试、改密、操作审计 ===== */
+const SUPER_NOTE_MAX = 24
+async function handleSuperUpdateDevice(ev) {
+  const vr = await verifySuperSession(ev)
+  if (vr.code !== 0) return vr
+  const deviceId = String(ev.deviceId || '')
+  const target = String(ev.targetDeviceId || '')
+  if (!DEVICE_RE.test(target)) return { code: 400, message: '目标设备标识无效' }
+  const patch = {}
+  const changes = []
+  if (Object.prototype.hasOwnProperty.call(ev, 'note')) {
+    const note = String(ev.note == null ? '' : ev.note).trim().slice(0, SUPER_NOTE_MAX)
+    if (/[\u0000-\u001f]/.test(note)) return { code: 400, message: '备注含非法字符' }
+    patch.note = note
+    changes.push('note=' + (note || '(空)'))
+  }
+  if (Object.prototype.hasOwnProperty.call(ev, 'frozen')) {
+    const frozen = !!ev.frozen
+    if (target === deviceId && frozen) return { code: 403, message: '不能冻结当前设备' }
+    patch.frozen = frozen
+    changes.push('frozen=' + frozen)
+  }
+  if (Object.prototype.hasOwnProperty.call(ev, 'expiresAt')) {
+    let exp = null
+    if (ev.expiresAt !== null && ev.expiresAt !== undefined && ev.expiresAt !== '') {
+      exp = Number(ev.expiresAt)
+      if (!isFinite(exp) || exp <= 0) return { code: 400, message: '有效期时间无效' }
+      if (target === deviceId && exp <= Date.now()) return { code: 403, message: '不能把当前设备设为已过期' }
+    }
+    patch.expiresAt = exp
+    changes.push('expiresAt=' + (exp == null ? '长期' : exp))
+  }
+  if (!changes.length) return { code: 400, message: '没有可修改的内容' }
+  const did = deviceDocId(target)
+  const rec = await getDoc(C_DEVICES, did)
+  if (!rec) return { code: 404, message: '设备不存在或已收回' }
+  try {
+    await db.collection(C_DEVICES).doc(did).update({ data: patch })
+  } catch (e) {
+    console.error('[adminAuth] super update device:', e && (e.message || e))
+    return { code: 500, message: '保存失败，请稍后重试' }
+  }
+  await addAuthLog({ event: 'super_update_device', deviceId, targetDeviceId: target, detail: changes.join('; ').slice(0, 120), at: Date.now() })
+  return { code: 0, message: '已保存设备设置', data: patch }
+}
+
+async function handleSuperCleanupDevices(ev) {
+  const vr = await verifySuperSession(ev)
+  if (vr.code !== 0) return vr
+  const deviceId = String(ev.deviceId || '')
+  let days = Number(ev.days == null ? 90 : ev.days)
+  if (!isFinite(days) || days < 1) days = 90
+  if (days > 3650) days = 3650
+  const cutoff = Date.now() - days * 86400000
+  let removed = 0
+  try {
+    const dres = await db.collection(C_DEVICES).where({ _id: _.exists(true) }).limit(100).get()
+    const list = dres.data || []
+    for (let i = 0; i < list.length; i++) {
+      const d = list[i]
+      const id = String(d.deviceId || '')
+      if (!DEVICE_RE.test(id) || id === deviceId) continue
+      if (d.frozen === true) continue
+      if (Number(d.lastSeenAt || 0) >= cutoff) continue
+      try {
+        await db.collection(C_DEVICES).doc(deviceDocId(id)).remove()
+        try { await db.collection(C_SUPER_SESSIONS).doc(superSessionDocId(id)).remove() } catch (e2) {}
+        removed++
+      } catch (e3) { console.error('[adminAuth] cleanup device:', id, e3 && e3.message) }
+    }
+  } catch (e) {
+    console.error('[adminAuth] super cleanup:', e && (e.message || e))
+    return { code: 500, message: '清理失败，请稍后重试' }
+  }
+  await addAuthLog({ event: 'super_cleanup', deviceId, detail: 'days=' + days + '; removed=' + removed, at: Date.now() })
+  return { code: 0, message: removed > 0 ? '已清理 ' + removed + ' 台 ' + days + ' 天未活动设备' : '没有符合条件的设备', data: { removed, days } }
+}
+
+async function handleSuperTestMail(ev) {
+  const vr = await verifySuperSession(ev)
+  if (vr.code !== 0) return vr
+  const deviceId = String(ev.deviceId || '')
+  const cfg = getCfg()
+  if (!cfg.pass) return { code: 503, message: '管理员尚未配置邮箱 SMTP 授权码（云函数环境变量 SMTP_PASS），暂时无法发信' }
+  try {
+    const transporter = nodemailer.createTransport({
+      host: cfg.host,
+      port: cfg.port,
+      secure: cfg.secure,
+      auth: { user: cfg.user, pass: cfg.pass },
+      connectionTimeout: 10000,
+      greetingTimeout: 8000,
+      socketTimeout: 15000
+    })
+    await transporter.sendMail({
+      from: '"WorkTime 管理员授权" <' + cfg.user + '>',
+      to: cfg.adminEmail,
+      subject: 'WorkTime 管理员授权 SMTP 测试',
+      text: '这是一封 SMTP 连通性测试邮件。\n\n发送时间：' + new Date().toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' }) + '\n发起设备尾号：' + deviceId.slice(-6) + '\n\n收到本邮件说明管理员邮箱 SMTP 配置可用。'
+    })
+  } catch (e) {
+    console.error('[adminAuth] super test mail failed:', e && (e.message || e))
+    await addAuthLog({ event: 'super_test_mail_fail', deviceId, at: Date.now() })
+    return { code: 502, message: '测试邮件发送失败，请检查管理员邮箱 SMTP 配置' }
+  }
+  await addAuthLog({ event: 'super_test_mail', deviceId, at: Date.now() })
+  return { code: 0, message: '测试邮件已发送到管理员邮箱' }
+}
+
+function superPwCodeDocId(deviceId) { return 'p_' + sha256('superpwcode:' + deviceId).slice(0, 32) }
+function hashSuperPwCode(deviceId, email, code) {
+  const cfg = getCfg()
+  const salt = process.env.AUTH_SALT || ('wt-admin-auth:' + cfg.user + ':' + cfg.pass)
+  return sha256(salt + '|superpw|' + deviceId + '|' + String(email || '').toLowerCase() + '|' + code)
+}
+
+async function handleSuperPasswordRequest(ev) {
+  const vr = await verifySuperSession(ev)
+  if (vr.code !== 0) return vr
+  const deviceId = String(ev.deviceId || '')
+  const now = Date.now()
+  if (await superFailCount(deviceId, now - SUPER_FAIL_WINDOW_MS) >= SUPER_MAX_FAILS) {
+    return { code: 429, message: '尝试次数过多，请 15 分钟后再试' }
+  }
+  const idr = await checkSuperIdentity(ev)
+  if (idr.code !== 0) {
+    if (idr.code === 403) await addAuthLog({ event: 'super_fail', deviceId, at: now })
+    return idr
+  }
+  const cfg = idr.cfg || getCfg()
+  if (!cfg.pass) return { code: 503, message: '管理员尚未配置邮箱 SMTP 授权码，暂时无法发送验证码' }
+  const cid = superPwCodeDocId(deviceId)
+  const prev = await getDoc(C_SUPER_CODES, cid)
+  const lastSent = prev ? Number(prev.lastSentAt || prev.createdAt || 0) : 0
+  if (lastSent && now - lastSent < COOLDOWN_MS) {
+    const wait = Math.max(1, Math.ceil((COOLDOWN_MS - (now - lastSent)) / 1000))
+    return { code: 429, message: '申请太频繁，请 ' + wait + ' 秒后再试', data: { retryAfter: wait } }
+  }
+  try {
+    const cres = await db.collection(C_LOGS).where({ event: 'super_password_request', at: _.gte(dayStartMs()) }).limit(200).get()
+    if ((cres.data || []).length >= 10) return { code: 429, message: '今日改密验证码发送次数已达上限，请明天再试' }
+  } catch (e) {}
+  const code = String(parseInt(crypto.randomBytes(4).toString('hex'), 16) % 1000000).padStart(6, '0')
+  const email = String(ev.email || '').trim().toLowerCase()
+  const doc = {
+    deviceId, email, codeHash: hashSuperPwCode(deviceId, email, code),
+    createdAt: now, lastSentAt: now, expiresAt: now + CODE_TTL_MS, tries: 0, used: false
+  }
+  await db.collection(C_SUPER_CODES).doc(cid).set({ data: doc })
+  try {
+    await sendCodeEmail(cfg, code, { deviceId, deviceName: '修改混合密码', at: now, kind: 'change' })
+  } catch (e) {
+    console.error('[adminAuth] super pw mail failed:', e && (e.message || e))
+    try { await db.collection(C_SUPER_CODES).doc(cid).update({ data: { used: true, expiresAt: 0, lastSentAt: 0, sendFailed: true } }) } catch (e2) {}
+    await addAuthLog({ event: 'super_password_request_fail', deviceId, at: now })
+    return { code: 502, message: '验证码邮件发送失败，请稍后重试（请检查管理员邮箱 SMTP 配置）' }
+  }
+  await addAuthLog({ event: 'super_password_request', deviceId, at: now })
+  return { code: 0, data: { maskedEmail: maskEmail(cfg.adminEmail), expiresIn: CODE_TTL_MS / 1000, cooldown: COOLDOWN_MS / 1000 } }
+}
+
+async function handleSuperPasswordChange(ev) {
+  const vr = await verifySuperSession(ev)
+  if (vr.code !== 0) return vr
+  const deviceId = String(ev.deviceId || '')
+  const now = Date.now()
+  if (await superFailCount(deviceId, now - SUPER_FAIL_WINDOW_MS) >= SUPER_MAX_FAILS) {
+    return { code: 429, message: '尝试次数过多，请 15 分钟后再试' }
+  }
+  const idr = await checkSuperIdentity(ev)
+  if (idr.code !== 0) {
+    if (idr.code === 403) await addAuthLog({ event: 'super_fail', deviceId, at: now })
+    return idr
+  }
+  const newPassword = String(ev.newPassword || '')
+  if (newPassword.length < 8 || newPassword.length > 64 || !/[A-Za-z]/.test(newPassword) || !/\d/.test(newPassword)) {
+    return { code: 400, message: '新混合密码需 8–64 位且同时包含字母和数字' }
+  }
+  if (newPassword === String(ev.password || '')) return { code: 400, message: '新混合密码不能与旧密码相同' }
+  const code = String(ev.code || '').trim()
+  if (!/^\d{6}$/.test(code)) return { code: 400, message: '请输入 6 位数字验证码' }
+  const cid = superPwCodeDocId(deviceId)
+  const rec = await getDoc(C_SUPER_CODES, cid)
+  if (!rec) return { code: 400, message: '请先获取改密验证码' }
+  if (rec.used) return { code: 410, message: '改密验证码已使用，请重新获取' }
+  if (now > Number(rec.expiresAt || 0)) return { code: 410, message: '改密验证码已过期，请重新获取' }
+  if (Number(rec.tries || 0) >= MAX_TRIES) return { code: 429, message: '错误次数过多，请重新获取改密验证码' }
+  const email = String(ev.email || '').trim().toLowerCase()
+  if (!safeEq(hashSuperPwCode(deviceId, email, code), rec.codeHash)) {
+    const tries = Number(rec.tries || 0) + 1
+    try { await db.collection(C_SUPER_CODES).doc(cid).update({ data: { tries } }) } catch (e) {}
+    return { code: 403, message: '验证码不正确，还可尝试 ' + (MAX_TRIES - tries) + ' 次', data: { remaining: MAX_TRIES - tries } }
+  }
+  const newSalt = crypto.randomBytes(16).toString('hex')
+  const newHash = hashSuperPass(newPassword, newSalt)
+  const curSec = await loadSecurity()
+  const nextPwv = Number((curSec && curSec.pwv) || 0) + 1
+  await db.collection(C_SUPER_CODES).doc(cid).update({ data: { used: true, usedAt: now } })
+  await db.collection(C_SECURITY).doc('superPass').set({
+    data: { salt: newSalt, hash: newHash, pwv: nextPwv, updatedAt: now, updatedBy: deviceId }
+  })
+  try { await db.collection(C_SUPER_SESSIONS).doc(superSessionDocId(deviceId)).remove() } catch (e2) {}
+  await addAuthLog({ event: 'super_change_password', deviceId, detail: '全部超级管理员会话已失效', at: now })
+  return { code: 0, message: '混合密码已修改，全部超级管理员会话已失效，请用新密码重新验证' }
 }
 
 exports.main = async (event) => {
@@ -462,6 +703,11 @@ exports.main = async (event) => {
     if (ev.action === 'superVerify') return await handleSuperVerify(ev)
     if (ev.action === 'superList') return await handleSuperList(ev)
     if (ev.action === 'superRevoke') return await handleSuperRevoke(ev)
+    if (ev.action === 'superUpdateDevice') return await handleSuperUpdateDevice(ev)
+    if (ev.action === 'superCleanupDevices') return await handleSuperCleanupDevices(ev)
+    if (ev.action === 'superTestMail') return await handleSuperTestMail(ev)
+    if (ev.action === 'superPasswordRequest') return await handleSuperPasswordRequest(ev)
+    if (ev.action === 'superPasswordChange') return await handleSuperPasswordChange(ev)
     if (ev.action === 'superLogout') return await handleSuperLogout(ev)
     return { code: 400, message: '未知操作' }
   } catch (e) {
