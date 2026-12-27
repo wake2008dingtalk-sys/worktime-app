@@ -969,5 +969,21 @@
       "android",
       "wechat-miniprogram"
     ]
+  },
+  {
+    "id": "F66",
+    "group": "外观",
+    "name": "入场动画仅首次完整播放",
+    "entry": "#app-splash / splash_once_done",
+    "impl": "wtSplashShouldPlay / __playSplash / head wt-splash-skip",
+    "storage": "splash_once_done",
+    "sync": false,
+    "since": "1.1.290",
+    "desc": "双端同源（APK 生效）：设备首次进入主页时完整播放 4.0 秒纯 CSS 入场动画并永久写入 localStorage.splash_once_done=1（同时写旧标记 splash_full_at 兼容）；之后每次启动直接进入主页——<head> 内联脚本在首帧前按标记给 html 加 wt-splash-skip 隐藏 #app-splash，主脚本删除开屏节点且不播放（移除 0.55s 快版、移除后台返回超 1.2s 重播）；老用户已有 splash_full_at 时迁移为已完成，不重播。",
+    "platforms": [
+      "android",
+      "ios",
+      "web"
+    ]
   }
 ]
