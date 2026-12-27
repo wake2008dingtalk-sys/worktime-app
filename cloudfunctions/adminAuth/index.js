@@ -1126,7 +1126,7 @@ async function handleSuperWechatUnbind(ev) {
   return { code: 0, message: '已解除管理员微信绑定' }
 }
 
-async function createMiniProgramScheme() {
+async function generateSchemeOnce(envVersion) {
   try {
     if (!cloud || !cloud.openapi || !cloud.openapi.urlscheme || typeof cloud.openapi.urlscheme.generate !== 'function') {
       return { link: '', err: 'no_openapi' }
@@ -1135,7 +1135,7 @@ async function createMiniProgramScheme() {
       jumpWxa: { path: '/pages/admin-auth/admin-auth', query: 'from=apk' },
       isExpire: true,
       expireTime: Math.floor(Date.now() / 1000) + 86400,
-      envVersion: String(process.env.WX_SCHEME_ENV || 'release')
+      envVersion: envVersion
     })
     const link = res && (res.openlink || res.openLink || '')
     if (typeof link === 'string' && link.indexOf('weixin://') === 0) return { link: link, err: '' }
@@ -1143,9 +1143,21 @@ async function createMiniProgramScheme() {
   } catch (e) {
     const code = e && (e.errCode != null ? e.errCode : (e.errcode != null ? e.errcode : ''))
     const msg = e && (e.errMsg || e.errmsg || e.message || 'error')
-    console.error('[adminAuth] wxa scheme generate failed:', code, msg)
+    console.error('[adminAuth] wxa scheme generate failed:', envVersion, code, msg)
     return { link: '', err: (code ? code + ':' : '') + String(msg || 'error') }
   }
+}
+async function createMiniProgramScheme() {
+  const fixed = String(process.env.WX_SCHEME_ENV || '').trim()
+  const versions = fixed ? [fixed] : ['release', 'trial']
+  let lastErr = ''
+  for (let i = 0; i < versions.length; i++) {
+    const r = await generateSchemeOnce(versions[i])
+    if (r.link) return r
+    lastErr = r.err || 'empty'
+    if (lastErr === 'no_openapi') break
+  }
+  return { link: '', err: lastErr || 'empty' }
 }
 
 /* 云调用 openapi 只在「小程序端触发」的云函数里可靠鉴权；APK 触发的调用拿不到微信上下文。
@@ -1193,6 +1205,18 @@ async function handleSuperWechatStart(ev) {
     const gen = await createMiniProgramScheme()
     launchScheme = gen.link || ''
     launchNote = gen.err || ''
+    if (!launchScheme) {
+      const raw = String(launchNote || '')
+      if (/INVALID_WX_ACCESS_TOKEN|-501001/i.test(raw)) {
+        launchNote = '尚未缓存跳转链接：请先手动打开小程序「设置 → 超级管理员授权」页一次，看到“APK 自动跳转：已生成”后再回 App 点微信授权'
+      } else if (/40002|85407|85408/i.test(raw)) {
+        launchNote = '小程序为个人主体或未开通 URL Scheme 权限（' + raw + '），无法自动跳转，请手动打开小程序授权页'
+      } else if (/85079/.test(raw)) {
+        launchNote = '小程序尚无正式发布版本（85079），请先发布或设为体验版'
+      } else if (/40165/.test(raw)) {
+        launchNote = '发布版小程序里还没有授权页（40165），请先发布含授权页的版本'
+      }
+    }
     if (launchScheme) {
       try {
         await db.collection(C_WECHAT_PROFILE).doc('profile').set({
