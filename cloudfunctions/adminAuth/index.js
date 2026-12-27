@@ -1110,11 +1110,11 @@ async function handleSuperWechatBind(ev) {
   if (Date.now() > Number(rec.expiresAt || 0)) return { code: 410, message: '绑定码已过期，请在 APK 重新生成' }
   const now = Date.now()
   await db.collection(C_SUPER_CODES).doc(cid).update({ data: { used: true, usedAt: now } })
-  await db.collection(C_WECHAT_PROFILE).doc('profile').set({
-    data: { openid, boundAt: now, boundByDeviceId: String(rec.adminDeviceId || ''), updatedAt: now }
-  })
-  await addAuthLog({ event: 'super_wechat_bind', deviceId: String(rec.adminDeviceId || ''), detail: 'openid=' + maskOpenid(openid), at: now })
-  return { code: 0, message: '已绑定为超级管理员微信' }
+  const baseProfile = { openid, boundAt: now, boundByDeviceId: String(rec.adminDeviceId || ''), updatedAt: now }
+  await db.collection(C_WECHAT_PROFILE).doc('profile').set({ data: baseProfile })
+  const prof = await refreshWechatScheme(baseProfile)
+  await addAuthLog({ event: 'super_wechat_bind', deviceId: String(rec.adminDeviceId || ''), detail: 'openid=' + maskOpenid(openid) + ';scheme=' + (prof.launchScheme ? '1' : '0'), at: now })
+  return { code: 0, message: '已绑定为超级管理员微信', data: { launchSchemeReady: !!(prof.launchScheme && Number(prof.launchSchemeExp || 0) > Date.now() + 30000), schemeNote: prof.launchSchemeError || '' } }
 }
 
 async function handleSuperWechatUnbind(ev) {
@@ -1128,20 +1128,47 @@ async function handleSuperWechatUnbind(ev) {
 
 async function createMiniProgramScheme() {
   try {
-    if (!cloud || !cloud.openapi || !cloud.openapi.urlscheme || typeof cloud.openapi.urlscheme.generate !== 'function') return ''
+    if (!cloud || !cloud.openapi || !cloud.openapi.urlscheme || typeof cloud.openapi.urlscheme.generate !== 'function') {
+      return { link: '', err: 'no_openapi' }
+    }
     const res = await cloud.openapi.urlscheme.generate({
-      jumpWxa: { path: 'pages/admin-auth/admin-auth', query: 'from=apk' },
+      jumpWxa: { path: '/pages/admin-auth/admin-auth', query: 'from=apk' },
       isExpire: true,
-      expireType: 1,
       expireTime: Math.floor(Date.now() / 1000) + 86400,
       envVersion: String(process.env.WX_SCHEME_ENV || 'release')
     })
     const link = res && (res.openlink || res.openLink || '')
-    return typeof link === 'string' && /^weixin:\/\//.test(link) ? link : ''
+    if (typeof link === 'string' && link.indexOf('weixin://') === 0) return { link: link, err: '' }
+    return { link: '', err: 'empty' }
   } catch (e) {
-    console.error('[adminAuth] wxa scheme generate failed:', e && (e.errMsg || e.message || e))
-    return ''
+    const code = e && (e.errCode != null ? e.errCode : (e.errcode != null ? e.errcode : ''))
+    const msg = e && (e.errMsg || e.errmsg || e.message || 'error')
+    console.error('[adminAuth] wxa scheme generate failed:', code, msg)
+    return { link: '', err: (code ? code + ':' : '') + String(msg || 'error') }
   }
+}
+
+/* 云调用 openapi 只在「小程序端触发」的云函数里可靠鉴权；APK 触发的调用拿不到微信上下文。
+   所以在小程序绑定/列表/同意时预生成并缓存 scheme 到 adminWechat/profile，APK 发起授权时直接复用缓存。 */
+async function refreshWechatScheme(profile) {
+  const now = Date.now()
+  const exp = Number(profile.launchSchemeExp || 0)
+  if (profile.launchScheme && exp > now + 6 * 3600 * 1000) return profile
+  const gen = await createMiniProgramScheme()
+  const keepOld = !!(profile.launchScheme && exp > now + 30000)
+  const next = Object.assign({}, profile, {
+    launchScheme: gen.link || (keepOld ? profile.launchScheme : ''),
+    launchSchemeExp: gen.link ? now + 86400 * 1000 - 60000 : exp,
+    launchSchemeAt: gen.link ? now : Number(profile.launchSchemeAt || 0),
+    launchSchemeError: gen.link ? '' : String(gen.err || 'empty').slice(0, 120),
+    updatedAt: now
+  })
+  try {
+    await db.collection(C_WECHAT_PROFILE).doc('profile').set({ data: next })
+  } catch (e) {
+    console.error('[adminAuth] refreshWechatScheme save:', e && (e.message || e))
+  }
+  return next
 }
 
 async function handleSuperWechatStart(ev) {
@@ -1157,9 +1184,25 @@ async function handleSuperWechatStart(ev) {
   await db.collection(C_WECHAT_REQS).doc(rid).set({
     data: { deviceId, deviceName, pollHash: sha256(pollKey), status: 'pending', createdAt: now, expiresAt: now + 180000, consumed: false }
   })
-  const launchScheme = await createMiniProgramScheme()
+  let launchScheme = ''
+  let launchNote = ''
+  const cachedExp = Number(profile.launchSchemeExp || 0)
+  if (profile.launchScheme && cachedExp > now + 30000) {
+    launchScheme = profile.launchScheme
+  } else {
+    const gen = await createMiniProgramScheme()
+    launchScheme = gen.link || ''
+    launchNote = gen.err || ''
+    if (launchScheme) {
+      try {
+        await db.collection(C_WECHAT_PROFILE).doc('profile').set({
+          data: Object.assign({}, profile, { launchScheme: launchScheme, launchSchemeExp: now + 86400 * 1000 - 60000, launchSchemeAt: now, launchSchemeError: '', updatedAt: now })
+        })
+      } catch (e) {}
+    }
+  }
   await addAuthLog({ event: 'super_wechat_start', deviceId, detail: 'launch=' + (launchScheme ? 'scheme' : 'manual'), at: now })
-  return { code: 0, data: { requestId: rid, pollKey, expiresIn: 180, deviceName, launchScheme } }
+  return { code: 0, data: { requestId: rid, pollKey, expiresIn: 180, deviceName, launchScheme, launchNote: launchScheme ? '' : String(launchNote || 'not_ready').slice(0, 140) } }
 }
 
 async function handleSuperWechatPoll(ev) {
@@ -1185,8 +1228,9 @@ async function handleSuperWechatPoll(ev) {
 async function handleSuperWechatList(ev) {
   const openid = getWxOpenid()
   if (!openid) return { code: 403, message: '请在微信小程序内打开' }
-  const profile = await getWechatProfile()
+  let profile = await getWechatProfile()
   if (!profile || !safeEq(openid, profile.openid)) return { code: 403, message: '当前微信未绑定为超级管理员' }
+  profile = await refreshWechatScheme(profile)
   let list = []
   try {
     const res = await db.collection(C_WECHAT_REQS).where({ _id: _.exists(true) }).limit(100).get()
@@ -1200,7 +1244,8 @@ async function handleSuperWechatList(ev) {
       }
     }).sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0) })
   } catch (e) { console.error('[adminAuth] wx list:', e && (e.message || e)) }
-  return { code: 0, data: { bound: true, openidMasked: maskOpenid(openid), boundAt: toMs(profile.boundAt), list: list } }
+  const schemeReady = !!(profile.launchScheme && Number(profile.launchSchemeExp || 0) > Date.now() + 30000)
+  return { code: 0, data: { bound: true, openidMasked: maskOpenid(openid), boundAt: toMs(profile.boundAt), list: list, launchSchemeReady: schemeReady, schemeNote: schemeReady ? '' : String(profile.launchSchemeError || '未生成').slice(0, 120) } }
 }
 
 async function handleSuperWechatApprove(ev) {

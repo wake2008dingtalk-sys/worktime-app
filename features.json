@@ -1000,5 +1000,20 @@
       "android",
       "wechat-miniprogram"
     ]
+  },
+  {
+    "id": "F68",
+    "group": "系统",
+    "name": "微信授权 Scheme 缓存与失败诊断",
+    "entry": "wt-wx-login-msg / admin-auth scheme status",
+    "impl": "adminAuth refreshWechatScheme + pages/admin-auth launchSchemeReady/schemeNote",
+    "storage": "adminWechat/profile.launchScheme",
+    "sync": false,
+    "since": "1.1.292",
+    "desc": "修复自动跳转不生效：urlscheme.generate 改由小程序端触发的云函数（superWechatBind/superWechatList/superWechatApprove 后）调用并缓存到 adminWechat/profile.launchScheme/launchSchemeExp（6 小时内复用；失败记录 launchSchemeError）；path 修正为 /pages/admin-auth/admin-auth，去掉错误 expireType 仅传 isExpire+expireTime≈now+86400（官方示例）；APK 触发 superWechatStart 时优先复用缓存 scheme，取不到再降级尝试并返回 launchNote；APK 回退文案显示「自动跳转不可用：<原因>」，点击后 1.8 秒仍在 App 内则提示手动打开；小程序授权页显示「APK 自动跳转：已生成/不可用（原因）」。",
+    "platforms": [
+      "android",
+      "wechat-miniprogram"
+    ]
   }
 ]
