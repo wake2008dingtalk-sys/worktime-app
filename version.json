@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.291",
-  "versionCode": 480,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v480/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v480/worktime-release.apk",
-  "sha256": "68d8708c6b4685496d68a96e35e2abe49e171ec95628a536c4ef4e40e9f4e364",
-  "notes": "v1.1.291 超级管理员微信授权一键跳转与自动回跳：cloud.openapi.urlscheme.generate 生成 pages/admin-auth/admin-auth URL Scheme（config.",
-  "publishedAt": "2026-12-27T04:00:12Z"
+  "versionName": "1.1.292",
+  "versionCode": 481,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v481/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v481/worktime-release.apk",
+  "sha256": "126c8a09b39ca7a32d685922c4475de8a521c0a35c7dcca09a6c157d92d5f2b0",
+  "notes": "v1.1.292 修复微信授权自动跳转：Scheme 改由小程序端云函数预生成并缓存（path 前导斜杠/去掉错误 expireType），APK 复用缓存、失败显示 launchNote 原因与手动兜底；小程序 1.1",
+  "publishedAt": "2026-12-27T05:20:08Z"
 }
