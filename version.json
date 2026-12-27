@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.293",
-  "versionCode": 482,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v482/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v482/worktime-release.apk",
-  "sha256": "57c20a2f2bfca43ec355a6ad0065f74adc03d93c07201be17814edd3e1ea1246",
-  "notes": "adminAuth: friendly schemeNote for no-scheme-permission errors [skip ci]",
-  "publishedAt": "2026-12-27T08:31:33Z"
+  "versionName": "1.1.294",
+  "versionCode": 483,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v483/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v483/worktime-release.apk",
+  "sha256": "5e48e21e12d9bdf59bd97ab304f345289909e345c7ec63e98253ee774d733f0d",
+  "notes": "v1.1.294 微信授权：APK 显示授权指令已发送（60 秒内到小程序确认）；授权请求有效期 180→60 秒（服务端 expiresAt+轮询上限65s）；adminAuth 支持待授权微信订阅消息（WX_APPI",
+  "publishedAt": "2026-12-27T09:36:21Z"
 }
