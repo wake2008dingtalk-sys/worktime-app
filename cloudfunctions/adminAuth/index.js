@@ -1114,7 +1114,7 @@ async function handleSuperWechatBind(ev) {
   await db.collection(C_WECHAT_PROFILE).doc('profile').set({ data: baseProfile })
   const prof = await refreshWechatScheme(baseProfile)
   await addAuthLog({ event: 'super_wechat_bind', deviceId: String(rec.adminDeviceId || ''), detail: 'openid=' + maskOpenid(openid) + ';scheme=' + (prof.launchScheme ? '1' : '0'), at: now })
-  return { code: 0, message: '已绑定为超级管理员微信', data: { launchSchemeReady: !!(prof.launchScheme && Number(prof.launchSchemeExp || 0) > Date.now() + 30000), schemeNote: prof.launchSchemeError || '' } }
+  return { code: 0, message: '已绑定为超级管理员微信', data: { launchSchemeReady: !!(prof.launchScheme && Number(prof.launchSchemeExp || 0) > Date.now() + 30000), schemeNote: prof.launchScheme ? '' : friendlySchemeNote(prof.launchSchemeError) } }
 }
 
 async function handleSuperWechatUnbind(ev) {
@@ -1126,6 +1126,18 @@ async function handleSuperWechatUnbind(ev) {
   return { code: 0, message: '已解除管理员微信绑定' }
 }
 
+function friendlySchemeNote(err) {
+  const raw = String(err || '')
+  if (!raw) return '未生成'
+  if (/40002|85407|85408/.test(raw)) {
+    const m = /(40002|85407|85408)/.exec(raw)
+    return '当前小程序为个人主体或未开通 URL Scheme 权限（' + (m ? m[1] : '85407') + '），微信不支持自动跳转，请手动打开本页确认'
+  }
+  if (/85079/.test(raw)) return '小程序尚无正式发布版本（85079），请先发布或设为体验版'
+  if (/40165/.test(raw)) return '当前小程序版本里没有授权页（40165），请先发布/设为体验版 1.1.81'
+  if (/INVALID_WX_ACCESS_TOKEN|-501001/i.test(raw)) return '尚未缓存跳转链接：请先打开本页后再回 App 点微信授权'
+  return raw.slice(0, 120)
+}
 async function generateSchemeOnce(envVersion) {
   try {
     if (!cloud || !cloud.openapi || !cloud.openapi.urlscheme || typeof cloud.openapi.urlscheme.generate !== 'function') {
@@ -1268,7 +1280,7 @@ async function handleSuperWechatList(ev) {
     }).sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0) })
   } catch (e) { console.error('[adminAuth] wx list:', e && (e.message || e)) }
   const schemeReady = !!(profile.launchScheme && Number(profile.launchSchemeExp || 0) > Date.now() + 30000)
-  return { code: 0, data: { bound: true, openidMasked: maskOpenid(openid), boundAt: toMs(profile.boundAt), list: list, launchSchemeReady: schemeReady, schemeNote: schemeReady ? '' : String(profile.launchSchemeError || '未生成').slice(0, 120) } }
+  return { code: 0, data: { bound: true, openidMasked: maskOpenid(openid), boundAt: toMs(profile.boundAt), list: list, launchSchemeReady: schemeReady, schemeNote: schemeReady ? '' : friendlySchemeNote(profile.launchSchemeError) } }
 }
 
 async function handleSuperWechatApprove(ev) {
