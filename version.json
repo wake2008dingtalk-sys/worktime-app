@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.294",
-  "versionCode": 483,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v483/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v483/worktime-release.apk",
-  "sha256": "5e48e21e12d9bdf59bd97ab304f345289909e345c7ec63e98253ee774d733f0d",
-  "notes": "v1.1.294 微信授权：APK 显示授权指令已发送（60 秒内到小程序确认）；授权请求有效期 180→60 秒（服务端 expiresAt+轮询上限65s）；adminAuth 支持待授权微信订阅消息（WX_APPI",
-  "publishedAt": "2026-12-27T09:36:21Z"
+  "versionName": "1.1.295",
+  "versionCode": 484,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v484/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v484/worktime-release.apk",
+  "sha256": "3375124b1a0d48218249a78ff23eee6ce2fbd019dfc72bdf8b332de35d1f0252",
+  "notes": "v1.1.295 超级管理员设备列表显示设备名称与地区：原生 getDeviceInfo 读系统设备名/厂商型号、APK 采集并缓存设备名+clientIp 经 request/verify/check 上报；云函数按 ",
+  "publishedAt": "2026-12-27T13:33:31Z"
 }
