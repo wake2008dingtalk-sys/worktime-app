@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.289",
-  "versionCode": 478,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v478/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v478/worktime-release.apk",
-  "sha256": "9a69939aefa0636cf5b5121bbb13a8c9904fc1ebc9fc69963e60b2c23f18b0bf",
-  "notes": "v1.1.289 超级管理员微信授权：APK 管理页生成 8 位微信绑定码→小程序「超级管理员授权」绑定管理员微信；APK 解锁页「微信授权（在小程序中确认）」发起请求（2 分钟/每设备一条/轮询密钥只存哈希），绑定微信",
-  "publishedAt": "2026-12-27T02:29:26Z"
+  "versionName": "1.1.290",
+  "versionCode": 479,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v479/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v479/worktime-release.apk",
+  "sha256": "d6a95d707b4313b473fbf50b4a82c990b01421de1d61143e6b62d3714107f7c4",
+  "notes": "v1.1.290 入场动画改为仅设备首次完整播放一次（4.0s），之后启动直接进主页：head 首帧按 splash_once_done 加 wt-splash-skip 隐藏开屏、主脚本已看过直接删除节点不播放，移除 ",
+  "publishedAt": "2026-12-27T03:30:46Z"
 }
