@@ -1015,5 +1015,21 @@
       "android",
       "wechat-miniprogram"
     ]
+  },
+  {
+    "id": "F69",
+    "group": "系统",
+    "name": "微信授权界面去掉过程性提示文字",
+    "entry": "wt-wx-login-msg / pages/admin-auth",
+    "impl": "setWxLoginMsg 仅显示真正错误；删除 launchNote/手动指引/1.8 秒兜底提示；小程序页删除 APK 自动跳转状态行",
+    "storage": "",
+    "sync": false,
+    "since": "1.1.293",
+    "desc": "按用户截图要求精简界面：APK 超级管理员解锁页点微信授权后，不再显示「正在发起/已发起授权请求请打开小程序/自动跳转不可用」及 1.8 秒「若微信未自动打开」等提示文字（setWxLoginMsg 对非错误文案直接清空，仅真正失败如令牌缺失/被拒绝/过期/网络失败保留一行错误）；小程序授权页去掉「APK 自动跳转：已生成/不可用（原因）」状态行及相应文案。后端缓存/跳转/回跳/错误翻译逻辑保留不变，仍返回 launchScheme、launchNote、schemeNote 供接口与日志用。",
+    "platforms": [
+      "android",
+      "ios",
+      "wechat-miniprogram"
+    ]
   }
 ]
