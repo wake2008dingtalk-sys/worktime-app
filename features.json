@@ -940,5 +940,19 @@
     "platforms": [
       "android"
     ]
+  },
+  {
+    "id": "F64",
+    "group": "系统",
+    "name": "超级管理员高危批次（解绑微信/高危确认码/清设备/清云数据/改管理员邮箱）",
+    "entry": "wt-super-page",
+    "impl": "adminAuth superUnbind/superDangerRequest/superClearDevices/superClearCloud/superEmailRequest/superEmailChange / wt-super-bindings / wt-danger-* / wt-em-*",
+    "storage": "adminSecurity/superPass.adminEmail; adminCloudBackups",
+    "sync": false,
+    "since": "1.1.288",
+    "desc": "仅 Android APK 生效，超级管理员解锁后可用：①微信绑定列表（绑定码尾号/脱敏 OpenID/关联设备/绑定时间）与解除绑定（删 bindings 文档，对应设备需重新扫码绑定）；②修改管理员邮箱（当前完整邮箱+混合密码+发到当前邮箱的 6 位验证码+新邮箱；成功后 adminSecurity/superPass 写入 adminEmail、pwv+1 使全部超管会话失效，之后所有验证码发到新邮箱，发信 SMTP 账号仍为原邮箱）；③高危操作确认码（需邮箱+密码+发到管理员邮箱的 6 位确认码，按操作绑定，5 分钟、60 秒冷却、每日上限 10）：清空其他设备授权（保留本机）与清空云端同步数据（删 records/settings/syncLog，保留微信绑定；清空前把各集合备份到 adminCloudBackups/latest_*）；④新增审计事件 super_unbind/super_danger_request/super_clear_devices/super_clear_cloud/super_email_request/super_change_email（带 detail）。",
+    "platforms": [
+      "android"
+    ]
   }
 ]
