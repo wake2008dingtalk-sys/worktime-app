@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.286",
-  "versionCode": 475,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v475/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v475/worktime-release.apk",
-  "sha256": "a6e7e3f30746dd06f1d4182c4197e7ed44e15990bcfd50236245655c54a64cb1",
-  "notes": "v1.1.286 设置页新增超级管理员权限：完整开发者邮箱+邮箱验证码+专用混合密码三因子验证；解锁后查看授权设备/验证日志并可收回其他设备授权（30分钟会话、服务端校验/限流/只存哈希）；云函数 adminAuth 新",
-  "publishedAt": "2026-12-26T16:18:36Z"
+  "versionName": "1.1.287",
+  "versionCode": 476,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v476/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v476/worktime-release.apk",
+  "sha256": "609195018af3c0262420a38ca8117c77369f3df1b08def1cd2f2db0e994b1724",
+  "notes": "v1.1.287 超级管理员进阶：设备备注/有效期/冻结解冻、清理90天未活动设备、SMTP测试邮件、修改专用混合密码（旧密码+邮箱验证码+新哈希写入adminSecurity并递增pwv使全部超管会话失效）、超管操作全",
+  "publishedAt": "2026-12-27T00:29:38Z"
 }
