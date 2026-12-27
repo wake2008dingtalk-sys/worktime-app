@@ -1132,10 +1132,9 @@ async function generateSchemeOnce(envVersion) {
       return { link: '', err: 'no_openapi' }
     }
     const res = await cloud.openapi.urlscheme.generate({
-      jumpWxa: { path: '/pages/admin-auth/admin-auth', query: 'from=apk' },
+      jumpWxa: { path: '/pages/admin-auth/admin-auth', query: 'from=apk', envVersion: envVersion },
       isExpire: true,
-      expireTime: Math.floor(Date.now() / 1000) + 86400,
-      envVersion: envVersion
+      expireTime: Math.floor(Date.now() / 1000) + 86400
     })
     const link = res && (res.openlink || res.openLink || '')
     if (typeof link === 'string' && link.indexOf('weixin://') === 0) return { link: link, err: '' }
