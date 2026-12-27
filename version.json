@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.290",
-  "versionCode": 479,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v479/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v479/worktime-release.apk",
-  "sha256": "d6a95d707b4313b473fbf50b4a82c990b01421de1d61143e6b62d3714107f7c4",
-  "notes": "v1.1.290 入场动画改为仅设备首次完整播放一次（4.0s），之后启动直接进主页：head 首帧按 splash_once_done 加 wt-splash-skip 隐藏开屏、主脚本已看过直接删除节点不播放，移除 ",
-  "publishedAt": "2026-12-27T03:30:46Z"
+  "versionName": "1.1.291",
+  "versionCode": 480,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v480/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v480/worktime-release.apk",
+  "sha256": "68d8708c6b4685496d68a96e35e2abe49e171ec95628a536c4ef4e40e9f4e364",
+  "notes": "v1.1.291 超级管理员微信授权一键跳转与自动回跳：cloud.openapi.urlscheme.generate 生成 pages/admin-auth/admin-auth URL Scheme（config.",
+  "publishedAt": "2026-12-27T04:00:12Z"
 }
