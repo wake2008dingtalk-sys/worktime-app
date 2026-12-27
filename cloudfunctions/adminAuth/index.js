@@ -1297,7 +1297,11 @@ function buildSubscribeData(content, deviceId, nowMs) {
       case 'time': return fmtCnTime(nowMs)
       case 'date': return fmtCnTime(nowMs).slice(0, 11)
       case 'number': return n === 1 ? '1' : '60'
-      case 'character_string': return String(deviceId || 'ADMIN').slice(-8)
+      case 'character_string': {
+        const clean = String(deviceId || 'ADMIN').replace(/[^A-Za-z0-9]/g, '').toUpperCase()
+        const tail = (clean.slice(-8) || 'ADMIN001')
+        return n === 1 ? 'WT-' + tail : (n === 2 ? tail : 'ID-' + tail)
+      }
       case 'const': return 'WorkTime'
       default: return '待确认'
     }
@@ -1331,9 +1335,20 @@ function httpsJson(method, urlStr, bodyObj) {
     req.end()
   })
 }
+function getNotifyCfg() {
+  let sec = {}
+  try { sec = require('./notify.local.json') || {} } catch (e) {}
+  return {
+    appid: String(process.env.WX_APPID || sec.WX_APPID || '').trim(),
+    secret: String(process.env.WX_APPSECRET || sec.WX_APPSECRET || '').trim(),
+    tplId: String(process.env.WX_SUBSCRIBE_TPL_ID || sec.WX_SUBSCRIBE_TPL_ID || '').trim(),
+    state: String(process.env.WX_SUBSCRIBE_STATE || sec.WX_SUBSCRIBE_STATE || 'formal').trim()
+  }
+}
 async function getWxAccessToken() {
-  const appid = String(process.env.WX_APPID || '').trim()
-  const secret = String(process.env.WX_APPSECRET || '').trim()
+  const ncfg = getNotifyCfg()
+  const appid = ncfg.appid
+  const secret = ncfg.secret
   if (!appid || !secret) return ''
   const now = Date.now()
   if (_wxAccessToken.token && _wxAccessToken.exp > now + 60000) return _wxAccessToken.token
@@ -1348,7 +1363,8 @@ async function getWxAccessToken() {
   return ''
 }
 async function sendWechatSubscribeNotify(profile, deviceId, nowMs) {
-  const tplId = String(process.env.WX_SUBSCRIBE_TPL_ID || '').trim()
+  const ncfg = getNotifyCfg()
+  const tplId = ncfg.tplId
   if (!tplId || !profile || !profile.openid) return { sent: false, reason: 'not_configured' }
   const token = await getWxAccessToken()
   if (!token) return { sent: false, reason: 'no_token' }
@@ -1367,7 +1383,7 @@ async function sendWechatSubscribeNotify(profile, deviceId, nowMs) {
     touser: profile.openid,
     template_id: tplId,
     page: 'pages/admin-auth/admin-auth',
-    miniprogram_state: String(process.env.WX_SUBSCRIBE_STATE || 'formal'),
+    miniprogram_state: ncfg.state || 'formal',
     lang: 'zh_CN',
     data: buildSubscribeData(content, deviceId, nowMs)
   }
@@ -1471,7 +1487,7 @@ async function handleSuperWechatList(ev) {
     }).sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0) })
   } catch (e) { console.error('[adminAuth] wx list:', e && (e.message || e)) }
   const schemeReady = !!(profile.launchScheme && Number(profile.launchSchemeExp || 0) > Date.now() + 30000)
-  return { code: 0, data: { bound: true, openidMasked: maskOpenid(openid), boundAt: toMs(profile.boundAt), list: list, launchSchemeReady: schemeReady, schemeNote: schemeReady ? '' : friendlySchemeNote(profile.launchSchemeError), subscribeTplId: String(process.env.WX_SUBSCRIBE_TPL_ID || '').trim() } }
+  return { code: 0, data: { bound: true, openidMasked: maskOpenid(openid), boundAt: toMs(profile.boundAt), list: list, launchSchemeReady: schemeReady, schemeNote: schemeReady ? '' : friendlySchemeNote(profile.launchSchemeError), subscribeTplId: getNotifyCfg().tplId } }
 }
 
 async function handleSuperWechatApprove(ev) {
