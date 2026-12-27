@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.287",
-  "versionCode": 476,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v476/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v476/worktime-release.apk",
-  "sha256": "609195018af3c0262420a38ca8117c77369f3df1b08def1cd2f2db0e994b1724",
-  "notes": "v1.1.287 超级管理员进阶：设备备注/有效期/冻结解冻、清理90天未活动设备、SMTP测试邮件、修改专用混合密码（旧密码+邮箱验证码+新哈希写入adminSecurity并递增pwv使全部超管会话失效）、超管操作全",
-  "publishedAt": "2026-12-27T00:29:38Z"
+  "versionName": "1.1.288",
+  "versionCode": 477,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v477/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v477/worktime-release.apk",
+  "sha256": "3d2eca36f72a36dc8f6bab72b311378f50fd0d000faac5cfa42a4dc1c8fd0934",
+  "notes": "v1.1.288 超级管理员高危批次：微信绑定列表与解除绑定；修改管理员邮箱（旧邮箱确认+新邮箱生效+全部会话失效+后续验证码改发新邮箱）；高危操作确认码（按操作绑定）；清空其他设备授权（保留本机）；清空云端同步数据（r",
+  "publishedAt": "2026-12-27T00:59:39Z"
 }
