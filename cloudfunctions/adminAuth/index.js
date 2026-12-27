@@ -29,6 +29,8 @@ const C_SUPER_SESSIONS = 'adminSuperSessions'
 const C_SECURITY = 'adminSecurity'
 const C_BINDINGS = 'bindings'
 const C_BACKUPS = 'adminCloudBackups'
+const C_WECHAT_PROFILE = 'adminWechat'
+const C_WECHAT_REQS = 'adminWechatRequests'
 const CODE_TTL_MS = 5 * 60 * 1000
 const SUPER_SESSION_TTL_MS = 30 * 60 * 1000
 const SUPER_MAX_FAILS = 8
@@ -135,7 +137,7 @@ function dayStartMs() {
   return now - ((now + tz) % (24 * 3600 * 1000))
 }
 async function ensureCollections() {
-  const names = [C_CODES, C_DEVICES, C_LOGS, C_SUPER_CODES, C_SUPER_SESSIONS, C_SECURITY, C_BINDINGS, C_BACKUPS]
+  const names = [C_CODES, C_DEVICES, C_LOGS, C_SUPER_CODES, C_SUPER_SESSIONS, C_SECURITY, C_BINDINGS, C_BACKUPS, C_WECHAT_PROFILE, C_WECHAT_REQS]
   for (let i = 0; i < names.length; i++) {
     try { await db.createCollection(names[i]) } catch (e) {
       const m = (e && e.message) || ''
@@ -456,6 +458,11 @@ async function handleSuperList(ev) {
   let devices = []
   let logs = []
   let bindings = []
+  let wechat = { bound: false, openidMasked: '', boundAt: 0 }
+  try {
+    const prof = await getWechatProfile()
+    if (prof) wechat = { bound: true, openidMasked: maskOpenid(prof.openid), boundAt: toMs(prof.boundAt) }
+  } catch (e) {}
   try {
     const bres = await db.collection(C_BINDINGS).where({ _id: _.exists(true) }).limit(100).get()
     bindings = (bres.data || []).map(function (b) {
@@ -489,7 +496,7 @@ async function handleSuperList(ev) {
     }).sort(function (a, b) { return (b.at || 0) - (a.at || 0) }).slice(0, 50)
   } catch (e) { console.error('[adminAuth] super list logs:', e && (e.message || e)) }
   await addAuthLog({ event: 'super_list', deviceId, at: Date.now() })
-  return { code: 0, data: { devices, logs, bindings, serverTime: Date.now() } }
+  return { code: 0, data: { devices, logs, bindings, wechat, serverTime: Date.now() } }
 }
 
 async function handleSuperRevoke(ev) {
@@ -1029,6 +1036,176 @@ async function handleSuperEmailChange(ev) {
   return { code: 0, message: '管理员邮箱已修改为 ' + newEmail + '，全部超级管理员会话已失效，请用新邮箱重新验证' }
 }
 
+
+/* ===== v1.1.289 微信授权：绑定管理员微信 + 小程序确认授权（代替手动输入邮箱/密码/验证码） ===== */
+function getWxOpenid() {
+  try {
+    if (cloud && typeof cloud.getWXContext === 'function') {
+      const ctx = cloud.getWXContext()
+      const id = ctx && ctx.OPENID ? String(ctx.OPENID) : ''
+      return /^o[A-Za-z0-9_-]{20,}$/.test(id) ? id : ''
+    }
+  } catch (e) {}
+  return ''
+}
+async function getWechatProfile() {
+  const p = await getDoc(C_WECHAT_PROFILE, 'profile')
+  return p && typeof p.openid === 'string' && p.openid ? p : null
+}
+const WX_CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
+function makeWechatBindCode() {
+  const buf = crypto.randomBytes(8)
+  let s = ''
+  for (let i = 0; i < 8; i++) s += WX_CODE_ALPHABET.charAt(buf[i] % WX_CODE_ALPHABET.length)
+  return s
+}
+function wxCodeDocId(code) { return 'wb_' + sha256('wxbind:' + code).slice(0, 32) }
+function formatWxCode(code) { return code.slice(0, 4) + '-' + code.slice(4) }
+function normalizeWxCode(code) { return String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '') }
+function wxReqDocId(deviceId) { return 'wr_' + sha256('wxreq:' + deviceId).slice(0, 32) }
+async function verifyDeviceLicense(ev) {
+  const deviceId = String(ev.deviceId || '')
+  const token = String(ev.licenseToken || '')
+  if (!DEVICE_RE.test(deviceId) || token.length < 16) return { code: 403, message: '设备授权无效，请先通过管理员授权锁' }
+  const rec = await getDoc(C_DEVICES, deviceDocId(deviceId))
+  if (!rec) return { code: 403, message: '设备未授权，请先通过管理员授权锁' }
+  if (rec.frozen === true) return { code: 403, message: '设备已被冻结，请先解冻' }
+  if (rec.expiresAt != null && Date.now() > Number(rec.expiresAt)) return { code: 403, message: '设备授权已过期，请重新授权' }
+  if (!safeEq(sha256(token), rec.tokenHash)) return { code: 403, message: '设备授权令牌无效，请重新授权' }
+  return { code: 0, rec }
+}
+async function issueSuperSession(deviceId) {
+  const scfg = await getSuperCfgAsync()
+  const token = crypto.randomBytes(24).toString('hex')
+  const now = Date.now()
+  const expiresAt = now + SUPER_SESSION_TTL_MS
+  await db.collection(C_SUPER_SESSIONS).doc(superSessionDocId(deviceId)).set({
+    data: { deviceId, tokenHash: sha256(token), createdAt: now, expiresAt, pwv: Number(scfg.pwv || 0) }
+  })
+  return { token, expiresAt }
+}
+
+async function handleSuperWechatBindStart(ev) {
+  const vr = await verifySuperSession(ev)
+  if (vr.code !== 0) return vr
+  const deviceId = String(ev.deviceId || '')
+  const code = makeWechatBindCode()
+  const now = Date.now()
+  await db.collection(C_SUPER_CODES).doc(wxCodeDocId(code)).set({
+    data: { kind: 'wxbind', adminDeviceId: deviceId, createdAt: now, expiresAt: now + 10 * 60 * 1000, used: false }
+  })
+  await addAuthLog({ event: 'super_wechat_bind_start', deviceId, at: now })
+  return { code: 0, data: { bindCode: formatWxCode(code), expiresIn: 600 } }
+}
+
+async function handleSuperWechatBind(ev) {
+  const openid = getWxOpenid()
+  if (!openid) return { code: 403, message: '请在微信小程序内完成绑定' }
+  const code = normalizeWxCode(ev.code)
+  if (!/^[A-Z0-9]{8}$/.test(code)) return { code: 400, message: '微信绑定码格式不正确（8 位字母数字）' }
+  const cid = wxCodeDocId(code)
+  const rec = await getDoc(C_SUPER_CODES, cid)
+  if (!rec || rec.kind !== 'wxbind') return { code: 404, message: '绑定码不存在或输入有误' }
+  if (rec.used) return { code: 410, message: '绑定码已使用，请在 APK 重新生成' }
+  if (Date.now() > Number(rec.expiresAt || 0)) return { code: 410, message: '绑定码已过期，请在 APK 重新生成' }
+  const now = Date.now()
+  await db.collection(C_SUPER_CODES).doc(cid).update({ data: { used: true, usedAt: now } })
+  await db.collection(C_WECHAT_PROFILE).doc('profile').set({
+    data: { openid, boundAt: now, boundByDeviceId: String(rec.adminDeviceId || ''), updatedAt: now }
+  })
+  await addAuthLog({ event: 'super_wechat_bind', deviceId: String(rec.adminDeviceId || ''), detail: 'openid=' + maskOpenid(openid), at: now })
+  return { code: 0, message: '已绑定为超级管理员微信' }
+}
+
+async function handleSuperWechatUnbind(ev) {
+  const vr = await verifySuperSession(ev)
+  if (vr.code !== 0) return vr
+  const deviceId = String(ev.deviceId || '')
+  try { await db.collection(C_WECHAT_PROFILE).doc('profile').remove() } catch (e) {}
+  await addAuthLog({ event: 'super_wechat_unbind', deviceId, at: Date.now() })
+  return { code: 0, message: '已解除管理员微信绑定' }
+}
+
+async function handleSuperWechatStart(ev) {
+  const deviceId = String(ev.deviceId || '')
+  const dv = await verifyDeviceLicense(ev)
+  if (dv.code !== 0) return dv
+  const profile = await getWechatProfile()
+  if (!profile) return { code: 503, message: '尚未绑定管理员微信：请先用邮箱+混合密码+验证码解锁，在管理页生成绑定码并在小程序绑定' }
+  const now = Date.now()
+  const pollKey = crypto.randomBytes(16).toString('hex')
+  const rid = wxReqDocId(deviceId)
+  const deviceName = String(ev.deviceName || dv.rec.deviceName || '').slice(0, 48)
+  await db.collection(C_WECHAT_REQS).doc(rid).set({
+    data: { deviceId, deviceName, pollHash: sha256(pollKey), status: 'pending', createdAt: now, expiresAt: now + 180000, consumed: false }
+  })
+  await addAuthLog({ event: 'super_wechat_start', deviceId, at: now })
+  return { code: 0, data: { requestId: rid, pollKey, expiresIn: 180, deviceName } }
+}
+
+async function handleSuperWechatPoll(ev) {
+  const deviceId = String(ev.deviceId || '')
+  const rid = String(ev.requestId || '')
+  const pollKey = String(ev.pollKey || '')
+  if (!/^wr_[a-f0-9]{32}$/.test(rid) || pollKey.length < 16) return { code: 400, message: '授权请求参数无效' }
+  const rec = await getDoc(C_WECHAT_REQS, rid)
+  if (!rec || rec.deviceId !== deviceId) return { code: 404, message: '授权请求不存在，请重新发起' }
+  if (!safeEq(sha256(pollKey), rec.pollHash)) return { code: 403, message: '授权请求校验失败' }
+  const now = Date.now()
+  if (now > Number(rec.expiresAt || 0)) return { code: 410, message: '授权请求已过期，请重新发起', data: { status: 'expired' } }
+  if (rec.status === 'pending') return { code: 1, message: '等待微信确认', data: { status: 'pending' } }
+  if (rec.status === 'denied') return { code: 403, message: '管理员已拒绝授权', data: { status: 'denied' } }
+  if (rec.status !== 'approved') return { code: 409, message: '授权请求状态异常，请重新发起' }
+  if (rec.consumed) return { code: 410, message: '该授权请求已使用，请重新发起' }
+  await db.collection(C_WECHAT_REQS).doc(rid).update({ data: { consumed: true, consumedAt: now } })
+  const sess = await issueSuperSession(deviceId)
+  await addAuthLog({ event: 'super_wechat_login', deviceId, detail: 'via=wechat', at: now })
+  return { code: 0, message: '微信授权成功', data: { superToken: sess.token, expiresAt: sess.expiresAt, ttlSec: SUPER_SESSION_TTL_MS / 1000 } }
+}
+
+async function handleSuperWechatList(ev) {
+  const openid = getWxOpenid()
+  if (!openid) return { code: 403, message: '请在微信小程序内打开' }
+  const profile = await getWechatProfile()
+  if (!profile || !safeEq(openid, profile.openid)) return { code: 403, message: '当前微信未绑定为超级管理员' }
+  let list = []
+  try {
+    const res = await db.collection(C_WECHAT_REQS).where({ _id: _.exists(true) }).limit(100).get()
+    const now = Date.now()
+    list = (res.data || []).filter(function (r) { return r.status === 'pending' && Number(r.expiresAt || 0) > now }).map(function (r) {
+      return {
+        requestId: r._id,
+        deviceName: String(r.deviceName || '未知设备'),
+        deviceIdTail: String(r.deviceId || '').slice(-6),
+        createdAt: Number(r.createdAt || 0)
+      }
+    }).sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0) })
+  } catch (e) { console.error('[adminAuth] wx list:', e && (e.message || e)) }
+  return { code: 0, data: { bound: true, openidMasked: maskOpenid(openid), boundAt: toMs(profile.boundAt), list: list } }
+}
+
+async function handleSuperWechatApprove(ev) {
+  const openid = getWxOpenid()
+  if (!openid) return { code: 403, message: '请在微信小程序内操作' }
+  const profile = await getWechatProfile()
+  if (!profile || !safeEq(openid, profile.openid)) return { code: 403, message: '当前微信未绑定为超级管理员' }
+  const rid = String(ev.requestId || '')
+  if (!/^wr_[a-f0-9]{32}$/.test(rid)) return { code: 400, message: '授权请求编号无效' }
+  const d = String(ev.decision || '')
+  if (d !== 'approve' && d !== 'deny') return { code: 400, message: '请选择同意或拒绝' }
+  const rec = await getDoc(C_WECHAT_REQS, rid)
+  if (!rec) return { code: 404, message: '授权请求不存在' }
+  const now = Date.now()
+  if (now > Number(rec.expiresAt || 0)) return { code: 410, message: '授权请求已过期' }
+  if (rec.status !== 'pending') return { code: 409, message: '该请求已处理或已失效' }
+  const status = d === 'approve' ? 'approved' : 'denied'
+  await db.collection(C_WECHAT_REQS).doc(rid).update({
+    data: { status: status, decidedAt: now, decidedBy: maskOpenid(openid) }
+  })
+  await addAuthLog({ event: d === 'approve' ? 'super_wechat_approve' : 'super_wechat_reject', deviceId: String(rec.deviceId || ''), detail: 'by=' + maskOpenid(openid), at: now })
+  return { code: 0, message: d === 'approve' ? '已同意授权' : '已拒绝授权', data: { status: status } }
+}
+
 exports.main = async (event) => {
   const ev = event || {}
   if (__bootErr) {
@@ -1056,6 +1233,13 @@ exports.main = async (event) => {
     if (ev.action === 'superClearCloud') return await handleSuperClearCloud(ev)
     if (ev.action === 'superEmailRequest') return await handleSuperEmailRequest(ev)
     if (ev.action === 'superEmailChange') return await handleSuperEmailChange(ev)
+    if (ev.action === 'superWechatBindStart') return await handleSuperWechatBindStart(ev)
+    if (ev.action === 'superWechatBind') return await handleSuperWechatBind(ev)
+    if (ev.action === 'superWechatUnbind') return await handleSuperWechatUnbind(ev)
+    if (ev.action === 'superWechatStart') return await handleSuperWechatStart(ev)
+    if (ev.action === 'superWechatPoll') return await handleSuperWechatPoll(ev)
+    if (ev.action === 'superWechatList') return await handleSuperWechatList(ev)
+    if (ev.action === 'superWechatApprove') return await handleSuperWechatApprove(ev)
     if (ev.action === 'superLogout') return await handleSuperLogout(ev)
     return { code: 400, message: '未知操作' }
   } catch (e) {

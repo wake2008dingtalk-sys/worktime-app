@@ -954,5 +954,20 @@
     "platforms": [
       "android"
     ]
+  },
+  {
+    "id": "F65",
+    "group": "系统",
+    "name": "超级管理员微信授权",
+    "entry": "wt-wx-login / pages/admin-auth/admin-auth",
+    "impl": "adminAuth superWechatBindStart/superWechatBind/superWechatStatus(via List)/superWechatUnbind/superWechatStart/superWechatPoll/superWechatList/superWechatApprove / 小程序页 pages/admin-auth",
+    "storage": "adminWechat/profile; adminWechatRequests; adminSuperCodes(wxbind)",
+    "sync": false,
+    "since": "1.1.289",
+    "desc": "仅 Android APK + 微信小程序：APK 超级管理员页「管理员微信」生成 8 位一次性绑定码（10 分钟）→ 小程序「设置 → 超级管理员授权」输入绑定码，把当前微信 OPENID 绑定为管理员微信（cloud.getWXContext 校验，openid 格式校验）；绑定后 APK 解锁页可点「微信授权」：APK 用本机管理员许可令牌向云函数发起请求（2 分钟有效、每设备仅一条、pollKey 哈希存库），小程序页列出待确认请求（设备名/尾号/时间），绑定的管理员微信点同意（或拒绝）；APK 每 2 秒轮询，同意后云函数签发 30 分钟超级管理员会话令牌（adminSuperSessions 只存哈希），拒绝/过期明确提示；支持解除绑定。绑定与授权事件记审计：super_wechat_bind_start/bind/unbind/start/approve/reject/login。",
+    "platforms": [
+      "android",
+      "wechat-miniprogram"
+    ]
   }
 ]
