@@ -1126,6 +1126,24 @@ async function handleSuperWechatUnbind(ev) {
   return { code: 0, message: '已解除管理员微信绑定' }
 }
 
+async function createMiniProgramScheme() {
+  try {
+    if (!cloud || !cloud.openapi || !cloud.openapi.urlscheme || typeof cloud.openapi.urlscheme.generate !== 'function') return ''
+    const res = await cloud.openapi.urlscheme.generate({
+      jumpWxa: { path: 'pages/admin-auth/admin-auth', query: 'from=apk' },
+      isExpire: true,
+      expireType: 1,
+      expireTime: Math.floor(Date.now() / 1000) + 86400,
+      envVersion: String(process.env.WX_SCHEME_ENV || 'release')
+    })
+    const link = res && (res.openlink || res.openLink || '')
+    return typeof link === 'string' && /^weixin:\/\//.test(link) ? link : ''
+  } catch (e) {
+    console.error('[adminAuth] wxa scheme generate failed:', e && (e.errMsg || e.message || e))
+    return ''
+  }
+}
+
 async function handleSuperWechatStart(ev) {
   const deviceId = String(ev.deviceId || '')
   const dv = await verifyDeviceLicense(ev)
@@ -1139,8 +1157,9 @@ async function handleSuperWechatStart(ev) {
   await db.collection(C_WECHAT_REQS).doc(rid).set({
     data: { deviceId, deviceName, pollHash: sha256(pollKey), status: 'pending', createdAt: now, expiresAt: now + 180000, consumed: false }
   })
-  await addAuthLog({ event: 'super_wechat_start', deviceId, at: now })
-  return { code: 0, data: { requestId: rid, pollKey, expiresIn: 180, deviceName } }
+  const launchScheme = await createMiniProgramScheme()
+  await addAuthLog({ event: 'super_wechat_start', deviceId, detail: 'launch=' + (launchScheme ? 'scheme' : 'manual'), at: now })
+  return { code: 0, data: { requestId: rid, pollKey, expiresIn: 180, deviceName, launchScheme } }
 }
 
 async function handleSuperWechatPoll(ev) {

@@ -985,5 +985,20 @@
       "ios",
       "web"
     ]
+  },
+  {
+    "id": "F67",
+    "group": "系统",
+    "name": "超级管理员微信授权一键跳转与自动回跳",
+    "entry": "wt-wx-login / pages/admin-auth/admin-auth",
+    "impl": "adminAuth superWechatStart(launchScheme via cloud.openapi.urlscheme.generate) / APK intent launch / 小程序 wx.exitMiniProgram",
+    "storage": "",
+    "sync": false,
+    "since": "1.1.291",
+    "desc": "仅 Android APK + 微信小程序：APK 解锁页点「微信授权」→ 云函数 superWechatStart 在创建授权请求后调用 cloud.openapi.urlscheme.generate（config.json permissions.openapi=[urlscheme.generate]；jumpWxa.path=pages/admin-auth/admin-auth，query from=apk，1 天有效，envVersion=WX_SCHEME_ENV 默认 release）返回 launchScheme；APK 用 intent:#Intent;action=android.intent.action.VIEW;data=<encodeURIComponent(scheme)>;end 自动拉起微信并进入小程序「超级管理员授权」页；APK 保留 2 秒轮询并监听 visibilitychange 回前台立即补一次轮询；小程序同意后提示「正在返回 App…」并 wx.exitMiniProgram（失败兜底 navigateBackMiniProgram）回到 APK，APK 轮询/回前台立即拿到会话令牌进入管理页；URL Scheme 生成失败/非小程序环境时 launchScheme 为空，自动降级为原手动打开小程序流程。审计 super_wechat_start detail=launch=scheme 或 manual。",
+    "platforms": [
+      "android",
+      "wechat-miniprogram"
+    ]
   }
 ]
