@@ -1031,5 +1031,21 @@
       "ios",
       "wechat-miniprogram"
     ]
+  },
+  {
+    "id": "F70",
+    "group": "系统",
+    "name": "微信授权发送提示/60秒有效/待授权微信订阅通知",
+    "entry": "wt-wx-login-msg / admin-auth subscribe",
+    "impl": "superWechatStart TTL 60s + sendWechatSubscribeNotify + superWechatList.subscribeTplId + 小程序 wx.requestSubscribeMessage / onSubscribeNotify",
+    "storage": "adminWechat/profile.openid",
+    "sync": false,
+    "since": "1.1.294",
+    "desc": "①APK 点击微信授权发起成功后显示一行「授权指令已发送，请在 60 秒内到微信小程序「超级管理员授权」页确认（同意后自动返回 App）」，其余过程/降级提示保持隐藏，仅真正失败显示红字；②微信授权请求有效期由 180 秒改为 60 秒（服务端 expiresAt=now+60000 / expiresIn=60，APK 轮询上限 65000ms，过期明确）；③小程序授权页在服务端配置 WX_SUBSCRIBE_TPL_ID 时显示「开启微信通知（下次待授权提醒）」按钮，调用 wx.requestSubscribeMessage 订阅一次性消息；APK 发起 superWechatStart 时云函数用环境变量 WX_APPID/WX_APPSECRET 换取 access_token、按模板内容构造 data 并调用 subscribeMessage.send 发送微信服务通知（page=pages/admin-auth/admin-auth，state=WX_SUBSCRIBE_STATE||formal）；成功/失败写审计 super_wechat_notify / super_wechat_notify_fail；未配置环境变量时跳过不影响授权流程。",
+    "platforms": [
+      "android",
+      "ios",
+      "wechat-miniprogram"
+    ]
   }
 ]

@@ -1194,6 +1194,110 @@ async function refreshWechatScheme(profile) {
   return next
 }
 
+/* ===== v1.1.294：授权请求 60 秒有效 + 待授权微信订阅消息通知（一次性订阅） ===== */
+var _wxAccessToken = { token: '', exp: 0 }
+var _wxTplCache = {}
+function pad2n(n) { return n < 10 ? '0' + n : '' + n }
+function fmtCnTime(ms) {
+  const d = new Date(Number(ms) + 8 * 3600000)
+  return d.getUTCFullYear() + '年' + pad2n(d.getUTCMonth() + 1) + '月' + pad2n(d.getUTCDate()) + '日 ' + pad2n(d.getUTCHours()) + ':' + pad2n(d.getUTCMinutes())
+}
+function buildSubscribeData(content, deviceId, nowMs) {
+  const src = String(content || '')
+  const re = /\{\{\s*([a-zA-Z_]+?)(\d*)\s*\.DATA\s*\}\}/g
+  let m
+  const counters = {}
+  const data = {}
+  function valFor(prefix) {
+    const n = counters[prefix] = (counters[prefix] || 0) + 1
+    switch (prefix) {
+      case 'thing': return n === 1 ? '超级管理员授权申请' : '请在60秒内小程序确认'
+      case 'phrase': return n === 1 ? '待授权' : '待确认'
+      case 'name': return n === 1 ? 'WorkTime' : '管理员'
+      case 'time': return fmtCnTime(nowMs)
+      case 'date': return fmtCnTime(nowMs).slice(0, 11)
+      case 'number': return n === 1 ? '1' : '60'
+      case 'character_string': return String(deviceId || 'ADMIN').slice(-8)
+      case 'const': return 'WorkTime'
+      default: return '待确认'
+    }
+  }
+  while ((m = re.exec(src))) {
+    const key = m[1] + m[2]
+    if (!(key in data)) data[key] = { value: valFor(m[1]) }
+  }
+  if (!Object.keys(data).length) data.thing1 = { value: '超级管理员授权申请' }
+  return data
+}
+function httpsJson(method, urlStr, bodyObj) {
+  return new Promise(function (resolve, reject) {
+    let https
+    try { https = require('https') } catch (e) { return reject(e) }
+    let u
+    try { u = new URL(urlStr) } catch (e) { return reject(e) }
+    const body = bodyObj ? JSON.stringify(bodyObj) : ''
+    const headers = body ? { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(body) } : {}
+    const req = https.request({ hostname: u.hostname, path: u.pathname + u.search, method: method, headers: headers }, function (res) {
+      let raw = ''
+      res.setEncoding('utf8')
+      res.on('data', function (c) { raw += c })
+      res.on('end', function () {
+        try { resolve(JSON.parse(raw || '{}')) } catch (e) { reject(new Error('bad json: ' + raw.slice(0, 60))) }
+      })
+    })
+    req.setTimeout(6000, function () { try { req.destroy(new Error('timeout')) } catch (e) {} })
+    req.on('error', reject)
+    if (body) req.write(body)
+    req.end()
+  })
+}
+async function getWxAccessToken() {
+  const appid = String(process.env.WX_APPID || '').trim()
+  const secret = String(process.env.WX_APPSECRET || '').trim()
+  if (!appid || !secret) return ''
+  const now = Date.now()
+  if (_wxAccessToken.token && _wxAccessToken.exp > now + 60000) return _wxAccessToken.token
+  try {
+    const r = await httpsJson('GET', 'https://api.weixin.qq.com/cgi-bin/token?grant_type=client_credential&appid=' + encodeURIComponent(appid) + '&secret=' + encodeURIComponent(secret))
+    if (r && r.access_token) {
+      _wxAccessToken = { token: String(r.access_token), exp: now + Number(r.expires_in || 7200) * 1000 }
+      return _wxAccessToken.token
+    }
+    console.error('[adminAuth] wx token failed:', r && r.errcode, r && r.errmsg)
+  } catch (e) { console.error('[adminAuth] wx token err:', e && (e.message || e)) }
+  return ''
+}
+async function sendWechatSubscribeNotify(profile, deviceId, nowMs) {
+  const tplId = String(process.env.WX_SUBSCRIBE_TPL_ID || '').trim()
+  if (!tplId || !profile || !profile.openid) return { sent: false, reason: 'not_configured' }
+  const token = await getWxAccessToken()
+  if (!token) return { sent: false, reason: 'no_token' }
+  let content = ''
+  try {
+    if (_wxTplCache[tplId] !== undefined) content = _wxTplCache[tplId]
+    else {
+      const tl = await httpsJson('GET', 'https://api.weixin.qq.com/wxaapi/newtmpl/gettemplate?access_token=' + encodeURIComponent(token))
+      const arr = (tl && tl.data) || []
+      const hit = arr.filter(function (x) { return x && x.priTmplId === tplId })[0]
+      content = (hit && hit.content) ? String(hit.content) : ''
+      _wxTplCache[tplId] = content
+    }
+  } catch (e) { console.error('[adminAuth] subscribe template fetch err:', e && (e.message || e)) }
+  const payload = {
+    touser: profile.openid,
+    template_id: tplId,
+    page: 'pages/admin-auth/admin-auth',
+    miniprogram_state: String(process.env.WX_SUBSCRIBE_STATE || 'formal'),
+    lang: 'zh_CN',
+    data: buildSubscribeData(content, deviceId, nowMs)
+  }
+  try {
+    const r = await httpsJson('POST', 'https://api.weixin.qq.com/cgi-bin/message/subscribe/send?access_token=' + encodeURIComponent(token), payload)
+    if (r && Number(r.errcode) === 0) return { sent: true, reason: '' }
+    return { sent: false, reason: String((r && (r.errcode + ':' + r.errmsg)) || 'send_failed').slice(0, 120) }
+  } catch (e) { return { sent: false, reason: 'http_error' } }
+}
+
 async function handleSuperWechatStart(ev) {
   const deviceId = String(ev.deviceId || '')
   const dv = await verifyDeviceLicense(ev)
@@ -1205,7 +1309,7 @@ async function handleSuperWechatStart(ev) {
   const rid = wxReqDocId(deviceId)
   const deviceName = String(ev.deviceName || dv.rec.deviceName || '').slice(0, 48)
   await db.collection(C_WECHAT_REQS).doc(rid).set({
-    data: { deviceId, deviceName, pollHash: sha256(pollKey), status: 'pending', createdAt: now, expiresAt: now + 180000, consumed: false }
+    data: { deviceId, deviceName, pollHash: sha256(pollKey), status: 'pending', createdAt: now, expiresAt: now + 60000, consumed: false }
   })
   let launchScheme = ''
   let launchNote = ''
@@ -1237,7 +1341,14 @@ async function handleSuperWechatStart(ev) {
     }
   }
   await addAuthLog({ event: 'super_wechat_start', deviceId, detail: 'launch=' + (launchScheme ? 'scheme' : 'manual'), at: now })
-  return { code: 0, data: { requestId: rid, pollKey, expiresIn: 180, deviceName, launchScheme, launchNote: launchScheme ? '' : String(launchNote || 'not_ready').slice(0, 140) } }
+  let notify = { sent: false, reason: 'not_configured' }
+  try { notify = await sendWechatSubscribeNotify(profile, deviceId, now) } catch (e) { notify = { sent: false, reason: 'notify_error' } }
+  if (notify.sent) {
+    await addAuthLog({ event: 'super_wechat_notify', deviceId, detail: 'via=subscribe', at: now })
+  } else if (notify.reason && notify.reason !== 'not_configured') {
+    await addAuthLog({ event: 'super_wechat_notify_fail', deviceId, detail: String(notify.reason).slice(0, 90), at: now })
+  }
+  return { code: 0, data: { requestId: rid, pollKey, expiresIn: 60, deviceName, launchScheme, launchNote: launchScheme ? '' : String(launchNote || 'not_ready').slice(0, 140), notifySent: !!notify.sent } }
 }
 
 async function handleSuperWechatPoll(ev) {
@@ -1280,7 +1391,7 @@ async function handleSuperWechatList(ev) {
     }).sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0) })
   } catch (e) { console.error('[adminAuth] wx list:', e && (e.message || e)) }
   const schemeReady = !!(profile.launchScheme && Number(profile.launchSchemeExp || 0) > Date.now() + 30000)
-  return { code: 0, data: { bound: true, openidMasked: maskOpenid(openid), boundAt: toMs(profile.boundAt), list: list, launchSchemeReady: schemeReady, schemeNote: schemeReady ? '' : friendlySchemeNote(profile.launchSchemeError) } }
+  return { code: 0, data: { bound: true, openidMasked: maskOpenid(openid), boundAt: toMs(profile.boundAt), list: list, launchSchemeReady: schemeReady, schemeNote: schemeReady ? '' : friendlySchemeNote(profile.launchSchemeError), subscribeTplId: String(process.env.WX_SUBSCRIBE_TPL_ID || '').trim() } }
 }
 
 async function handleSuperWechatApprove(ev) {
