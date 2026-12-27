@@ -1087,6 +1087,39 @@ jobs:
                           }
                       }
                       @PluginMethod
+                      public void getDeviceInfo(PluginCall call) {
+                          try {
+                              JSObject ret = new JSObject();
+                              String brand = Build.BRAND == null ? "" : String.valueOf(Build.BRAND).trim();
+                              String manu = Build.MANUFACTURER == null ? "" : String.valueOf(Build.MANUFACTURER).trim();
+                              String model = Build.MODEL == null ? "" : String.valueOf(Build.MODEL).trim();
+                              String osName = "";
+                              try {
+                                  String dn = android.provider.Settings.Global.getString(getContext().getContentResolver(), "device_name");
+                                  if (dn != null && dn.trim().length() > 0) osName = dn.trim();
+                              } catch (Throwable t) {}
+                              if (osName.length() == 0) {
+                                  try {
+                                      String bn = android.provider.Settings.Secure.getString(getContext().getContentResolver(), "bluetooth_name");
+                                      if (bn != null && bn.trim().length() > 0) osName = bn.trim();
+                                  } catch (Throwable t) {}
+                              }
+                              String niceBrand = brand.length() > 0 ? brand.substring(0, 1).toUpperCase() + brand.substring(1) : manu;
+                              String fallback = (niceBrand + " " + model).trim();
+                              String name = osName.length() > 0 ? osName : fallback;
+                              if (name.length() == 0) name = "Android";
+                              ret.put("name", name.length() > 48 ? name.substring(0, 48) : name);
+                              ret.put("brand", brand);
+                              ret.put("manufacturer", manu);
+                              ret.put("model", model);
+                              ret.put("osName", osName);
+                              ret.put("android", Build.VERSION.RELEASE == null ? "" : String.valueOf(Build.VERSION.RELEASE));
+                              call.resolve(ret);
+                          } catch (Exception e) {
+                              call.reject(e.getMessage());
+                          }
+                      }
+                      @PluginMethod
                       public void isBackgroundLocationGranted(PluginCall call) {
                           // v108: Android 10+ 后台定位需用户在系统设置单独授予「始终允许」
                           boolean granted = true;

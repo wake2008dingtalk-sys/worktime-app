@@ -1047,5 +1047,20 @@
       "ios",
       "wechat-miniprogram"
     ]
+  },
+  {
+    "id": "F71",
+    "group": "系统",
+    "name": "设备列表显示设备名称和地区",
+    "entry": "wt-super-devices",
+    "impl": "原生 WorkTimePlugin.getDeviceInfo + wtAdminEnsureDeviceInfo/wtAdminFetchClientIp + adminAuth resolveRegionForRequest + handleVerify/handleCheck 更新 + superList 返回 region",
+    "storage": "adminDevices.deviceName/region/regionAt; localStorage wt_admin_dev_info_v1",
+    "sync": false,
+    "since": "1.1.295",
+    "desc": "超级管理员设备列表新增明确显示「设备名称：…」「地区：…」两行：设备名称优先取系统设备名（Settings.Global device_name/bluetooth_name），其次原生厂商+型号（Build.BRAND/MANUFACTURER+MODEL），最后 UA 型号；App 启动/授权时预加载并缓存本机信息，授权 request/verify 与启动 check 携带 deviceName/clientIp（先用云端 getWXContext CLIENTIP，再用 APK 读取的 https://api.ipify.org 公网 IP 兜底）；云函数按 IP 调 ip-api.com（中文，失败回退 ipapi.co）解析省市区格式「国家 · 省 · 市」写入 adminDevices.region/regionAt，缓存 6 小时，私网 IP 不查；check 时会刷新设备名与过期地区；superList 返回 region；旧设备联网启动后自动补齐，无需重新授权。",
+    "platforms": [
+      "android",
+      "ios"
+    ]
   }
 ]

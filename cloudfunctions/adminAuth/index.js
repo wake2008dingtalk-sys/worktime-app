@@ -252,6 +252,73 @@ async function handleRequest(ev) {
   return { code: 0, data: { maskedEmail: maskEmail(cfg.adminEmail), expiresIn: CODE_TTL_MS / 1000, cooldown: COOLDOWN_MS / 1000 } }
 }
 
+/* ===== v1.1.295：设备名称/地区采集（IP 归属地，仅在服务端按 IP 解析并只存地区文本） ===== */
+var _regionCache = {}
+function getClientIpFromCtx() {
+  try {
+    const c = cloud.getWXContext()
+    return String((c && (c.CLIENTIP || c.CLIENTIPV6)) || '').trim().replace(/^::ffff:/i, '')
+  } catch (e) { return '' }
+}
+function isPublicIp(ip) {
+  ip = String(ip || '').trim().replace(/^::ffff:/i, '')
+  if (!ip || !/^[0-9a-fA-F:.]+$/.test(ip)) return false
+  if (/^(10\.|127\.|192\.168\.|169\.254\.|0\.)/.test(ip)) return false
+  if (/^172\.(1[6-9]|2\d|3[01])\./.test(ip)) return false
+  if (/^(fc|fd|fe80|::1|loopback)/i.test(ip)) return false
+  return true
+}
+function formatRegion(country, region, city) {
+  const out = []
+  ;[country, region, city].forEach(function (x) {
+    const s = String(x || '').trim()
+    if (s && out.indexOf(s) < 0) out.push(s)
+  })
+  return out.join(' · ').slice(0, 48)
+}
+function httpGetJson(urlStr) {
+  return new Promise(function (resolve, reject) {
+    let http
+    try { http = require('http') } catch (e) { return reject(e) }
+    let u
+    try { u = new URL(urlStr) } catch (e) { return reject(e) }
+    const req = http.request({ hostname: u.hostname, path: u.pathname + u.search, method: 'GET' }, function (res) {
+      let raw = ''
+      res.setEncoding('utf8')
+      res.on('data', function (c) { raw += c })
+      res.on('end', function () { try { resolve(JSON.parse(raw || '{}')) } catch (e) { reject(e) } })
+    })
+    req.setTimeout(1800, function () { try { req.destroy(new Error('timeout')) } catch (e) {} })
+    req.on('error', reject)
+    req.end()
+  })
+}
+async function resolveRegionForRequest(ev) {
+  let ip = getClientIpFromCtx()
+  if (!isPublicIp(ip)) ip = String((ev && ev.clientIp) || '').trim().replace(/^::ffff:/i, '')
+  if (!isPublicIp(ip)) return ''
+  const now = Date.now()
+  const hit = _regionCache[ip]
+  if (hit && now - hit.at < 6 * 3600000) return hit.region
+  let region = ''
+  try {
+    const r = await httpGetJson('http://ip-api.com/json/' + encodeURIComponent(ip) + '?lang=zh-CN&fields=status,country,regionName,city')
+    if (r && r.status === 'success') region = formatRegion(r.country, r.regionName, r.city)
+  } catch (e) {}
+  if (!region) {
+    try {
+      const r2 = await httpsJson('GET', 'https://ipapi.co/' + encodeURIComponent(ip) + '/json/')
+      if (r2 && !r2.error) region = formatRegion(r2.country_name, r2.region, r2.city)
+    } catch (e) {}
+  }
+  if (Object.keys(_regionCache).length > 200) { for (const k in _regionCache) delete _regionCache[k] }
+  _regionCache[ip] = { region: region, at: now }
+  return region
+}
+function sanitizeDeviceName(v) {
+  return String(v == null ? '' : v).replace(/[\u0000-\u001f]/g, '').trim().slice(0, 48)
+}
+
 async function handleVerify(ev) {
   const deviceId = String(ev.deviceId || '')
   const code = String(ev.code || '').trim()
@@ -273,6 +340,7 @@ async function handleVerify(ev) {
   const token = crypto.randomBytes(24).toString('hex')
   const did = deviceDocId(deviceId)
   const prevDev = await getDoc(C_DEVICES, did)
+  const region = await resolveRegionForRequest(ev)
   await db.collection(C_CODES).doc(cid).update({ data: { used: true, usedAt: now } })
   await db.collection(C_DEVICES).doc(did).set({
     data: {
@@ -281,7 +349,9 @@ async function handleVerify(ev) {
       authorizedAt: now,
       lastSeenAt: now,
       expiresAt: null,
-      deviceName: String(ev.deviceName || rec.deviceName || '').slice(0, 64),
+      deviceName: sanitizeDeviceName(ev.deviceName || rec.deviceName || '') || 'Android',
+      region: region || (prevDev && prevDev.region ? String(prevDev.region) : ''),
+      regionAt: region ? now : ((prevDev && prevDev.regionAt) || 0),
       note: prevDev && typeof prevDev.note === 'string' ? prevDev.note : '',
       frozen: false
     }
@@ -306,7 +376,16 @@ async function handleCheck(ev) {
   if (!safeEq(sha256(token), rec.tokenHash)) {
     return { code: 0, data: { authorized: false, reason: 'token_mismatch' } }
   }
-  try { await db.collection(C_DEVICES).doc(did).update({ data: { lastSeenAt: Date.now() } }) } catch (e) {}
+  try {
+    const patch = { lastSeenAt: Date.now() }
+    const dn = sanitizeDeviceName(ev.deviceName)
+    if (dn && dn !== rec.deviceName) patch.deviceName = dn
+    if (!rec.region || Date.now() - Number(rec.regionAt || 0) > 6 * 3600000) {
+      const region = await resolveRegionForRequest(ev)
+      if (region && region !== rec.region) { patch.region = region; patch.regionAt = Date.now() }
+    }
+    await db.collection(C_DEVICES).doc(did).update({ data: patch })
+  } catch (e) {}
   return { code: 0, data: { authorized: true, authorizedAt: rec.authorizedAt || 0, expiresAt: rec.expiresAt == null ? null : rec.expiresAt } }
 }
 
@@ -484,6 +563,7 @@ async function handleSuperList(ev) {
         lastSeenAt: Number(d.lastSeenAt || 0),
         expiresAt: d.expiresAt == null ? null : Number(d.expiresAt),
         note: typeof d.note === 'string' ? d.note : '',
+        region: sanitizeDeviceName(d.region || ''),
         frozen: d.frozen === true,
         current: d.deviceId === deviceId
       }
