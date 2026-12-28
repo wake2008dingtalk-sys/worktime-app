@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.300",
-  "versionCode": 489,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v489/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v489/worktime-release.apk",
-  "sha256": "966fb95760f2172ff4afa5f4f63271d69a4dcf77213a11a056d80ef499921917",
-  "notes": "v1.1.300 安全设置合并为一张可折叠卡片：修改专用混合密码/修改管理员邮箱两个折叠项默认收起、点击展开、互斥切换；保留全部原 ID/文案/提交逻辑；守卫 test_v1300",
-  "publishedAt": "2026-12-28T03:45:18Z"
+  "versionName": "1.1.301",
+  "versionCode": 490,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v490/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v490/worktime-release.apk",
+  "sha256": "60a8eeb4e1aaa1bf90c31c55f606c53804e3b9ed19d9e79cae15a19cdbe694b8",
+  "notes": "v1.1.301 登录页按方案 C：选择验证方式标题 + 邮箱验证卡（推荐）+ 或 + 微信授权登录卡；超级管理员页改不透明实底去除透底重影；保留全部原 ID/逻辑；守卫 test_v1301",
+  "publishedAt": "2026-12-28T04:12:41Z"
 }
