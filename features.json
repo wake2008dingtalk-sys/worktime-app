@@ -1092,5 +1092,20 @@
       "android",
       "ios"
     ]
+  },
+  {
+    "id": "F74",
+    "group": "系统",
+    "name": "设备地区补同步修复（启动 GPS 未就绪重试 + 超管页刷新）",
+    "entry": "wt-super-devices 地区",
+    "impl": "handleCheck 返回 region/regionSource；APK wtAdminScheduleRegionFix 3/6/12/20s 重试、wtAdminPushDeviceMeta、refreshAllWithMeta；原生 reverseGeocode 走 UI 线程 + 3.2s 超时",
+    "storage": "",
+    "sync": false,
+    "since": "1.1.298",
+    "desc": "修复 v1.1.297 装后地区仍显示北京：根因是启动 2.5 秒 check 时 GPS 尚未入点 / 原生 GeoCoder 可能不在 UI 线程无回调，regionHint 为空回退 IP 且之后不再同步。现 handleCheck 返回 region 与 regionSource；APK check 后若 regionSource!=device 则 3/6/12/20 秒自动重试 wtAdminPushDeviceMeta（重新取 lastPos/geolocation→BD09→Baidu reverseGeocode，超时 3.2 秒）；超管页打开与「刷新」按钮改走 refreshAllWithMeta（先同步设备名/地区再 superList）；原生 reverseGeocode 的 GeoCoder 调用切到 getActivity().runOnUiThread。",
+    "platforms": [
+      "android",
+      "ios"
+    ]
   }
 ]

@@ -383,6 +383,8 @@ async function handleCheck(ev) {
   if (!safeEq(sha256(token), rec.tokenHash)) {
     return { code: 0, data: { authorized: false, reason: 'token_mismatch' } }
   }
+  let regionNow = rec.region || ''
+  let regionSourceNow = rec.regionSource || ''
   try {
     const patch = { lastSeenAt: Date.now() }
     const dn = sanitizeDeviceName(ev.deviceName)
@@ -399,9 +401,11 @@ async function handleCheck(ev) {
         patch.region = region; patch.regionSource = 'ip'; patch.regionAt = Date.now()
       }
     }
+    regionNow = patch.region || regionNow
+    regionSourceNow = patch.regionSource || regionSourceNow
     await db.collection(C_DEVICES).doc(did).update({ data: patch })
   } catch (e) {}
-  return { code: 0, data: { authorized: true, authorizedAt: rec.authorizedAt || 0, expiresAt: rec.expiresAt == null ? null : rec.expiresAt } }
+  return { code: 0, data: { authorized: true, authorizedAt: rec.authorizedAt || 0, expiresAt: rec.expiresAt == null ? null : rec.expiresAt, region: regionNow, regionSource: regionSourceNow } }
 }
 
 
