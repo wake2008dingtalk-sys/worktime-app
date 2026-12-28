@@ -1606,6 +1606,43 @@ jobs:
                           });
                       }
                       @PluginMethod
+                      public void reverseGeocode(PluginCall call) {
+                          try {
+                              double lat = call.getData().optDouble("lat", Double.NaN);
+                              double lng = call.getData().optDouble("lng", Double.NaN);
+                              if (Double.isNaN(lat) || Double.isNaN(lng)) { call.reject("lat/lng required"); return; }
+                              final com.baidu.mapapi.search.geocode.GeoCoder coder = com.baidu.mapapi.search.geocode.GeoCoder.newInstance();
+                              coder.setOnGetGeoCodeResultListener(new com.baidu.mapapi.search.geocode.OnGetGeoCoderResultListener() {
+                                  @Override public void onGetGeoCodeResult(com.baidu.mapapi.search.geocode.GeoCodeResult r) {}
+                                  @Override public void onGetReverseGeoCodeResult(com.baidu.mapapi.search.geocode.ReverseGeoCodeResult result) {
+                                      JSObject ret = new JSObject();
+                                      try {
+                                          if (result == null || result.error != com.baidu.mapapi.search.core.SearchResult.ERRORNO.NO_ERROR) {
+                                              ret.put("ok", false);
+                                              ret.put("error", result == null ? "null" : String.valueOf(result.error));
+                                          } else {
+                                              com.baidu.mapapi.search.geocode.ReverseGeoCodeResult.AddressComponent ac = result.getAddressDetail();
+                                              ret.put("ok", true);
+                                              ret.put("province", ac != null && ac.province != null ? ac.province : "");
+                                              ret.put("city", ac != null && ac.city != null ? ac.city : "");
+                                              ret.put("district", ac != null && ac.district != null ? ac.district : "");
+                                              ret.put("address", result.getAddress() == null ? "" : result.getAddress());
+                                          }
+                                      } catch (Exception e) {
+                                          ret.put("ok", false);
+                                          ret.put("error", String.valueOf(e.getMessage()));
+                                      }
+                                      try { coder.destroy(); } catch (Exception e2) {}
+                                      call.resolve(ret);
+                                  }
+                              });
+                              coder.reverseGeoCode(new com.baidu.mapapi.search.geocode.ReverseGeoCodeOption()
+                                  .location(new com.baidu.mapapi.model.LatLng(lat, lng)).newVersion(0).radius(1000));
+                          } catch (Exception e) {
+                              call.reject(e.getMessage());
+                          }
+                      }
+                      @PluginMethod
                       public void setMapType(PluginCall call) {
                           getActivity().runOnUiThread(() -> {
                               try {

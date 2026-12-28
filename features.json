@@ -1077,5 +1077,20 @@
       "android",
       "ios"
     ]
+  },
+  {
+    "id": "F73",
+    "group": "系统",
+    "name": "设备地区优先用定位逆地理（修正 IP 归属地不准）",
+    "entry": "wt-super-devices 地区",
+    "impl": "原生 BaiduMapPlugin.reverseGeocode + JS wtAdminResolveRegionHint + adminAuth regionHint 优先/regionSource",
+    "storage": "adminDevices.region/regionSource/regionAt; localStorage wt_admin_region_v1",
+    "sync": false,
+    "since": "1.1.297",
+    "desc": "设备列表地区由「纯 IP 归属地」改为「设备定位逆地理优先、IP 仅兜底」：APK 用 lastPos 或 navigator.geolocation 取 WGS84 坐标（2.2 秒超时），转 BD09 调原生 BaiduMapPlugin.reverseGeocode（GeoCoder/ReverseGeoCodeOption）取 province/city/district 拼成「省 · 市 · 区」（去重、≤48 字），缓存 localStorage wt_admin_region_v1 1 小时，随 request/verify/check 带 regionHint；云函数 sanitizeRegionHint 清洗后优先使用（source=device），不再走 IP；check 时设备地区与记录不同或旧结果为 ip 时覆盖更新，无 hint 且已有 device 地区则保留（不拿 IP 覆盖），仅当无 device 地区且缺失/超 6 小时才按 IP 解析（source=ip）。旧设备装新 APK 启动 check 即纠正此前 IP 误判（如北京）。IP 仍作为拿不到定位权限/逆地理失败时的兜底。",
+    "platforms": [
+      "android",
+      "ios"
+    ]
   }
 ]

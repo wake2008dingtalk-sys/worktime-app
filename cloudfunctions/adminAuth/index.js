@@ -318,6 +318,10 @@ async function resolveRegionForRequest(ev) {
 function sanitizeDeviceName(v) {
   return String(v == null ? '' : v).replace(/[\u0000-\u001f]/g, '').trim().slice(0, 48)
 }
+function sanitizeRegionHint(v) {
+  const s = String(v == null ? '' : v).replace(/[^\u4e00-\u9fa5A-Za-z0-9·\-\s]/g, '').replace(/\s+/g, ' ').trim()
+  return s.length >= 2 ? s.slice(0, 48) : ''
+}
 
 async function handleVerify(ev) {
   const deviceId = String(ev.deviceId || '')
@@ -340,7 +344,9 @@ async function handleVerify(ev) {
   const token = crypto.randomBytes(24).toString('hex')
   const did = deviceDocId(deviceId)
   const prevDev = await getDoc(C_DEVICES, did)
-  const region = await resolveRegionForRequest(ev)
+  const rhint = sanitizeRegionHint(ev.regionHint)
+  const region = rhint || await resolveRegionForRequest(ev)
+  const regionSource = region ? (rhint ? 'device' : 'ip') : ''
   await db.collection(C_CODES).doc(cid).update({ data: { used: true, usedAt: now } })
   await db.collection(C_DEVICES).doc(did).set({
     data: {
@@ -351,6 +357,7 @@ async function handleVerify(ev) {
       expiresAt: null,
       deviceName: sanitizeDeviceName(ev.deviceName || rec.deviceName || '') || 'Android',
       region: region || (prevDev && prevDev.region ? String(prevDev.region) : ''),
+      regionSource: region ? regionSource : ((prevDev && prevDev.regionSource) || ''),
       regionAt: region ? now : ((prevDev && prevDev.regionAt) || 0),
       note: prevDev && typeof prevDev.note === 'string' ? prevDev.note : '',
       frozen: false
@@ -380,9 +387,17 @@ async function handleCheck(ev) {
     const patch = { lastSeenAt: Date.now() }
     const dn = sanitizeDeviceName(ev.deviceName)
     if (dn && dn !== rec.deviceName) patch.deviceName = dn
-    if (!rec.region || Date.now() - Number(rec.regionAt || 0) > 6 * 3600000) {
+    const rhint = sanitizeRegionHint(ev.regionHint)
+    if (rhint) {
+      /* v1.1.297：设备端定位逆地理得到的地区优先于 IP 归属地；变地区或纠正旧的 IP 结果时更新 */
+      if (rhint !== rec.region || rec.regionSource !== 'device') {
+        patch.region = rhint; patch.regionSource = 'device'; patch.regionAt = Date.now()
+      }
+    } else if (rec.regionSource !== 'device' && (!rec.region || Date.now() - Number(rec.regionAt || 0) > 6 * 3600000)) {
       const region = await resolveRegionForRequest(ev)
-      if (region && region !== rec.region) { patch.region = region; patch.regionAt = Date.now() }
+      if (region && (region !== rec.region || rec.regionSource !== 'ip')) {
+        patch.region = region; patch.regionSource = 'ip'; patch.regionAt = Date.now()
+      }
     }
     await db.collection(C_DEVICES).doc(did).update({ data: patch })
   } catch (e) {}
