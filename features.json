@@ -1122,5 +1122,20 @@
       "android",
       "ios"
     ]
+  },
+  {
+    "id": "F76",
+    "group": "系统",
+    "name": "安全设置合并为可折叠卡片（密码/邮箱）",
+    "entry": "wt-super-page security 标签",
+    "impl": "wt-sp-acc-card + wt-sp-acc（data-acc=pw/email）+ wt-sp-acchead/accbody + initSuper 点击切换（互斥）",
+    "storage": "",
+    "sync": false,
+    "since": "1.1.300",
+    "desc": "安全标签下原「修改专用混合密码」「修改管理员邮箱」两张长卡片合并为一张 wt-sp-acc-card，内分两个折叠项：头部带图标、标题、摘要与箭头（aria-expanded/aria-controls）；默认均收起，点击展开表单，同时只展开一个，再次点击收起；全部原输入框/按钮/消息 ID、placeholder 与提交逻辑保留，缩短安全页长度。",
+    "platforms": [
+      "android",
+      "ios"
+    ]
   }
 ]
