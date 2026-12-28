@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.304",
-  "versionCode": 493,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v493/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v493/worktime-release.apk",
-  "sha256": "a09370706ebf3052df21225f3bf4a81bc7f8b867cb25d03e98f289a8f154cca4",
-  "notes": "v1.1.304 设备地区 rev_fail:NETWORK_ERROR 两手修：①CI 给 AndroidManifest 补 ACCESS_NETWORK_STATE/ACCESS_WIFI_STATE 权限 + n",
-  "publishedAt": "2026-12-28T12:43:24Z"
+  "versionName": "1.1.305",
+  "versionCode": 494,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v494/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v494/worktime-release.apk",
+  "sha256": "d9185b4de8e0e741508e4a10e15119a004efcb25358c52715a7d18f9a4a83c7e",
+  "notes": "v1.1.305 超管设备管理：其他用户设备一键冻结/解冻/收回授权，开发者本人设备不可被冻结收回。adminAuth 新增 markDevDevice（通过超管验证的设备落 isDev），isDev 设备拒绝冻结/设过",
+  "publishedAt": "2026-12-28T14:46:35Z"
 }
