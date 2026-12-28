@@ -1062,5 +1062,20 @@
       "android",
       "ios"
     ]
+  },
+  {
+    "id": "F72",
+    "group": "系统",
+    "name": "移除超级管理员验证日志卡片",
+    "entry": "wt-super-page",
+    "impl": "删除 wt-super-logs 卡片、renderLogs 函数与调用（adminAuthLogs 后端审计保留）",
+    "storage": "",
+    "sync": false,
+    "since": "1.1.296",
+    "desc": "超级管理员页去掉「最近验证日志」卡片及前端渲染（renderLogs / wt-super-logs），界面不再展示审计日志列表；云函数 adminAuthLogs 仍继续记录用于安全审计，superList 仍返回 logs 字段不影响旧版。",
+    "platforms": [
+      "android",
+      "ios"
+    ]
   }
 ]
