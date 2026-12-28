@@ -1152,5 +1152,19 @@
       "android",
       "ios"
     ]
+  },
+  {
+    "id": "F78",
+    "group": "系统",
+    "name": "设备地区诊断上报（定位逆地理卡在哪一步）+ 设备卡片显示地区来源/诊断/APP 版本",
+    "entry": "wt-super-devices 地区诊断",
+    "impl": "_wtAdminRegionDiag（cache/geo_lastpos/geo_ok/geo_err:N/geo_timeout/no_plugin/rev_ok/rev_empty/rev_fail:<err>/rev_timeout/rev_reject）+ regionDiag/appVersion 随 request/verify/check 上报；adminAuth 存 adminDevices.regionDiag/appVersion，superList 返回 regionSource/regionDiag/appVersion；卡片「地区诊断」键值行",
+    "storage": "adminDevices.regionDiag/appVersion; localStorage wt_admin_region_v1",
+    "sync": false,
+    "since": "1.1.302",
+    "desc": "云端实测设备地区仍为 IP 兜底（regionSource=ip，北京）且设备端 regionHint 为空，需要定位是定位/逆地理哪一步失败：APK 端在 wtAdminResolveRegionHint / wtAdminReverseRegion 各分支写 _wtAdminRegionDiag 诊断码（缓存命中 cache、lastPos geo_lastpos、geolocation 成功 geo_ok、错误码 geo_err:1/2/3、超时 geo_timeout、无插件 no_plugin、逆地理 rev_ok/rev_empty/rev_fail:<error>/rev_timeout/rev_reject），wtAdminLoadDeviceMeta 返回 regionDiag 与 APP_VERSION（appVersion），四处 request/verify/check 上报携带；adminAuth 的 check 清洗后写入 adminDevices.regionDiag/appVersion，superList 增加返回 regionSource/regionDiag/appVersion；设备卡片在「地区」下新增「地区诊断」行：来源（设备定位/IP 兜底/未知来源）· 诊断码 · 版本。",
+    "platforms": [
+      "android"
+    ]
   }
 ]

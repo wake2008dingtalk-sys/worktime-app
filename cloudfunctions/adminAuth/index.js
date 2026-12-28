@@ -322,6 +322,13 @@ function sanitizeRegionHint(v) {
   const s = String(v == null ? '' : v).replace(/[^\u4e00-\u9fa5A-Za-z0-9·\-\s]/g, '').replace(/\s+/g, ' ').trim()
   return s.length >= 2 ? s.slice(0, 48) : ''
 }
+/* v1.1.302：设备地区诊断码（如 geo_err:1 / rev_fail:PERMISSION_UNFINISHED / rev_timeout）与 APP 版本 */
+function sanitizeRegionDiag(v) {
+  return String(v == null ? '' : v).replace(/[^A-Za-z0-9_:.\-]/g, '').slice(0, 48)
+}
+function sanitizeAppVersion(v) {
+  return String(v == null ? '' : v).replace(/[^0-9A-Za-z.]/g, '').slice(0, 16)
+}
 
 async function handleVerify(ev) {
   const deviceId = String(ev.deviceId || '')
@@ -401,6 +408,10 @@ async function handleCheck(ev) {
         patch.region = region; patch.regionSource = 'ip'; patch.regionAt = Date.now()
       }
     }
+    const rdiag = sanitizeRegionDiag(ev.regionDiag)
+    if (rdiag && rdiag !== String(rec.regionDiag || '')) patch.regionDiag = rdiag
+    const aver = sanitizeAppVersion(ev.appVersion)
+    if (aver && aver !== String(rec.appVersion || '')) patch.appVersion = aver
     regionNow = patch.region || regionNow
     regionSourceNow = patch.regionSource || regionSourceNow
     await db.collection(C_DEVICES).doc(did).update({ data: patch })
@@ -583,6 +594,9 @@ async function handleSuperList(ev) {
         expiresAt: d.expiresAt == null ? null : Number(d.expiresAt),
         note: typeof d.note === 'string' ? d.note : '',
         region: sanitizeDeviceName(d.region || ''),
+        regionSource: d.regionSource === 'device' ? 'device' : (d.regionSource === 'ip' ? 'ip' : ''),
+        regionDiag: sanitizeRegionDiag(d.regionDiag || ''),
+        appVersion: sanitizeAppVersion(d.appVersion || ''),
         frozen: d.frozen === true,
         current: d.deviceId === deviceId
       }

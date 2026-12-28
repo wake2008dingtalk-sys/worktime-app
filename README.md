@@ -1,7 +1,7 @@
 # WorkTime · 个人工时打卡
 
 <!-- AUTO:VERSION -->
-> **当前版本 v1.1.301**（versionCode 490）· 构建于 2026-12-28
+> **当前版本 v1.1.302**（versionCode 491）· 构建于 2026-12-28
 <!-- /AUTO:VERSION -->
 
 
@@ -15,8 +15,8 @@
 
 | 项目 | 版本 | 说明 |
 |---|---|---|
-| APK | **v1.1.301** | versionCode 490 · 自动休假标记固化（取消未到岗自动休假后已标出的假期不消失不改变） |
-| Service Worker | `worktime-v286` | 改动页面后必须同步 +1，否则老缓存不更新 |
+| APK | **v1.1.302** | versionCode 491 · 设备地区诊断：超管设备卡新增「地区诊断」行（来源·诊断码·APP 版本），定位设备地区为何仍走 IP 兜底 |
+| Service Worker | `worktime-v287` | 改动页面后必须同步 +1，否则老缓存不更新 |
 | 小程序 | **1.1.78** | 已上传（2026-12-22），改默认时间同步周期班次；当日跟随结果经 dayConfigMap 同步 |
 | 云函数 | `sync` / `updateSettings` / `updateRecord` / `clearRecords` | 见 `云函数补丁-可选/` |
 
