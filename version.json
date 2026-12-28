@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.298",
-  "versionCode": 487,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v487/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v487/worktime-release.apk",
-  "sha256": "2a1dfc54f4491b31c9536d567d633b7c138f50e6aed1be70f91c3de6b994c568",
-  "notes": "v1.1.298 修复设备地区仍显示 IP（北京）：check 返回 region/regionSource；启动 check 若未拿到 device 地区按 3/6/12/20s 自动重试 wtAdminPushDev",
-  "publishedAt": "2026-12-28T03:03:36Z"
+  "versionName": "1.1.299",
+  "versionCode": 488,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v488/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v488/worktime-release.apk",
+  "sha256": "bed4b74d949cb4308a992de845d0466f51a61b2b22ddea93c7d74cac94308a1d",
+  "notes": "v1.1.299 超级管理员页重排：登录页 hero+标签在上表单；管理页四标签（设备/微信/安全/更多）+ 卡片化设备（键值行名称/地区/状态）、管理员微信状态块、绑定记录卡、安全双表单卡、危险操作独立；保留全部 ID",
+  "publishedAt": "2026-12-28T03:29:00Z"
 }
