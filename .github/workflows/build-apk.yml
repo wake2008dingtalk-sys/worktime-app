@@ -2920,6 +2920,22 @@ jobs:
               else:
                   print('Updater proxy already injected')
           PYEOF
+          # v1.1.303：BaiduMapPlugin 此前只在 MainActivity.registerPlugin，没写进 capacitor.plugins.json
+          #（原生插件必须进 plugins.json 才会被 Capacitor 加载进桥；v1.1.302 诊断码 no_plugin 即此因）
+          python3 - <<'PYEOF'
+          import json, os
+          pf = 'android/app/src/main/assets/capacitor.plugins.json'
+          if os.path.exists(pf):
+              with open(pf) as f: data = json.load(f)
+              if not any(x.get('classpath','').endswith('BaiduMapPlugin') for x in data):
+                  data.append({'pkg':'com.worktime.baidumap','classpath':'com.worktime.baidumap.BaiduMapPlugin'})
+                  with open(pf,'w') as f: json.dump(data, f, indent=2)
+                  print('Added BaiduMapPlugin to capacitor.plugins.json')
+              else:
+                  print('BaiduMapPlugin already in plugins.json')
+          else:
+              print('WARNING: capacitor.plugins.json not found for BaiduMapPlugin')
+          PYEOF
           cd android
           ./gradlew assembleDebug
           ./gradlew assembleRelease

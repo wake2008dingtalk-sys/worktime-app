@@ -1166,5 +1166,19 @@
     "platforms": [
       "android"
     ]
+  },
+  {
+    "id": "F79",
+    "group": "系统",
+    "name": "BaiduMap 原生插件走原生桥建代理（原生地图/逆地理真正可用）",
+    "entry": "wtBaiduMap()（地图初始化/标记/围栏/逆地理/设备地区）",
+    "impl": "APK 的 window.Capacitor 只有原生桥（nativePromise/toNative/addListener），没有 Plugins 注册表也没有 registerPlugin，Capacitor.Plugins.BaiduMap 恒为 undefined → 原生地图分支与逆地理分支从未执行。新增 wtBaiduMap()：优先官方 registerPlugin 代理；否则用 nativePromise('BaiduMap', 方法名) 拼同名代理并挂到 Capacitor.Plugins.BaiduMap，事件走 Capacitor.addListener('BaiduMap', 事件名, cb)；全 15 处访问统一改为 wtBaiduMap()；CI 把 BaiduMapPlugin 写进 capacitor.plugins.json；诊断码区分 no_plugin（无 Capacitor）/ no_bridge（无 nativePromise）/ no_method（代理无 reverseGeocode）",
+    "storage": "无（运行时对象）",
+    "sync": false,
+    "since": "1.1.303",
+    "desc": "v1.1.302 诊断码 no_plugin 实锤：APK 里 window.Capacitor.Plugins 根本不存在（原生桥本体不带 Plugins/registerPlugin），所以 Capacitor.Plugins.BaiduMap 一直是 undefined，设备端逆地理取不到地区只能 IP 兜底（北京），原生百度地图也一直走离线回退。本版用原生桥 nativePromise 建 BaiduMap 代理并缓存到 Capacitor.Plugins.BaiduMap，原生地图与逆地理首次真正可用；CI 同步把 BaiduMapPlugin 加入 capacitor.plugins.json（与 WorkTimePlugin/Updater 同一机制）。",
+    "platforms": [
+      "android"
+    ]
   }
 ]
