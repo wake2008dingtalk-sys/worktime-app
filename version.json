@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.297",
-  "versionCode": 486,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v486/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v486/worktime-release.apk",
-  "sha256": "98bb6099d71c64c7855bd70e3f70bafc87fbe6876fde62122ab0a78c73c3812d",
-  "notes": "v1.1.297 设备地区改用定位逆地理：原生 BaiduMapPlugin.reverseGeocode 取省市区，APK wtAdminResolveRegionHint（lastPos/geolocation→WG",
-  "publishedAt": "2026-12-28T02:43:54Z"
+  "versionName": "1.1.298",
+  "versionCode": 487,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v487/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v487/worktime-release.apk",
+  "sha256": "2a1dfc54f4491b31c9536d567d633b7c138f50e6aed1be70f91c3de6b994c568",
+  "notes": "v1.1.298 修复设备地区仍显示 IP（北京）：check 返回 region/regionSource；启动 check 若未拿到 device 地区按 3/6/12/20s 自动重试 wtAdminPushDev",
+  "publishedAt": "2026-12-28T03:03:36Z"
 }
