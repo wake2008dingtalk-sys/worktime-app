@@ -2118,6 +2118,10 @@ jobs:
               '    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />',
               '    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />',
               '    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />',
+              # v1.1.304：百度 SDK 的网络层要读 ConnectivityManager 判网；缺这两个权限时判成「无网络」，
+              # GeoCoder 一律回 NETWORK_ERROR（1.1.303 设备地区卡在 rev_fail:NETWORK_ERROR 的根因之一）
+              '    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />',
+              '    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />',
               # v1.0.1 上架合规：SYSTEM_ALERT_WINDOW（悬浮窗）代码中从未使用，
               # 但属于商店重点审查的敏感权限，移除以降低驳回风险。
           ]
@@ -2171,6 +2175,9 @@ jobs:
               'android:allowBackup="false"',
               'android:fullBackupContent="false"',
               'android:dataExtractionRules="@xml/data_extraction_rules"',
+              # v1.1.304：百度 SDK 的逆地理/瓦片接口 dex 里同时带 http 与 https 两套；targetSdk≥28 默认禁明文，
+              # http 请求被系统直接掐断 → GeoCoder NETWORK_ERROR。只对百度域名放开明文（不整体开 usesCleartextTraffic）。
+              'android:networkSecurityConfig="@xml/network_security_config"',
           ]:
               _name, _value = _attr.split('=', 1)
               m, _how = _set_manifest_attr(m, _name, _value.strip('"'))
@@ -2198,6 +2205,24 @@ jobs:
           with open(os.path.join(xml_dir, 'data_extraction_rules.xml'), 'w') as f:
               f.write(backup_rules)
           print('Wrote res/xml/data_extraction_rules.xml')
+          # v1.1.304：只对百度域名放开明文（百度 SDK 的 http 端点）；其余域名仍禁明文
+          nsc = '\n'.join([
+              '<?xml version="1.0" encoding="utf-8"?>',
+              '<network-security-config>',
+              '    <base-config cleartextTrafficPermitted="false" />',
+              '    <domain-config cleartextTrafficPermitted="true">',
+              '        <domain includeSubdomains="true">api.map.baidu.com</domain>',
+              '        <domain includeSubdomains="true">loc.map.baidu.com</domain>',
+              '        <domain includeSubdomains="true">client.map.baidu.com</domain>',
+              '        <domain includeSubdomains="true">map.baidu.com</domain>',
+              '        <domain includeSubdomains="true">bdapi.map.baidu.com</domain>',
+              '        <domain includeSubdomains="true">ofloc.map.baidu.com</domain>',
+              '    </domain-config>',
+              '</network-security-config>',
+          ]) + '\n'
+          with open(os.path.join(xml_dir, 'network_security_config.xml'), 'w') as f:
+              f.write(nsc)
+          print('Wrote res/xml/network_security_config.xml')
 
           with open(manifest, 'w') as f:
               f.write(m)

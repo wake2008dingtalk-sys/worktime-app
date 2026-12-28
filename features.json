@@ -1180,5 +1180,19 @@
     "platforms": [
       "android"
     ]
+  },
+  {
+    "id": "F80",
+    "group": "系统",
+    "name": "设备地区逆地理加 HTTPS 网页兜底 + 补齐百度 SDK 网络权限/明文白名单",
+    "entry": "wtAdminWebReverseRegion()；wtAdminReverseRegion()；CI AndroidManifest",
+    "impl": "原生 BaiduMap.reverseGeocode 失败（rev_fail/rev_reject/rev_timeout/rev_empty/no_plugin）时依次走 HTTPS 免 key 逆地理：BigDataCloud reverse-geocode-client（localityLanguage=zh）→ OSM Nominatim（accept-language=zh-CN），成功写缓存 wt_admin_region_v1 并记 web_ok:bdc / web_ok:osm，都失败记 web_fail；同时修掉「原生成功写 rev_ok 后又被 rev_empty 覆盖」的诊断 bug；CI 补 ACCESS_NETWORK_STATE / ACCESS_WIFI_STATE 权限 + networkSecurityConfig 只对百度域名放开明文",
+    "storage": "localStorage wt_admin_region_v1",
+    "sync": false,
+    "since": "1.1.304",
+    "desc": "v1.1.303 真机诊断 rev_fail:NETWORK_ERROR：原生代理已通（能调到百度 GeoCoder）但百度 SDK 网络层失败——manifest 缺 ACCESS_NETWORK_STATE / ACCESS_WIFI_STATE（SDK 判网失败即 NETWORK_ERROR），且 targetSdk≥28 默认禁明文而 SDK 的逆地理端点带 http。本版补齐权限 + 只对 *.baidu.com 放开明文；并在原生失败时用 HTTPS 网页逆地理兜底（BigDataCloud → Nominatim，免 key），诊断记 rev_fail:NETWORK_ERROR_web_ok:bdc 之类。",
+    "platforms": [
+      "android"
+    ]
   }
 ]
