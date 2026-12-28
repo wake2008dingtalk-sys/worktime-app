@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.305",
-  "versionCode": 494,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v494/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v494/worktime-release.apk",
-  "sha256": "d9185b4de8e0e741508e4a10e15119a004efcb25358c52715a7d18f9a4a83c7e",
-  "notes": "v1.1.305 超管设备管理：其他用户设备一键冻结/解冻/收回授权，开发者本人设备不可被冻结收回。adminAuth 新增 markDevDevice（通过超管验证的设备落 isDev），isDev 设备拒绝冻结/设过",
-  "publishedAt": "2026-12-28T14:46:35Z"
+  "versionName": "1.1.306",
+  "versionCode": 495,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v495/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v495/worktime-release.apk",
+  "sha256": "0f327e34f8fb7e725785f6cd773cce2d662431ec11b14b8d8569e9a519f6bb72",
+  "notes": "v1.1.306 原生地图渲染回退到自绘离线地图：1.1.303 起 isNativeApp 首次为真走原生 initializeMap（resolve 但 TextureMapView 叠在 WebView 下只见灰底",
+  "publishedAt": "2026-12-28T15:26:11Z"
 }
