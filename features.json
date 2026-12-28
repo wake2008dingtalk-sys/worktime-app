@@ -1107,5 +1107,20 @@
       "android",
       "ios"
     ]
+  },
+  {
+    "id": "F75",
+    "group": "系统",
+    "name": "超级管理员页重排（登录页 + 四标签管理页）",
+    "entry": "wt-super-page",
+    "impl": "wt-sp-tabs + switchSpTab + 卡片化表单/设备/绑定/微信状态渲染",
+    "storage": "",
+    "sync": false,
+    "since": "1.1.299",
+    "desc": "按预览稿重排超级管理员页：登录页改为 hero + 标签在上表单（邮箱/混合密码/验证码+获取按钮/主按钮/或使用微信授权）；管理页改为顶部 4 标签「设备 / 微信 / 安全 / 更多」，设备卡片突出设备名称与地区（键值行）、状态徽标、编辑备注/收回授权，操作区 2 列按钮；微信页含管理员微信状态块+绑定按钮+绑定记录卡片；安全页拆为修改混合密码、修改管理员邮箱两张表单卡；更多页单独放危险操作（红色弱化卡片）；保留全部原 ID、按钮、文案与功能逻辑，新增 switchSpTab 与渲染函数（appendKv/renderDevices/renderBindings/renderWechat）。",
+    "platforms": [
+      "android",
+      "ios"
+    ]
   }
 ]
