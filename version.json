@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.296",
-  "versionCode": 485,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v485/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v485/worktime-release.apk",
-  "sha256": "e5520c003beca28810625135af1af29e0f21ad7f3c1b50c800344a4eef6992e4",
-  "notes": "v1.1.296 去掉超级管理员页「最近验证日志」卡片及前端日志渲染（后端 adminAuthLogs 审计保留）；移除 renderLogs/wt-super-logs；守卫 v1286/v1287/v1288 更新",
-  "publishedAt": "2026-12-28T02:15:21Z"
+  "versionName": "1.1.297",
+  "versionCode": 486,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v486/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v486/worktime-release.apk",
+  "sha256": "98bb6099d71c64c7855bd70e3f70bafc87fbe6876fde62122ab0a78c73c3812d",
+  "notes": "v1.1.297 设备地区改用定位逆地理：原生 BaiduMapPlugin.reverseGeocode 取省市区，APK wtAdminResolveRegionHint（lastPos/geolocation→WG",
+  "publishedAt": "2026-12-28T02:43:54Z"
 }
