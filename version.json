@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.301",
-  "versionCode": 490,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v490/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v490/worktime-release.apk",
-  "sha256": "60a8eeb4e1aaa1bf90c31c55f606c53804e3b9ed19d9e79cae15a19cdbe694b8",
-  "notes": "v1.1.301 登录页按方案 C：选择验证方式标题 + 邮箱验证卡（推荐）+ 或 + 微信授权登录卡；超级管理员页改不透明实底去除透底重影；保留全部原 ID/逻辑；守卫 test_v1301",
-  "publishedAt": "2026-12-28T04:12:41Z"
+  "versionName": "1.1.302",
+  "versionCode": 491,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v491/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v491/worktime-release.apk",
+  "sha256": "995fd5b24ba4f007562ba92529cd19e1dcdf329eb1620d396d971eac33a4109f",
+  "notes": "v1.1.302 设备地区诊断：APK 全分支写诊断码 _wtAdminRegionDiag（cache/geo_lastpos/geo_ok/geo_err:N/geo_timeout/no_plugin/rev_ok",
+  "publishedAt": "2026-12-28T11:23:19Z"
 }
