@@ -1137,5 +1137,20 @@
       "android",
       "ios"
     ]
+  },
+  {
+    "id": "F77",
+    "group": "系统",
+    "name": "登录页方案 C（双方式分区）+ 超级管理员页不透明实底",
+    "entry": "wt-super-page / wt-super-auth",
+    "impl": "登录页双卡片（邮箱验证 + 微信授权登录）+ #wt-super-page 背景 var(--bg) 去 backdrop-filter",
+    "storage": "",
+    "sync": false,
+    "since": "1.1.301",
+    "desc": "按用户选择 C 方案改造登录页：顶部图标 +「选择验证方式」标题及说明；第一张卡「邮箱验证（推荐）」含开发者邮箱、混合密码、验证码（5 分钟内有效）+ 获取验证码、获取超级管理员权限；中间「或」分隔；第二张卡「微信授权登录」含微信绿标、说明与微信授权按钮；底部会话 30 分钟提示。同时把 #wt-super-page 从半透明 rgba+blur 改为 var(--bg) 不透明实底，修复下层设置页透出重影；保留全部原 ID（wt-super-email/pass/code/send/verify/msg、wt-wx-login/msg 等）与提交逻辑。",
+    "platforms": [
+      "android",
+      "ios"
+    ]
   }
 ]
