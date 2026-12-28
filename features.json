@@ -1194,5 +1194,19 @@
     "platforms": [
       "android"
     ]
+  },
+  {
+    "id": "F81",
+    "group": "系统",
+    "name": "超级管理员设备管理：对其他用户设备一键冻结/解冻/收回授权，开发者本人设备不可被冻结收回",
+    "entry": "超级管理员 → 设备管理 → 设备卡「冻结使用 / 解冻恢复」「收回授权」",
+    "impl": "adminAuth：能通过超管验证（邮箱+混合密码+邮箱验证码）的设备落 isDev=true（markDevDevice，superVerify 与 verifySuperSession 都调）；handleSuperUpdateDevice 对 isDev 设备拒绝 frozen=true 与设过期（403）、handleSuperRevoke 对 isDev 拒绝（403）、superCleanupDevices / superClearDevices 跳过 isDev；superList 回传 isDev。APK：设备卡对非本机非 isDev 设备直接给「冻结使用 / 解冻恢复」「收回授权」按钮（带确认），isDev 与本机显示「不可冻结 / 收回」；被冻结设备 check 返回 reason=frozen 时提示「设备已被管理员冻结，请联系管理员解冻」",
+    "storage": "adminDevices.isDev（云端）",
+    "sync": true,
+    "since": "1.1.305",
+    "desc": "超管设备管理里其他用户设备卡片上直接提供「冻结使用 / 解冻恢复」「收回授权」，一键生效（冻结后对方下次联网启动回到授权锁屏，解冻恢复）；开发者本人设备（通过超管验证的那台）打 isDev 标记，任何超管会话都冻结/收回/设过期不了，批量清理与清空其他设备也会跳过它。",
+    "platforms": [
+      "android"
+    ]
   }
 ]

@@ -541,10 +541,23 @@ async function handleSuperVerify(ev) {
   await db.collection(C_SUPER_SESSIONS).doc(superSessionDocId(deviceId)).set({
     data: { deviceId, tokenHash: sha256(token), createdAt: now, expiresAt, pwv: Number((idr.scfg && idr.scfg.pwv) || 0) }
   })
+  await markDevDevice(deviceId)
   await addAuthLog({ event: 'super_verify', deviceId, at: now })
   return { code: 0, data: { superToken: token, expiresAt, ttlSec: SUPER_SESSION_TTL_MS / 1000 } }
 }
 
+/* v1.1.305：开发者本人设备标记。能通过超管验证（邮箱+混合密码+邮箱验证码）的这台设备即开发者设备，
+   落 isDev=true 后，任何超管会话都不能冻结/收回/设过期它（换一台设备登超管也保护得到）。 */
+async function markDevDevice(deviceId) {
+  try {
+    if (!DEVICE_RE.test(deviceId)) return
+    const did = deviceDocId(deviceId)
+    const rec = await getDoc(C_DEVICES, did)
+    if (rec && rec.isDev !== true) {
+      await db.collection(C_DEVICES).doc(did).update({ data: { isDev: true, devAt: Date.now() } })
+    }
+  } catch (e) { console.error('[adminAuth] markDevDevice:', e && (e.message || e)) }
+}
 async function verifySuperSession(ev) {
   const deviceId = String(ev.deviceId || '')
   const token = String(ev.superToken || ev.token || '')
@@ -557,6 +570,7 @@ async function verifySuperSession(ev) {
   if (Number(rec.pwv || 0) !== Number(cur.pwv || 0)) {
     return { code: 401, message: '混合密码已变更，请重新验证超级管理员' }
   }
+  await markDevDevice(deviceId)
   return { code: 0, rec }
 }
 
@@ -598,6 +612,7 @@ async function handleSuperList(ev) {
         regionDiag: sanitizeRegionDiag(d.regionDiag || ''),
         appVersion: sanitizeAppVersion(d.appVersion || ''),
         frozen: d.frozen === true,
+        isDev: d.isDev === true,
         current: d.deviceId === deviceId
       }
     }).sort(function (a, b) { return (b.lastSeenAt || 0) - (a.lastSeenAt || 0) })
@@ -622,6 +637,7 @@ async function handleSuperRevoke(ev) {
   const did = deviceDocId(target)
   const rec = await getDoc(C_DEVICES, did)
   if (!rec) return { code: 404, message: '设备不存在或已收回' }
+  if (rec.isDev === true) return { code: 403, message: '开发者本人设备不可收回授权' }
   try {
     await db.collection(C_DEVICES).doc(did).remove()
   } catch (e) {
@@ -678,6 +694,12 @@ async function handleSuperUpdateDevice(ev) {
   const did = deviceDocId(target)
   const rec = await getDoc(C_DEVICES, did)
   if (!rec) return { code: 404, message: '设备不存在或已收回' }
+  if (rec.isDev === true) {
+    if (patch.frozen === true) return { code: 403, message: '开发者本人设备不可冻结' }
+    if (Object.prototype.hasOwnProperty.call(patch, 'expiresAt') && patch.expiresAt != null && patch.expiresAt <= Date.now()) {
+      return { code: 403, message: '开发者本人设备不可设为过期' }
+    }
+  }
   try {
     await db.collection(C_DEVICES).doc(did).update({ data: patch })
   } catch (e) {
@@ -704,6 +726,7 @@ async function handleSuperCleanupDevices(ev) {
       const d = list[i]
       const id = String(d.deviceId || '')
       if (!DEVICE_RE.test(id) || id === deviceId) continue
+      if (d.isDev === true) continue
       if (d.frozen === true) continue
       if (Number(d.lastSeenAt || 0) >= cutoff) continue
       try {
@@ -951,6 +974,7 @@ async function handleSuperClearDevices(ev) {
       const d = list[i]
       const id = String(d.deviceId || '')
       if (!DEVICE_RE.test(id) || id === deviceId) continue
+      if (d.isDev === true) continue
       try {
         await db.collection(C_DEVICES).doc(deviceDocId(id)).remove()
         try { await db.collection(C_SUPER_SESSIONS).doc(superSessionDocId(id)).remove() } catch (e2) {}
