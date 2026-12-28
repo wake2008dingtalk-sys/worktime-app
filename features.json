@@ -1208,5 +1208,19 @@
     "platforms": [
       "android"
     ]
+  },
+  {
+    "id": "F82",
+    "group": "系统",
+    "name": "原生地图渲染回退到自绘离线地图（修 1.1.303 起地图区域空白灰底），逆地理保留原生代理",
+    "entry": "initMap() / updatePosMarker() / updateMapWorkPlace() / 地图类型·路况·回中按钮（WT_NATIVE_MAP_ON / wtNativeMapOn()）",
+    "impl": "新增 WT_NATIVE_MAP_ON=false 与 wtNativeMapOn()：所有地图渲染分支（initMap 原生初始化、updatePosMarker、updateMapWorkPlace、地图类型/路况切换、bindNativeMapEvents、地图回中）都先过 wtNativeMapOn()；为 false 时走 1.1.303 之前的自绘离线地图；wtBaiduMap() 代理本身保留，wtAdminReverseRegion（设备地区逆地理）不受影响",
+    "storage": "无",
+    "sync": false,
+    "since": "1.1.306",
+    "desc": "v1.1.303 让原生百度地图分支首次真正执行后，真机实测地图区域是一整块空白灰底（TextureMapView 叠在 WebView 下瓦片没露出来），且点「回中/摆正工作点」报「地图未就绪」。本版把地图渲染切回一直用的自绘离线地图（WT_NATIVE_MAP_ON=false），原生代理仅保留给设备地区逆地理；原生地图可见性另案再修。",
+    "platforms": [
+      "android"
+    ]
   }
 ]

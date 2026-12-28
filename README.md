@@ -1,7 +1,7 @@
 # WorkTime · 个人工时打卡
 
 <!-- AUTO:VERSION -->
-> **当前版本 v1.1.305**（versionCode 494）· 构建于 2026-12-28
+> **当前版本 v1.1.306**（versionCode 495）· 构建于 2026-12-28
 <!-- /AUTO:VERSION -->
 
 
@@ -15,8 +15,8 @@
 
 | 项目 | 版本 | 说明 |
 |---|---|---|
-| APK | **v1.1.305** | versionCode 494 · 超管设备管理：其他用户设备一键冻结/解冻/收回授权，开发者本人设备打 isDev 不可被冻结收回 |
-| Service Worker | `worktime-v290` | 改动页面后必须同步 +1，否则老缓存不更新 |
+| APK | **v1.1.306** | versionCode 495 · 原生地图渲染回退自绘离线地图（修 1.1.303 起地图空白灰底），逆地理仍走原生代理 |
+| Service Worker | `worktime-v291` | 改动页面后必须同步 +1，否则老缓存不更新 |
 | 小程序 | **1.1.78** | 已上传（2026-12-22），改默认时间同步周期班次；当日跟随结果经 dayConfigMap 同步 |
 | 云函数 | `sync` / `updateSettings` / `updateRecord` / `clearRecords` | 见 `云函数补丁-可选/` |
 
