@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.303",
-  "versionCode": 492,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v492/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v492/worktime-release.apk",
-  "sha256": "0f72c529152c2cf0770947337df59839d5817d3770929b70c8662cb00ddfa6f4",
-  "notes": "v1.1.303 修复设备地区 no_plugin：APK 的 window.Capacitor 只有原生桥（nativePromise/addListener），无 Plugins 注册表也无 registerPlug",
-  "publishedAt": "2026-12-28T12:00:13Z"
+  "versionName": "1.1.304",
+  "versionCode": 493,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v493/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v493/worktime-release.apk",
+  "sha256": "a09370706ebf3052df21225f3bf4a81bc7f8b867cb25d03e98f289a8f154cca4",
+  "notes": "v1.1.304 设备地区 rev_fail:NETWORK_ERROR 两手修：①CI 给 AndroidManifest 补 ACCESS_NETWORK_STATE/ACCESS_WIFI_STATE 权限 + n",
+  "publishedAt": "2026-12-28T12:43:24Z"
 }
