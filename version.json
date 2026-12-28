@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.302",
-  "versionCode": 491,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v491/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v491/worktime-release.apk",
-  "sha256": "995fd5b24ba4f007562ba92529cd19e1dcdf329eb1620d396d971eac33a4109f",
-  "notes": "v1.1.302 设备地区诊断：APK 全分支写诊断码 _wtAdminRegionDiag（cache/geo_lastpos/geo_ok/geo_err:N/geo_timeout/no_plugin/rev_ok",
-  "publishedAt": "2026-12-28T11:23:19Z"
+  "versionName": "1.1.303",
+  "versionCode": 492,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v492/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v492/worktime-release.apk",
+  "sha256": "0f72c529152c2cf0770947337df59839d5817d3770929b70c8662cb00ddfa6f4",
+  "notes": "v1.1.303 修复设备地区 no_plugin：APK 的 window.Capacitor 只有原生桥（nativePromise/addListener），无 Plugins 注册表也无 registerPlug",
+  "publishedAt": "2026-12-28T12:00:13Z"
 }
