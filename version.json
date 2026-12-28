@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.299",
-  "versionCode": 488,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v488/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v488/worktime-release.apk",
-  "sha256": "bed4b74d949cb4308a992de845d0466f51a61b2b22ddea93c7d74cac94308a1d",
-  "notes": "v1.1.299 超级管理员页重排：登录页 hero+标签在上表单；管理页四标签（设备/微信/安全/更多）+ 卡片化设备（键值行名称/地区/状态）、管理员微信状态块、绑定记录卡、安全双表单卡、危险操作独立；保留全部 ID",
-  "publishedAt": "2026-12-28T03:29:00Z"
+  "versionName": "1.1.300",
+  "versionCode": 489,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v489/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v489/worktime-release.apk",
+  "sha256": "966fb95760f2172ff4afa5f4f63271d69a4dcf77213a11a056d80ef499921917",
+  "notes": "v1.1.300 安全设置合并为一张可折叠卡片：修改专用混合密码/修改管理员邮箱两个折叠项默认收起、点击展开、互斥切换；保留全部原 ID/文案/提交逻辑；守卫 test_v1300",
+  "publishedAt": "2026-12-28T03:45:18Z"
 }
