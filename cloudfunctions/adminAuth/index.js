@@ -542,8 +542,52 @@ async function handleSuperVerify(ev) {
     data: { deviceId, tokenHash: sha256(token), createdAt: now, expiresAt, pwv: Number((idr.scfg && idr.scfg.pwv) || 0) }
   })
   await markDevDevice(deviceId)
+  /* v1.1.313：超管登录也是进入方式——验证通过即给这台设备签发本机授权令牌（isDev 设备），
+     客户端拿到 licenseToken 后写入本机授权并直接进入应用（同时打开超级管理员页）。
+     只有「锁屏超管登录（needLicense:true）」或「本机无授权 / 被冻结 / 已过期」才换发新令牌；
+     设置里已授权设备做超管验证（不带 needLicense）不动它的 tokenHash，免得把自己现有的授权顶掉。 */
+  let licenseToken = ''
+  let authorizedAt = now
+  try {
+    const did = deviceDocId(deviceId)
+    const prevDev = await getDoc(C_DEVICES, did)
+    authorizedAt = prevDev ? (Number(prevDev.authorizedAt || 0) || now) : now
+    const devExpired = !!(prevDev && prevDev.expiresAt != null && Number(prevDev.expiresAt) <= now)
+    const needRotate = ev.needLicense === true || !prevDev || prevDev.frozen === true || devExpired
+    if (needRotate) {
+      licenseToken = crypto.randomBytes(24).toString('hex')
+      const patch = {
+        tokenHash: sha256(licenseToken),
+        authorizedAt,
+        lastSeenAt: now,
+        expiresAt: null,
+        frozen: false,
+        isDev: true,
+        devAt: Number((prevDev && prevDev.devAt) || 0) || now
+      }
+      if (prevDev) {
+        await db.collection(C_DEVICES).doc(did).update({ data: patch })
+      } else {
+        await db.collection(C_DEVICES).doc(did).set({
+          data: Object.assign({
+            deviceId,
+            deviceName: sanitizeDeviceName(ev.deviceName || '') || 'Android',
+            region: '',
+            regionSource: '',
+            regionAt: 0,
+            note: ''
+          }, patch)
+        })
+      }
+    } else if (prevDev && prevDev.isDev !== true) {
+      await db.collection(C_DEVICES).doc(did).update({ data: { isDev: true, devAt: now } })
+    }
+  } catch (e) {
+    console.error('[adminAuth] super verify license:', e && (e.message || e))
+    licenseToken = ''
+  }
   await addAuthLog({ event: 'super_verify', deviceId, at: now })
-  return { code: 0, data: { superToken: token, expiresAt, ttlSec: SUPER_SESSION_TTL_MS / 1000 } }
+  return { code: 0, data: { superToken: token, expiresAt, ttlSec: SUPER_SESSION_TTL_MS / 1000, licenseToken, authorizedAt } }
 }
 
 /* v1.1.305：开发者本人设备标记。能通过超管验证（邮箱+混合密码+邮箱验证码）的这台设备即开发者设备，

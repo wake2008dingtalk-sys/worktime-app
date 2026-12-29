@@ -1306,5 +1306,19 @@
     "platforms": [
       "android"
     ]
+  },
+  {
+    "id": "F89",
+    "group": "系统",
+    "name": "授权锁屏两种进入方式：普通用户走授权码，开发者可直接「以超级管理员身份登录」进入并打开设备管理",
+    "entry": "wtAdminShowLock：#wt-al-stoggle「以超级管理员身份登录 ›」展开 #wt-al-superbox（邮箱/混合密码/验证码 + 获取验证码 + 管理员登录）；adminAuth handleSuperVerify 签发 licenseToken",
+    "impl": "锁屏新增超级管理员登录面板：superRequest 发码（60s 冷却）、superVerify 校验；云端 handleSuperVerify 成功后除 superToken 外为本机 upsert 设备授权记录（新 licenseToken、frozen=false、isDev=true、expiresAt=null）并返回 licenseToken/authorizedAt；客户端 wtAdminStoreLicense 写入本机授权 + 写 wt_super_session + 清冻结标记 → 移除锁屏、执行 onUnlocked 初始化 → 2.6s 补挂 wtAdminVerifyCached 运行期看守 → 0.9s 调 window.__wtSuperOpen() 打开设备管理页；普通用户流程（申请授权码/申请解冻/解锁）不变；普通解锁成功后同样补挂运行期看守",
+    "storage": "localStorage wt_admin_license（licenseToken）；sessionStorage wt_super_session",
+    "sync": false,
+    "since": "1.1.313",
+    "desc": "v1.1.313：以前 APK 只有一种进入方式（授权码解锁），想用超管得先解锁再进设置里验证。本版在授权锁屏上加了「以超级管理员身份登录」：填开发者邮箱 + 混合密码 + 邮箱验证码，通过后云端直接给这台设备签发本机授权（isDev 设备），自动进入并打开超级管理员→设备管理；普通用户看到的还是原来的申请授权码/申请解冻。",
+    "platforms": [
+      "android"
+    ]
   }
 ]
