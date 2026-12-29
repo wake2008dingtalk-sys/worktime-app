@@ -1,7 +1,7 @@
 # WorkTime · 个人工时打卡
 
 <!-- AUTO:VERSION -->
-> **当前版本 v1.1.315**（versionCode 504）· 构建于 2026-12-29
+> **当前版本 v1.1.316**（versionCode 505）· 构建于 2026-12-29
 <!-- /AUTO:VERSION -->
 
 
@@ -15,8 +15,8 @@
 
 | 项目 | 版本 | 说明 |
 |---|---|---|
-| APK | **v1.1.315** | versionCode 504 · 超级管理员会话改为 sessionStorage + localStorage 双写：退到后台被系统回收进程后开发者身份不再丢失（30 分钟有效期仍严格判定，退出/过期两处一起清） |
-| Service Worker | `worktime-v300` | 改动页面后必须同步 +1，否则老缓存不更新 |
+| APK | **v1.1.316** | versionCode 505 · 超级管理员长期登录：会话有效期 30 分钟 → 180 天，且每次校验通过滑动续期（剩余不足 90 天续到 180 天），常用就不过期；改密/退出仍立即失效 |
+| Service Worker | `worktime-v301` | 改动页面后必须同步 +1，否则老缓存不更新 |
 | 小程序 | **1.1.78** | 已上传（2026-12-22），改默认时间同步周期班次；当日跟随结果经 dayConfigMap 同步 |
 | 云函数 | `sync` / `updateSettings` / `updateRecord` / `clearRecords` | 见 `云函数补丁-可选/` |
 

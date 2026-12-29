@@ -1348,5 +1348,19 @@
     "platforms": [
       "android"
     ]
+  },
+  {
+    "id": "F92",
+    "group": "系统",
+    "name": "超级管理员长期登录：会话有效期 180 天 + 每次校验滑动续期",
+    "entry": "adminAuth SUPER_SESSION_TTL_MS（30 分钟 → 180 天）、verifySuperSession 末尾滑动续期；客户端 expiresAt 兜底 15552000000",
+    "impl": "云端 SUPER_SESSION_TTL_MS = 180*24*3600*1000；issueSuperSession 与 handleSuperVerify 都按新 TTL 写 adminSuperSessions.expiresAt；verifySuperSession 校验通过后若剩余有效期 < TTL/2（90 天）则把 expiresAt 续到 now+TTL 并回写（滑动续期，常用永不过期）；过期仍 401、改密 pwv 不一致仍 401、superLogout 仍删会话；客户端锁屏超管登录/设置内验证/微信绑定取会话时 expiresAt 缺省兜底改为 15552000000（180 天）；会话双写 sessionStorage + localStorage（v1.1.315）不变",
+    "storage": "localStorage + sessionStorage wt_super_session（expiresAt = 180 天，滑动续期）",
+    "sync": false,
+    "since": "1.1.316",
+    "desc": "v1.1.316：以前超管会话 30 分钟就过期，开发者隔一会儿回来又要验证身份。现在有效期改为 180 天，并且每次用超管接口成功校验就把到期时间往后顺延到 180 天后（剩余不足 90 天即续），常用就一直保持登录；改了混合密码或点「退出超级管理员」仍立刻失效。",
+    "platforms": [
+      "android"
+    ]
   }
 ]

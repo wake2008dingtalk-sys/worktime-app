@@ -32,7 +32,7 @@ const C_BACKUPS = 'adminCloudBackups'
 const C_WECHAT_PROFILE = 'adminWechat'
 const C_WECHAT_REQS = 'adminWechatRequests'
 const CODE_TTL_MS = 5 * 60 * 1000
-const SUPER_SESSION_TTL_MS = 30 * 60 * 1000
+const SUPER_SESSION_TTL_MS = 180 * 24 * 60 * 60 * 1000   // v1.1.316：超管会话长期登录（180 天，且每次校验通过滑动续期）
 const SUPER_MAX_FAILS = 8
 const SUPER_FAIL_WINDOW_MS = 15 * 60 * 1000
 const SUPER_DAILY_LIMIT = 20
@@ -615,6 +615,16 @@ async function verifySuperSession(ev) {
     return { code: 401, message: '混合密码已变更，请重新验证超级管理员' }
   }
   await markDevDevice(deviceId)
+  /* v1.1.316：长期登录——滑动续期：剩余有效期不足一半（90 天）就续到 now + 180 天，常用就永不过期；
+     长期不用超过 180 天才需要重新验证。改密后仍按 pwv 立刻失效。 */
+  try {
+    const nowR = Date.now()
+    if (Number(rec.expiresAt || 0) - nowR < SUPER_SESSION_TTL_MS / 2) {
+      const nextExp = nowR + SUPER_SESSION_TTL_MS
+      await db.collection(C_SUPER_SESSIONS).doc(superSessionDocId(deviceId)).update({ data: { expiresAt: nextExp } })
+      rec.expiresAt = nextExp
+    }
+  } catch (e) { console.error('[adminAuth] super session renew:', e && (e.message || e)) }
   return { code: 0, rec }
 }
 
