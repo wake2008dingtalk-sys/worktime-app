@@ -1236,5 +1236,19 @@
     "platforms": [
       "android"
     ]
+  },
+  {
+    "id": "F84",
+    "group": "系统",
+    "name": "超管设备操作即时反馈（冻结/解冻/收回/保存乐观更新，不再整表重拉）",
+    "entry": "设置→更多→超级管理员→设备卡「冻结使用/解冻恢复/收回授权/保存」（toggleFreezeDevice / revokeDevice / updateDevice / renderDevices / loadAll）",
+    "impl": "点操作后同步翻本地状态并给卡片挂 _busy（徽标「处理中…」、按钮文案「冻结中…/解冻中…/收回中…/保存中…」且禁用，防连点）；成功只改 lastListData 快照（localPatchDevice / localRemoveDevice）并本地重绘，不再调 loadAll 整表重拉 superList；失败/异常/401 一律回滚状态、清 _busy、重绘并报错",
+    "storage": "无",
+    "sync": false,
+    "since": "1.1.308",
+    "desc": "v1.1.305 起超管可冻结/解冻/收回其他用户设备，但点完要等 superUpdateDevice + 整表 superList 两次云函数（串 7~9 次 DB 往返）界面才变，期间卡片无变化、按钮未禁用可连点，提示还在列表最底下看不到。本版改为乐观更新 + 就地重绘：点击即刻有反馈，失败回滚。",
+    "platforms": [
+      "android"
+    ]
   }
 ]

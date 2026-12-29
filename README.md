@@ -1,7 +1,7 @@
 # WorkTime · 个人工时打卡
 
 <!-- AUTO:VERSION -->
-> **当前版本 v1.1.307**（versionCode 496）· 构建于 2026-12-29
+> **当前版本 v1.1.308**（versionCode 497）· 构建于 2026-12-29
 <!-- /AUTO:VERSION -->
 
 
@@ -15,8 +15,8 @@
 
 | 项目 | 版本 | 说明 |
 |---|---|---|
-| APK | **v1.1.307** | versionCode 496 · 百度融合定位（方案 B）：前台/后台定位改走百度定位 SDK（WiFi/基站/GPS 融合，WGS84），失败逐级回退 |
-| Service Worker | `worktime-v292` | 改动页面后必须同步 +1，否则老缓存不更新 |
+| APK | **v1.1.308** | versionCode 497 · 超管设备操作即时反馈：冻结/解冻/收回/保存点完立刻变状态并禁按钮（处理中…），成功只就地改快照、不再整表重拉 superList，失败自动回滚 |
+| Service Worker | `worktime-v293` | 改动页面后必须同步 +1，否则老缓存不更新 |
 | 小程序 | **1.1.78** | 已上传（2026-12-22），改默认时间同步周期班次；当日跟随结果经 dayConfigMap 同步 |
 | 云函数 | `sync` / `updateSettings` / `updateRecord` / `clearRecords` | 见 `云函数补丁-可选/` |
 
