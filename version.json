@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.317",
-  "versionCode": 506,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v506/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v506/worktime-release.apk",
-  "sha256": "1671f5aa638569d25f17361385a9c2b945dc67d6b72931787957baf32808b5e9",
-  "notes": "v1.1.317 双形态：普通形态零超管痕迹；超管形态整站换肤（默认 B 紫曜控制台 + 鎏金夜幕/星港蓝金/绯夜流光 4 套可选）+ 顶栏 SUPER 徽标与常驻管理工具条（设备管理/安全设置/退出管理）+ 设置页「管",
-  "publishedAt": "2026-12-29T12:33:34Z"
+  "versionName": "1.1.318",
+  "versionCode": 507,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v507/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v507/worktime-release.apk",
+  "sha256": "8f6263cbc8c344447f09b18317d29f10e2f9b8eb2bba0a479f38f0dbbc9a5d53",
+  "notes": "v1.1.318 双形态完善：超管主题选择器改为皮肤变量驱动的底部弹层（色板+中英文名+单选圈，4 套皮肤各自适配）；授权锁屏超管登录补回微信授权登录（小程序同意→签发本机授权+超管会话→直接进超管形态；云函数 supe",
+  "publishedAt": "2026-12-29T17:27:27Z"
 }
