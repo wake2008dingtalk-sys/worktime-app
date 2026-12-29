@@ -1278,5 +1278,19 @@
     "platforms": [
       "android"
     ]
+  },
+  {
+    "id": "F87",
+    "group": "系统",
+    "name": "被冻结设备的授权锁屏按钮改为「申请解冻」，说明文案改为解冻口径",
+    "entry": "wtAdminShowLock（读 wt_admin_frozen_note → _reqLabel「申请解冻」/ _descHtml；按钮 #wt-al-req、startCooldown 复位文案）",
+    "impl": "wtAdminShowLock 顶部读 wt_admin_frozen_note：有标记时 _reqLabel='申请解冻'、说明改为「你的权限已被开发者冻结。点击「申请解冻」，6 位验证码会发到管理员邮箱；请联系管理员解冻并索取验证码后填入下方。」，innerHTML 的 #wt-al-req 与 startCooldown 复位文案都用 _reqLabel；无标记保持「申请授权码」与原说明",
+    "storage": "localStorage wt_admin_frozen_note（读）",
+    "sync": false,
+    "since": "1.1.311",
+    "desc": "v1.1.310 锁屏状态栏已提示被冻结，但按钮还写着「申请授权码」。本版把被冻结状态下的主按钮改为「申请解冻」并把说明文案改成解冻口径（申请流程不变：点按钮 → 验证码发管理员邮箱 → 管理员解冻并给码 → 解锁），重新授权成功后恢复常规文案。",
+    "platforms": [
+      "android"
+    ]
   }
 ]
