@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.313",
-  "versionCode": 502,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v502/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v502/worktime-release.apk",
-  "sha256": "d12291d75134eebb704bebc209463d2a68198bbe92f0b0c7442a7ab1ed490577",
-  "notes": "v1.1.313 授权锁屏两种进入方式：新增「以超级管理员身份登录」——邮箱+混合密码+验证码走 superVerify(needLicense:true)，云端换发 isDev 本机授权令牌（licenseToken）",
-  "publishedAt": "2026-12-29T10:26:50Z"
+  "versionName": "1.1.314",
+  "versionCode": 503,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v503/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v503/worktime-release.apk",
+  "sha256": "1f46b8161bc50b6a234c19e94ef0b89917bc861133d21cc5aa75b9f90132dd95",
+  "notes": "v1.1.314 授权锁屏「以超级管理员身份登录」入口防试错：服务端判错累计 6 次自动隐藏该入口 24h（重开仍生效、到期自动恢复清零）；拿到验证码或登录成功清零；网络异常与 429 频率限制不计；状态栏红字「连续输错",
+  "publishedAt": "2026-12-29T10:48:50Z"
 }
