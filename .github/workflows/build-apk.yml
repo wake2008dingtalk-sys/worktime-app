@@ -214,7 +214,7 @@ jobs:
                   }
               '''))
 
-          # 2. LocationHelper
+          # 2. LocationHelper（v1.1.307：先走百度融合定位单次定位 9s，无结果退回系统 LocationManager）
           with open(os.path.join(src, 'LocationHelper.java'), 'w') as f:
               f.write(textwrap.dedent('''\
                   package com.worktime.tracker;
@@ -225,18 +225,27 @@ jobs:
                   import android.location.LocationListener;
                   import android.location.LocationManager;
                   import android.os.Bundle;
-                  import android.os.Build;
-          import android.os.Handler;
+                  import android.os.Handler;
                   import android.os.Looper;
                   import android.util.Log;
                   import androidx.core.content.ContextCompat;
+                  import com.baidu.location.BDAbstractLocationListener;
+                  import com.baidu.location.BDLocation;
+                  import com.baidu.location.LocationClient;
+                  import com.baidu.location.LocationClientOption;
                   public class LocationHelper {
                       private static final String TAG = "WorkTimeLoc";
+                      private static final int BAIDU_WAIT_MS = 9000;
+                      private static final int LEGACY_WAIT_MS = 15000;
                       private LocationManager lm;
                       private LocationListener listener;
                       private Handler handler = new Handler(Looper.getMainLooper());
                       private Runnable timeoutRunnable;
                       private OnLocationCallback callback;
+                      private LocationClient bdClient;
+                      private BDAbstractLocationListener bdListener;
+                      private boolean done = false;
+                      private String lastSrc = "";
                       public interface OnLocationCallback {
                           void onLocation(double lat, double lng, float accuracy);
                           void onError(String msg);
@@ -244,33 +253,97 @@ jobs:
                       public LocationHelper(Context ctx) {
                           lm = (LocationManager) ctx.getSystemService(Context.LOCATION_SERVICE);
                       }
-                      public void requestOnce(Context ctx, OnLocationCallback cb) {
+                      public String lastSrc() { return lastSrc; }
+                      private static boolean wtBaiduLocOk(BDLocation loc) {
+                          if (loc == null) return false;
+                          int lt = loc.getLocType();
+                          boolean ok = (lt == 61 || lt == 161 || lt == 66 || lt == 65 || lt == 68);
+                          double la = loc.getLatitude(), lo = loc.getLongitude();
+                          return ok && !Double.isNaN(la) && !Double.isNaN(lo) && la > 1 && lo > 1;
+                      }
+                      public void requestOnce(final Context ctx, final OnLocationCallback cb) {
                           this.callback = cb;
+                          this.done = false;
                           if (ContextCompat.checkSelfPermission(ctx, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
                               if (cb != null) cb.onError("No location permission"); return;
                           }
-                          String provider = LocationManager.GPS_PROVIDER;
-                          if (!lm.isProviderEnabled(provider)) provider = LocationManager.NETWORK_PROVIDER;
-                          if (!lm.isProviderEnabled(provider)) {
-                              if (cb != null) cb.onError("No location provider available"); return;
+                          stopBaidu();
+                          try {
+                              final Context app = ctx.getApplicationContext();
+                              bdClient = new LocationClient(app);
+                              bdClient.setAgreePrivacy(true);
+                              bdListener = new BDAbstractLocationListener() {
+                                  @Override public void onReceiveLocation(BDLocation loc) {
+                                      if (done || !wtBaiduLocOk(loc)) return;
+                                      done = true;
+                                      lastSrc = "baidu:" + loc.getLocType();
+                                      stop();
+                                      if (callback != null) callback.onLocation(loc.getLatitude(), loc.getLongitude(), loc.getRadius());
+                                  }
+                              };
+                              bdClient.registerLocationListener(bdListener);
+                              LocationClientOption o = new LocationClientOption();
+                              o.setCoorType("wgs84");
+                              o.setLocationMode(LocationClientOption.LocationMode.Hight_Accuracy);
+                              o.setScanSpan(0);
+                              o.setOnceLocation(true);
+                              o.setIsNeedAddress(false);
+                              o.setOpenGnss(true);
+                              o.setIgnoreKillProcess(true);
+                              o.setTimeOut(8000);
+                              bdClient.setLocOption(o);
+                              bdClient.start();
+                              timeoutRunnable = () -> {
+                                  if (done) return;
+                                  Log.w(TAG, "baidu loc timeout, fallback to LocationManager");
+                                  stopBaidu();
+                                  requestOnceLegacy(ctx, cb);
+                              };
+                              handler.postDelayed(timeoutRunnable, BAIDU_WAIT_MS);
+                              return;
+                          } catch (Throwable t) {
+                              Log.w(TAG, "baidu loc init failed, fallback: " + t.getMessage());
+                              stopBaidu();
                           }
-                          listener = new LocationListener() {
-                              @Override public void onLocationChanged(Location loc) {
-                                  if (callback != null) callback.onLocation(loc.getLatitude(), loc.getLongitude(), loc.getAccuracy());
-                                  stop();
+                          requestOnceLegacy(ctx, cb);
+                      }
+                      private void requestOnceLegacy(final Context ctx, final OnLocationCallback cb) {
+                          try {
+                              String provider = LocationManager.GPS_PROVIDER;
+                              if (!lm.isProviderEnabled(provider)) provider = LocationManager.NETWORK_PROVIDER;
+                              if (!lm.isProviderEnabled(provider)) {
+                                  if (cb != null) cb.onError("No location provider available"); return;
                               }
-                              @Override public void onProviderEnabled(String p) {}
-                              @Override public void onProviderDisabled(String p) {}
-                              @Override public void onStatusChanged(String p, int s, Bundle e) {}
-                          };
-                          try { lm.requestLocationUpdates(provider, 0, 0, listener, Looper.getMainLooper()); }
-                          catch (Exception e) { Log.e(TAG, "requestLocationUpdates failed", e); if (cb != null) cb.onError(e.getMessage()); return; }
-                          timeoutRunnable = () -> { stop(); if (cb != null) cb.onError("Location timeout"); };
-                          handler.postDelayed(timeoutRunnable, 15000);
+                              listener = new LocationListener() {
+                                  @Override public void onLocationChanged(Location loc) {
+                                      if (done) return;
+                                      done = true;
+                                      lastSrc = "legacy:" + loc.getProvider();
+                                      if (callback != null) callback.onLocation(loc.getLatitude(), loc.getLongitude(), loc.getAccuracy());
+                                      stop();
+                                  }
+                                  @Override public void onProviderEnabled(String p) {}
+                                  @Override public void onProviderDisabled(String p) {}
+                                  @Override public void onStatusChanged(String p, int s, Bundle e) {}
+                              };
+                              try { lm.requestLocationUpdates(provider, 0, 0, listener, Looper.getMainLooper()); }
+                              catch (Exception e) { Log.e(TAG, "requestLocationUpdates failed", e); if (cb != null) cb.onError(e.getMessage()); return; }
+                              timeoutRunnable = () -> { if (done) return; done = true; stop(); if (cb != null) cb.onError("Location timeout"); };
+                              handler.postDelayed(timeoutRunnable, LEGACY_WAIT_MS);
+                          } catch (Exception e) {
+                              Log.e(TAG, "legacy loc failed", e);
+                              if (cb != null) cb.onError(e.getMessage());
+                          }
+                      }
+                      private void stopBaidu() {
+                          try { if (bdClient != null) { bdClient.stop(); bdClient.unRegisterLocationListener(bdListener); } } catch (Throwable t) {}
+                          bdClient = null;
+                          bdListener = null;
                       }
                       public void stop() {
-                          if (timeoutRunnable != null) handler.removeCallbacks(timeoutRunnable);
+                          if (timeoutRunnable != null) { handler.removeCallbacks(timeoutRunnable); timeoutRunnable = null; }
                           if (listener != null) { try { lm.removeUpdates(listener); } catch (Exception e) {} listener = null; }
+                          stopBaidu();
                       }
                   }
               '''))
@@ -1543,6 +1616,141 @@ jobs:
                               notifyListeners("mapClick", data);
                           } catch (Exception ex) { Log.e(TAG, "map click: " + ex.getMessage()); }
                       }
+
+                      // ===== v1.1.307（方案 B）：百度融合定位（卫星+WiFi+基站，室内可用；坐标系 WGS84，与 JS 围栏同口径） =====
+                      private com.baidu.location.LocationClient wtLocClient = null;
+                      private com.baidu.location.BDAbstractLocationListener wtLocListener = null;
+                      private com.baidu.location.LocationClient wtOnceClient = null;
+                      private android.os.Handler wtLocHandler = null;
+
+                      private void wtLocEmit(com.baidu.location.BDLocation loc) {
+                          try {
+                              if (loc == null) return;
+                              int lt = loc.getLocType();
+                              boolean ok = (lt == 61 || lt == 161 || lt == 66 || lt == 65 || lt == 68);
+                              double la = loc.getLatitude();
+                              double lo = loc.getLongitude();
+                              if (!ok || Double.isNaN(la) || Double.isNaN(lo) || la < 1 || lo < 1) return;
+                              JSObject d = new JSObject();
+                              d.put("lat", la);
+                              d.put("lng", lo);
+                              d.put("acc", (double) loc.getRadius());
+                              d.put("locType", lt);
+                              d.put("time", loc.getTime() == null ? "" : loc.getTime());
+                              notifyListeners("location", d);
+                          } catch (Exception ex) { Log.e(TAG, "wtLocEmit: " + ex.getMessage()); }
+                      }
+
+                      @PluginMethod
+                      public void startLoc(final PluginCall call) {
+                          int iv = 3000;
+                          try { iv = call.getData().optInt("interval", 3000); } catch (Throwable t) {}
+                          final int interval = Math.max(1000, Math.min(60000, iv));
+                          final String mode = call.getString("mode", "high");
+                          getActivity().runOnUiThread(() -> {
+                              try {
+                                  if (wtLocClient == null) {
+                                      wtLocClient = new com.baidu.location.LocationClient(getContext().getApplicationContext());
+                                      wtLocClient.setAgreePrivacy(true);
+                                      wtLocListener = new com.baidu.location.BDAbstractLocationListener() {
+                                          @Override public void onReceiveLocation(com.baidu.location.BDLocation location) { wtLocEmit(location); }
+                                      };
+                                      wtLocClient.registerLocationListener(wtLocListener);
+                                  }
+                                  com.baidu.location.LocationClientOption o = new com.baidu.location.LocationClientOption();
+                                  o.setCoorType("wgs84");
+                                  o.setLocationMode("low".equals(mode) ? com.baidu.location.LocationClientOption.LocationMode.Battery_Saving : com.baidu.location.LocationClientOption.LocationMode.Hight_Accuracy);
+                                  o.setScanSpan(interval);
+                                  o.setIsNeedAddress(false);
+                                  o.setOpenGnss(true);
+                                  o.setLocationNotify(true);
+                                  o.setIgnoreKillProcess(true);
+                                  o.setEnableSimulateGps(false);
+                                  wtLocClient.setLocOption(o);
+                                  wtLocClient.start();
+                                  JSObject r = new JSObject();
+                                  r.put("started", true);
+                                  r.put("interval", interval);
+                                  call.resolve(r);
+                              } catch (Throwable t) {
+                                  Log.e(TAG, "startLoc: " + t.getMessage());
+                                  call.reject("loc_start_failed:" + t.getMessage());
+                              }
+                          });
+                      }
+
+                      @PluginMethod
+                      public void stopLoc(final PluginCall call) {
+                          getActivity().runOnUiThread(() -> {
+                              try { if (wtLocClient != null) wtLocClient.stop(); } catch (Throwable t) {}
+                              JSObject r = new JSObject();
+                              r.put("stopped", true);
+                              call.resolve(r);
+                          });
+                      }
+
+                      @PluginMethod
+                      public void locOnce(final PluginCall call) {
+                          if (wtLocHandler == null) wtLocHandler = new android.os.Handler(android.os.Looper.getMainLooper());
+                          getActivity().runOnUiThread(() -> {
+                              if (wtOnceClient != null) { call.reject("loc_busy"); return; }
+                              try {
+                                  final com.baidu.location.LocationClient c = new com.baidu.location.LocationClient(getContext().getApplicationContext());
+                                  c.setAgreePrivacy(true);
+                                  final boolean[] done = new boolean[] { false };
+                                  final com.baidu.location.BDAbstractLocationListener[] holder = new com.baidu.location.BDAbstractLocationListener[1];
+                                  final Runnable timeout = new Runnable() {
+                                      public void run() {
+                                          if (done[0]) return;
+                                          done[0] = true;
+                                          try { c.stop(); } catch (Throwable t) {}
+                                          try { if (holder[0] != null) c.unRegisterLocationListener(holder[0]); } catch (Throwable t) {}
+                                          wtOnceClient = null;
+                                          call.reject("loc_timeout");
+                                      }
+                                  };
+                                  holder[0] = new com.baidu.location.BDAbstractLocationListener() {
+                                      @Override public void onReceiveLocation(com.baidu.location.BDLocation loc) {
+                                          if (done[0] || loc == null) return;
+                                          int lt = loc.getLocType();
+                                          boolean ok = (lt == 61 || lt == 161 || lt == 66 || lt == 65 || lt == 68);
+                                          double la = loc.getLatitude();
+                                          double lo = loc.getLongitude();
+                                          if (!ok || Double.isNaN(la) || Double.isNaN(lo) || la < 1 || lo < 1) return;
+                                          done[0] = true;
+                                          wtLocHandler.removeCallbacks(timeout);
+                                          try { c.stop(); } catch (Throwable t) {}
+                                          try { c.unRegisterLocationListener(this); } catch (Throwable t) {}
+                                          wtOnceClient = null;
+                                          JSObject d = new JSObject();
+                                          d.put("lat", la);
+                                          d.put("lng", lo);
+                                          d.put("acc", (double) loc.getRadius());
+                                          d.put("locType", lt);
+                                          call.resolve(d);
+                                      }
+                                  };
+                                  c.registerLocationListener(holder[0]);
+                                  com.baidu.location.LocationClientOption o = new com.baidu.location.LocationClientOption();
+                                  o.setCoorType("wgs84");
+                                  o.setLocationMode(com.baidu.location.LocationClientOption.LocationMode.Hight_Accuracy);
+                                  o.setScanSpan(0);
+                                  o.setOnceLocation(true);
+                                  o.setIsNeedAddress(false);
+                                  o.setOpenGnss(true);
+                                  o.setIgnoreKillProcess(true);
+                                  o.setTimeOut(10000);
+                                  c.setLocOption(o);
+                                  wtOnceClient = c;
+                                  wtLocHandler.postDelayed(timeout, 12000);
+                                  c.start();
+                              } catch (Throwable t) {
+                                  wtOnceClient = null;
+                                  call.reject("loc_once_failed:" + t.getMessage());
+                              }
+                          });
+                      }
+
                       @PluginMethod
                       public void initializeMap(PluginCall call) {
                           getActivity().runOnUiThread(() -> {

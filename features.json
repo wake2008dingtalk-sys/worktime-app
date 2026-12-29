@@ -1222,5 +1222,19 @@
     "platforms": [
       "android"
     ]
+  },
+  {
+    "id": "F83",
+    "group": "定位",
+    "name": "百度融合定位（方案 B）：前台持续定位与后台轮询改走百度定位 SDK（WiFi/基站/GPS 融合，WGS84）",
+    "entry": "startGPS() / stopNativeLoc() / startNativeLoc() / pollCheckIn()（原生 BaiduMap 插件 startLoc / stopLoc / locOnce；原生 LocationHelper.requestOnce）",
+    "impl": "原生 BaiduMapPlugin 新增 startLoc（LocationClient 连续定位，scanSpan 2.5s/低功耗 5s，Hight_Accuracy/Battery_Saving，setCoorType(wgs84)，setAgreePrivacy(true)）→ notifyListeners(location)；stopLoc；locOnce（setOnceLocation+12s 超时）；wtBaiduMap() 代理 METHODS 补 startLoc/stopLoc/locOnce；JS startGPS 先 startNativeLoc()，失败回退原 WebView 定位；pollCheckIn 在原生定位在跑时直接用 lastPos 重判围栏；原生 LocationHelper.requestOnce 先走百度单次定位（9s），无结果退回原 LocationManager（GPS→NETWORK）",
+    "storage": "无",
+    "sync": false,
+    "since": "1.1.307",
+    "desc": "v1.1.307 方案 B：APK 的「我的位置」原先走系统 WebView geolocation（前台）+ 原生 LocationManager 单 provider（后台，仅 GPS），室内/无 GMS 机型慢且不准。本版接入已随包引入的百度定位 SDK 9.7.0（BaiduMapSDK_Location）：前台持续定位与后台轮询均改为百度融合定位（卫星+WiFi+基站），坐标系 WGS84 与围栏同口径；SDK 不可用时逐级回退原实现。",
+    "platforms": [
+      "android"
+    ]
   }
 ]
