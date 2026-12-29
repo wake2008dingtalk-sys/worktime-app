@@ -1264,5 +1264,19 @@
     "platforms": [
       "android"
     ]
+  },
+  {
+    "id": "F86",
+    "group": "系统",
+    "name": "被冻结设备回到授权锁屏后常驻提示「你的权限已被开发者冻结，请重新获取验证」",
+    "entry": "wtAdminKickOut(reason=frozen) 落 wt_admin_frozen_note → wtAdminShowLock 初始状态读取；锁屏 doVerify 成功清除",
+    "impl": "wtAdminKickOut：reason=frozen 时 localStorage.setItem('wt_admin_frozen_note','1') 并把 toast 改为「你的权限已被开发者冻结，请重新获取验证」，其他 reason 清除该标记；wtAdminShowLock 结尾若存在该标记则 setStatus(同句, 'err') 常驻（否则走原「请先点击申请授权码…」）；锁屏 verify 成功拿到 token 后 removeItem 该标记",
+    "storage": "localStorage wt_admin_frozen_note（'1' = 被冻结；重新授权成功清除）",
+    "sync": false,
+    "since": "1.1.310",
+    "desc": "v1.1.309 被冻结的设备被踢回授权锁屏后只显示通用的「请先点击申请授权码」，看不出是被冻结。本版在锁屏常驻红字「你的权限已被开发者冻结，请重新获取验证」，直到重新授权成功。",
+    "platforms": [
+      "android"
+    ]
   }
 ]
