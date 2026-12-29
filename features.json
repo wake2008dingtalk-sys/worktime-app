@@ -1320,5 +1320,19 @@
     "platforms": [
       "android"
     ]
+  },
+  {
+    "id": "F90",
+    "group": "系统",
+    "name": "授权锁屏超管登录入口防试错：连续输错 6 次自动隐藏入口 24 小时",
+    "entry": "wtSuperGuardRead/Write/Hidden/Fail/Reset + wtAdminShowLock 内 hideSuperEntry/noteSuperFail；localStorage wt_super_guard_v1",
+    "impl": "锁屏超管登录（superRequest/superVerify）服务端判错（非 0 且非 429）记一次失败；累计 6 次 → 收起超管表单、清空输入、隐藏 #wt-al-stoggle，状态栏红字「连续输错 6 次，开发者登录入口已隐藏」，hideUntil=now+24h 落 localStorage；锁屏创建时若在隐藏期内直接隐藏入口；隐藏到期自动恢复并清零；拿到验证码（code 0）或登录成功（superToken）清零；网络异常与 429 频率限制不计次",
+    "storage": "localStorage wt_super_guard_v1（{fails,hideUntil}）",
+    "sync": false,
+    "since": "1.1.314",
+    "desc": "v1.1.314：防止其他用户拿锁屏的「以超级管理员身份登录」反复猜密码/验证码。输错 6 次后该入口在这台机器上自动隐藏 24 小时（重开应用也还隐藏着），期间只显示普通用户授权码流程；管理员自己成功登录或成功获取验证码会清零计数。",
+    "platforms": [
+      "android"
+    ]
   }
 ]
