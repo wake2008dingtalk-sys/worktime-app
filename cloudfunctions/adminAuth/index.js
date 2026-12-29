@@ -1507,16 +1507,30 @@ async function sendWechatSubscribeNotify(profile, deviceId, nowMs) {
 
 async function handleSuperWechatStart(ev) {
   const deviceId = String(ev.deviceId || '')
+  /* v1.1.318：授权锁屏上的「微信授权登录」允许设备在没有本机授权（wt_admin_license）时发起——
+     此时设备还没解锁，本来就没有授权令牌。发起只创建一条待确认请求，真正放行由管理员微信在小程序里
+     点「同意授权」把关；同意后轮询（needLicense）会换发本机授权令牌并标 isDev。带本机授权令牌的
+     旧入口（超管页登录界面）行为不变。 */
+  const fromLock = ev.needLicense === true
   const dv = await verifyDeviceLicense(ev)
-  if (dv.code !== 0) return dv
+  if (dv.code !== 0 && !fromLock) return dv
+  if (fromLock && !DEVICE_RE.test(deviceId)) return { code: 400, message: '设备标识无效' }
+  if (fromLock) {
+    try {
+      const prevReq = await getDoc(C_WECHAT_REQS, wxReqDocId(deviceId))
+      if (prevReq && prevReq.status === 'pending' && Number(prevReq.createdAt || 0) > Date.now() - 5000) {
+        return { code: 429, message: '授权指令刚刚已发送，请稍候再试' }
+      }
+    } catch (e) {}
+  }
   const profile = await getWechatProfile()
   if (!profile) return { code: 503, message: '尚未绑定管理员微信：请先用邮箱+混合密码+验证码解锁，在管理页生成绑定码并在小程序绑定' }
   const now = Date.now()
   const pollKey = crypto.randomBytes(16).toString('hex')
   const rid = wxReqDocId(deviceId)
-  const deviceName = String(ev.deviceName || dv.rec.deviceName || '').slice(0, 48)
+  const deviceName = String(ev.deviceName || (dv.rec && dv.rec.deviceName) || '').slice(0, 48)
   await db.collection(C_WECHAT_REQS).doc(rid).set({
-    data: { deviceId, deviceName, pollHash: sha256(pollKey), status: 'pending', createdAt: now, expiresAt: now + 60000, consumed: false }
+    data: { deviceId, deviceName, pollHash: sha256(pollKey), status: 'pending', createdAt: now, expiresAt: now + 60000, consumed: false, needLicense: fromLock }
   })
   let launchScheme = ''
   let launchNote = ''
@@ -1574,8 +1588,47 @@ async function handleSuperWechatPoll(ev) {
   if (rec.consumed) return { code: 410, message: '该授权请求已使用，请重新发起' }
   await db.collection(C_WECHAT_REQS).doc(rid).update({ data: { consumed: true, consumedAt: now } })
   const sess = await issueSuperSession(deviceId)
-  await addAuthLog({ event: 'super_wechat_login', deviceId, detail: 'via=wechat', at: now })
-  return { code: 0, message: '微信授权成功', data: { superToken: sess.token, expiresAt: sess.expiresAt, ttlSec: SUPER_SESSION_TTL_MS / 1000 } }
+  /* v1.1.318：锁屏微信登录（rec.needLicense）在小程序点「同意授权」后，同时换发本机授权令牌并把设备标为
+     开发者设备（isDev）——与邮箱登录（superVerify needLicense:true）一致：同意的是管理员本人的微信，
+     设备随即解锁并进入超管形态。旧入口（设备已授权）不带 needLicense，仍只发超管会话。 */
+  let licenseToken = ''
+  let authorizedAt = now
+  if (rec.needLicense === true) {
+    try {
+      const did = deviceDocId(deviceId)
+      const prevDev = await getDoc(C_DEVICES, did)
+      authorizedAt = prevDev ? (Number(prevDev.authorizedAt || 0) || now) : now
+      licenseToken = crypto.randomBytes(24).toString('hex')
+      const patch = {
+        tokenHash: sha256(licenseToken),
+        authorizedAt,
+        lastSeenAt: now,
+        expiresAt: null,
+        frozen: false,
+        isDev: true,
+        devAt: Number((prevDev && prevDev.devAt) || 0) || now
+      }
+      if (prevDev) {
+        await db.collection(C_DEVICES).doc(did).update({ data: patch })
+      } else {
+        await db.collection(C_DEVICES).doc(did).set({
+          data: Object.assign({
+            deviceId,
+            deviceName: String(rec.deviceName || '') || 'Android',
+            region: '',
+            regionSource: '',
+            regionAt: 0,
+            note: ''
+          }, patch)
+        })
+      }
+    } catch (e) {
+      console.error('[adminAuth] wechat license:', e && (e.message || e))
+      licenseToken = ''
+    }
+  }
+  await addAuthLog({ event: 'super_wechat_login', deviceId, detail: 'via=wechat' + (rec.needLicense === true ? '+license' : ''), at: now })
+  return { code: 0, message: '微信授权成功', data: { superToken: sess.token, expiresAt: sess.expiresAt, ttlSec: SUPER_SESSION_TTL_MS / 1000, licenseToken, authorizedAt } }
 }
 
 async function handleSuperWechatList(ev) {

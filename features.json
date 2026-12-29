@@ -1376,5 +1376,33 @@
     "platforms": [
       "android"
     ]
+  },
+  {
+    "id": "F94",
+    "group": "系统",
+    "name": "超管主题选择器主题化：原生 <select> 白底下拉 → 皮肤变量驱动的底部弹层（色板 + 中英文名 + 单选圈）",
+    "entry": "设置页「管理员」分组 → 超管主题：触发胶囊 #wt-super-skin（#wt-super-skin-dot / #wt-super-skin-name）→ 底部弹层 #wt-skin-sheet（#wt-skin-list / .wt-skin-row / #wt-skin-close）；localStorage wt_super_skin",
+    "impl": "原生 <select> 的下拉弹层由系统绘制，暗色皮肤下强制白底黑字无法适配；改为在 #wt-super-settings 模板内放固定定位遮罩 #wt-skin-sheet + 底部面板 .wt-skin-panel（底色 var(--panel)、描边 var(--line/--line2)、主色 var(--acc)、文字 var(--txt/--dim)，4 套皮肤各自跟随）。renderSkinSelect 生成 4 个 .wt-skin-row（.wt-skin-swatch 色板按 data-skin 取该皮肤渐变、.wt-skin-meta 中文名 + 英文副标、.wt-skin-radio 单选圈），syncSkinPick 同步触发器名称/色点/aria-expanded 与行选中态；openSkinSheet/closeSkinSheet 控制 hidden；点行 setSuperSkin(id) 后收起，点遮罩空白或取消关闭；closePage/exitSuperMode 自动收起；弹层随管理员分组一起移除，普通形态不生成。",
+    "storage": "localStorage wt_super_skin / wt_super_toolbar",
+    "sync": false,
+    "since": "1.1.318",
+    "desc": "v1.1.318：设置页「超管主题」不再用原生下拉框（系统白底弹窗在暗色皮肤上很突兀），改为与皮肤同色的底部弹层：每套皮肤一行（色板取该皮肤自己的渐变 + 中文名 + 英文副标 + 单选圈），当前项用皮肤主色描边点亮；点任意一行立即换肤并收起，点空白或「取消」关闭。",
+    "platforms": [
+      "android"
+    ]
+  },
+  {
+    "id": "F95",
+    "group": "系统",
+    "name": "超级管理员微信授权登录回到授权锁屏：小程序点「同意授权」→ 解锁 + 签发本机授权 + 进入超管形态",
+    "entry": "授权锁屏 →「以超级管理员身份登录 ›」→ 底部「微信授权登录（在小程序中确认）」#wt-al-swx；云函数 superWechatStart / superWechatPoll（needLicense）",
+    "impl": "双形态后超管页只在超管形态存在，原超管页登录界面里的微信授权登录进不去，且锁屏设备本来就没有本机授权令牌。云端 handleSuperWechatStart 对 needLicense:true 放行发起（不要求本机授权，5 秒内同设备重复发起返回 429），请求文档记 needLicense；handleSuperWechatPoll 在管理员微信（小程序「超级管理员授权」页）同意后，除 superToken 外换发 48 位 hex licenseToken 并把设备写为 isDev/expiresAt:null/frozen:false（与邮箱登录 needLicense 一致）。客户端锁屏 #wt-al-swx 点击 → superWechatStart → 每 2 秒轮询（60 秒过期，可自动跳小程序）→ 拿到 superToken + licenseToken 后写本机授权、清冻结标记、写超管会话（双写）、立即切超管形态、移除锁屏、900ms 打开超管页；收起超管表单/隐藏入口时停止轮询；未返回 licenseToken 则提示「云端尚未更新（缺少本机授权令牌）」。带本机令牌的旧入口行为不变。",
+    "storage": "localStorage wt_admin_license / wt_super_session；云端 adminWechatReqs、adminDevices.isDev",
+    "sync": false,
+    "since": "1.1.318",
+    "desc": "v1.1.318：授权锁屏「以超级管理员身份登录」里补回微信授权登录入口。点「微信授权登录（在小程序中确认）」，管理员微信在小程序「超级管理员授权」页点同意，App 自动解锁并直接进入超管形态（同时签发本机授权）。",
+    "platforms": [
+      "android"
+    ]
   }
 ]
