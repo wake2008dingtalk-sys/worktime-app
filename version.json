@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.311",
-  "versionCode": 500,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v500/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v500/worktime-release.apk",
-  "sha256": "f41293f40eeaadc6e4aac5d324f6fd43fad428e8922c2bb833963cbcc8516d38",
-  "notes": "v1.1.311 被冻结设备的授权锁屏按钮改「申请解冻」：wtAdminShowLock 顶部读 wt_admin_frozen_note → _reqLabel（冻结=「申请解冻」，其余=「申请授权码」）与 _desc",
-  "publishedAt": "2026-12-29T09:53:10Z"
+  "versionName": "1.1.312",
+  "versionCode": 501,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v501/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v501/worktime-release.apk",
+  "sha256": "1d9bd922ebebe97fad519eecccff49e9c38fa1ebf2229af97d0404a8381c4152",
+  "notes": "v1.1.312 被冻结锁屏状态栏红字精简：setStatus(已冻结，点击『申请解冻』, err)（原整句「你的权限已被开发者冻结，请重新获取验证」只留在 kickOut 的 toast）；按钮/说明不变。F88；守卫",
+  "publishedAt": "2026-12-29T10:04:00Z"
 }
