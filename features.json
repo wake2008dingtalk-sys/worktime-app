@@ -1362,5 +1362,19 @@
     "platforms": [
       "android"
     ]
+  },
+  {
+    "id": "F93",
+    "group": "系统",
+    "name": "双形态（普通形态 / 超管形态）：普通形态零超管痕迹；超管形态整站换肤 + 4 套超管主题可选",
+    "entry": "html[data-mode=\"super\"][data-super-skin]；模板 #wt-super-set-tpl（管理员分组）/ #wt-super-tpl（超管页）；enterSuperMode / exitSuperMode / wtSuperModeSync；localStorage wt_super_skin / wt_super_toolbar",
+    "impl": "形态只由超管会话是否有效决定：锁屏「以超级管理员身份登录」成功、writeSession、启动 initSuper、回前台 visibilitychange → wtSuperModeSync。普通形态不渲染任何超管节点：#wt-super-row 已从设置页删除，超管页与「管理员」分组改为 <template>，仅超管形态 importNode 注入；顶栏 SUPER 徽标与管理工具条也只在超管形态生成。超管形态：html[data-mode=super] + data-super-skin（violet 紫曜控制台默认 / gold 鎏金夜幕 / starport 星港蓝金 / crimson 绯夜流光），同时清掉 data-theme 由皮肤变量接管整站；设置页顶部注入「管理员」分组（设备管理 / 安全设置 / 超管主题下拉 / 管理模式工具条开关），顶栏注入 SUPER 胶囊与常驻工具条（设备管理 / 安全设置 / 退出管理）。退出管理：清会话回落普通形态 → 清本机授权并重载回授权锁屏（选项一：唯一形态切换入口是授权锁屏）；401 过期 expireSession 清会话回落普通形态并 toast；applyTheme 在超管形态下只记录不落 html，退出后恢复用户主题。",
+    "storage": "localStorage wt_super_skin / wt_super_toolbar",
+    "sync": false,
+    "since": "1.1.317",
+    "desc": "v1.1.317：普通用户登录后整站保持普通形态，设置页里没有「超级管理员」行、没有管理员分组、没有超管页/徽标/工具条（普通形态这些节点根本不生成）。超级管理员从授权锁屏「以超级管理员身份登录」进入后，整站自动切换为超管专属风格：默认 B 方案「紫曜控制台」（紫罗兰→品红渐变、顶栏 SUPER 徽标、顶栏下常驻管理工具条：设备管理 / 安全设置 / 退出管理），设置页顶部多出「管理员」分组（设备管理、安全设置、超管主题、管理模式工具条开关）；超管主题另有鎏金夜幕 / 星港蓝金 / 绯夜流光 3 套可选。退出管理或会话失效立即回落普通形态；退出管理会回到授权锁屏，可再次以超管身份登录。",
+    "platforms": [
+      "android"
+    ]
   }
 ]
