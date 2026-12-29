@@ -1292,5 +1292,19 @@
     "platforms": [
       "android"
     ]
+  },
+  {
+    "id": "F88",
+    "group": "系统",
+    "name": "被冻结锁屏状态栏红字改为「已冻结，点击『申请解冻』」",
+    "entry": "wtAdminShowLock 结尾（_frozenNote 存在时 setStatus(\"已冻结，点击『申请解冻』\", \"err\")）",
+    "impl": "wtAdminShowLock 结尾：有 wt_admin_frozen_note → setStatus('已冻结，点击『申请解冻』', 'err')（红字常驻）；无标记仍为原「请先点击「申请授权码」…」info。kickOut 的 toast 仍为「你的权限已被开发者冻结，请重新获取验证」",
+    "storage": "localStorage wt_admin_frozen_note（读）",
+    "sync": false,
+    "since": "1.1.312",
+    "desc": "v1.1.310/311 状态栏红字是整句「你的权限已被开发者冻结，请重新获取验证」，太长且与按钮「申请解冻」重复。本版精简为操作指引「已冻结，点击『申请解冻』」，toast 长句保留。",
+    "platforms": [
+      "android"
+    ]
   }
 ]
