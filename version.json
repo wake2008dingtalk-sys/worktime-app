@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.315",
-  "versionCode": 504,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v504/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v504/worktime-release.apk",
-  "sha256": "dad1d3d035bc0060693f437318e4663cc9fcc267fe0e8a589250e4d7faa4168b",
-  "notes": "v1.1.315 超级管理员会话跨后台持久化：wt_super_session 由 wtSuperSessionSet 双写 sessionStorage + localStorage（退后台被系统回收进程/重建 Web",
-  "publishedAt": "2026-12-29T11:11:50Z"
+  "versionName": "1.1.316",
+  "versionCode": 505,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v505/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v505/worktime-release.apk",
+  "sha256": "28860519050c25a7a6cd1882a67a7ae2fe83f1e5cfc663960932ea77d698f772",
+  "notes": "v1.1.316 超级管理员长期登录：adminAuth SUPER_SESSION_TTL_MS 30 分钟→180 天，verifySuperSession 校验通过后滑动续期（剩余不足 TTL/2 续到 now+1",
+  "publishedAt": "2026-12-29T11:28:13Z"
 }
