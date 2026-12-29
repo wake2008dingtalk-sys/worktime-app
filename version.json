@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.307",
-  "versionCode": 496,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v496/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v496/worktime-release.apk",
-  "sha256": "332500379c720c8e422a973cd56c60ef5762239e940e6b4df77ebb19984ded6f",
-  "notes": "v1.1.307 个人定位接入百度融合定位（方案 B）：WiFi/基站/GPS 融合，室内也能定位。①JS：wtBaiduMap 代理 METHODS 增 startLoc/stopLoc/locOnce；startGP",
-  "publishedAt": "2026-12-29T07:05:16Z"
+  "versionName": "1.1.308",
+  "versionCode": 497,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v497/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v497/worktime-release.apk",
+  "sha256": "1a69638e29d7145853ab8cdc3d31945477a7d1222e9c14416b05217d2edbb026",
+  "notes": "v1.1.308 超管设备操作即时反馈：冻结/解冻/收回/保存改乐观更新 + 就地重绘。①点完立刻翻本地状态并给卡片挂 _busy（徽标「处理中…」，按钮文案「冻结中…/解冻中…/收回中…/保存中…」且禁用，防连点重复提",
+  "publishedAt": "2026-12-29T08:17:16Z"
 }
