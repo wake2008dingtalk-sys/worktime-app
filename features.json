@@ -1250,5 +1250,19 @@
     "platforms": [
       "android"
     ]
+  },
+  {
+    "id": "F85",
+    "group": "系统",
+    "name": "授权运行期持续校验：被冻结/收回/过期后当场踢回授权锁屏（不等下次启动）",
+    "entry": "启动闸门 wtAdminLockGate → wtAdminVerifyCached（启动全量校验 + wtAdminWatchStart 看守：wtAdminCheckLight 每 30s / 回到前台 / 网络恢复 → wtAdminKickOut）",
+    "impl": "wtAdminWatchStart 注册 30s interval（document.hidden 时跳过，visibilitychange 可见与 online 事件立刻补查，_wtAdminCheckBusy 防并发）；wtAdminCheckLight 只带 deviceId/token/deviceName/appVersion 调 adminAuth check（不拉 IP、不唤醒定位）；authorized=false → wtAdminKickOut(reason)：清本机授权、按 frozen/expired/其他给对应 toast、600ms 后 location.reload() 回锁屏；_wtAdminKicking 保证只踢一次",
+    "storage": "localStorage wt_admin_lic_v1（lastCheckAt 刷新 / 踢出时清除）",
+    "sync": false,
+    "since": "1.1.309",
+    "desc": "原先只在启动 2.5s 校验一次授权，超管冻结/收回后对方要等下次启动才回锁屏。本版在启动校验通过后开始 30 秒一次的前台轻量巡检，回前台或网络恢复立刻补查，一旦失效当场清授权并重载回授权锁屏。",
+    "platforms": [
+      "android"
+    ]
   }
 ]
