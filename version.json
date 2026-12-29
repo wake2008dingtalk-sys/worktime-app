@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.306",
-  "versionCode": 495,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v495/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v495/worktime-release.apk",
-  "sha256": "0f327e34f8fb7e725785f6cd773cce2d662431ec11b14b8d8569e9a519f6bb72",
-  "notes": "v1.1.306 原生地图渲染回退到自绘离线地图：1.1.303 起 isNativeApp 首次为真走原生 initializeMap（resolve 但 TextureMapView 叠在 WebView 下只见灰底",
-  "publishedAt": "2026-12-28T15:26:11Z"
+  "versionName": "1.1.307",
+  "versionCode": 496,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v496/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v496/worktime-release.apk",
+  "sha256": "332500379c720c8e422a973cd56c60ef5762239e940e6b4df77ebb19984ded6f",
+  "notes": "v1.1.307 个人定位接入百度融合定位（方案 B）：WiFi/基站/GPS 融合，室内也能定位。①JS：wtBaiduMap 代理 METHODS 增 startLoc/stopLoc/locOnce；startGP",
+  "publishedAt": "2026-12-29T07:05:16Z"
 }
