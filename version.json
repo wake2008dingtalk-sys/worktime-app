@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.312",
-  "versionCode": 501,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v501/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v501/worktime-release.apk",
-  "sha256": "1d9bd922ebebe97fad519eecccff49e9c38fa1ebf2229af97d0404a8381c4152",
-  "notes": "v1.1.312 被冻结锁屏状态栏红字精简：setStatus(已冻结，点击『申请解冻』, err)（原整句「你的权限已被开发者冻结，请重新获取验证」只留在 kickOut 的 toast）；按钮/说明不变。F88；守卫",
-  "publishedAt": "2026-12-29T10:04:00Z"
+  "versionName": "1.1.313",
+  "versionCode": 502,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v502/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v502/worktime-release.apk",
+  "sha256": "d12291d75134eebb704bebc209463d2a68198bbe92f0b0c7442a7ab1ed490577",
+  "notes": "v1.1.313 授权锁屏两种进入方式：新增「以超级管理员身份登录」——邮箱+混合密码+验证码走 superVerify(needLicense:true)，云端换发 isDev 本机授权令牌（licenseToken）",
+  "publishedAt": "2026-12-29T10:26:50Z"
 }
