@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.314",
-  "versionCode": 503,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v503/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v503/worktime-release.apk",
-  "sha256": "1f46b8161bc50b6a234c19e94ef0b89917bc861133d21cc5aa75b9f90132dd95",
-  "notes": "v1.1.314 授权锁屏「以超级管理员身份登录」入口防试错：服务端判错累计 6 次自动隐藏该入口 24h（重开仍生效、到期自动恢复清零）；拿到验证码或登录成功清零；网络异常与 429 频率限制不计；状态栏红字「连续输错",
-  "publishedAt": "2026-12-29T10:48:50Z"
+  "versionName": "1.1.315",
+  "versionCode": 504,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v504/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v504/worktime-release.apk",
+  "sha256": "dad1d3d035bc0060693f437318e4663cc9fcc267fe0e8a589250e4d7faa4168b",
+  "notes": "v1.1.315 超级管理员会话跨后台持久化：wt_super_session 由 wtSuperSessionSet 双写 sessionStorage + localStorage（退后台被系统回收进程/重建 Web",
+  "publishedAt": "2026-12-29T11:11:50Z"
 }
