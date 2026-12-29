@@ -1334,5 +1334,19 @@
     "platforms": [
       "android"
     ]
+  },
+  {
+    "id": "F91",
+    "group": "系统",
+    "name": "超级管理员会话跨后台持久化：退到后台被系统回收进程后开发者身份不丢",
+    "entry": "wtSuperSessionSet/Clear/Get（wt_super_session 同时写 sessionStorage 与 localStorage）；超管模块 readSession/writeSession/clearSession 改走它",
+    "impl": "writeSession 与锁屏「以超级管理员身份登录」成功分支统一调 wtSuperSessionSet：同一份 JSON 同时写入 sessionStorage 和 localStorage；readSession 先读 wtSuperSessionGet（sessionStorage 优先、无则回落 localStorage），仍按 deviceId 一致 + expiresAt 未过 校验，不合法/过期则两处一起清；校验通过的 localStorage 会话补写回 sessionStorage；clearSession（退出超级管理员、过期、设备号不符）两处一起清",
+    "storage": "sessionStorage + localStorage wt_super_session（{deviceId, token, expiresAt}）",
+    "sync": false,
+    "since": "1.1.315",
+    "desc": "v1.1.315：v1.1.313 的超管会话只存 sessionStorage，Android 把 App 退到后台后系统回收进程/重建 WebView，sessionStorage 被清空，开发者身份就「退了」（设置里显示未开启、设备管理页又要验证）。本版把同一个会话同时落 localStorage，30 分钟内重开应用仍是开发者身份；授权本身（wt_admin_license）一直在 localStorage，不受影响。",
+    "platforms": [
+      "android"
+    ]
   }
 ]

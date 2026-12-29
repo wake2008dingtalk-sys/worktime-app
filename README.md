@@ -1,7 +1,7 @@
 # WorkTime · 个人工时打卡
 
 <!-- AUTO:VERSION -->
-> **当前版本 v1.1.314**（versionCode 503）· 构建于 2026-12-29
+> **当前版本 v1.1.315**（versionCode 504）· 构建于 2026-12-29
 <!-- /AUTO:VERSION -->
 
 
@@ -15,8 +15,8 @@
 
 | 项目 | 版本 | 说明 |
 |---|---|---|
-| APK | **v1.1.314** | versionCode 503 · 授权锁屏「以超级管理员身份登录」入口防试错：连续输错 6 次自动隐藏入口 24 小时（成功登录或拿到验证码即清零；网络错误/频率限制不算；重开应用仍生效）；用户授权码老流程不变 |
-| Service Worker | `worktime-v299` | 改动页面后必须同步 +1，否则老缓存不更新 |
+| APK | **v1.1.315** | versionCode 504 · 超级管理员会话改为 sessionStorage + localStorage 双写：退到后台被系统回收进程后开发者身份不再丢失（30 分钟有效期仍严格判定，退出/过期两处一起清） |
+| Service Worker | `worktime-v300` | 改动页面后必须同步 +1，否则老缓存不更新 |
 | 小程序 | **1.1.78** | 已上传（2026-12-22），改默认时间同步周期班次；当日跟随结果经 dayConfigMap 同步 |
 | 云函数 | `sync` / `updateSettings` / `updateRecord` / `clearRecords` | 见 `云函数补丁-可选/` |
 
