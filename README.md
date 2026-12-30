@@ -1,7 +1,7 @@
 # WorkTime · 个人工时打卡
 
 <!-- AUTO:VERSION -->
-> **当前版本 v1.1.333**（versionCode 522）· 构建于 2026-12-30
+> **当前版本 v1.1.334**（versionCode 523）· 构建于 2026-12-30
 <!-- /AUTO:VERSION -->
 
 
@@ -15,8 +15,8 @@
 
 | 项目 | 版本 | 说明 |
 |---|---|---|
-| APK | **v1.1.333** | versionCode 522 · 修复第三方服务清单/隐私弹窗空白（.hint 不再整体隐藏，备注改用 .set-note）；Android 清单移除已下线的 AI 项 |
-| Service Worker | `worktime-v318` | 改动页面后必须同步 +1，否则老缓存不更新 |
+| APK | **v1.1.334** | versionCode 523 · 隐私政策/用户协议改为应用内弹窗（同步更新内容），不再依赖外链浏览器 |
+| Service Worker | `worktime-v319` | 改动页面后必须同步 +1，否则老缓存不更新 |
 | 小程序 | **1.1.78** | 已上传（2026-12-22），改默认时间同步周期班次；当日跟随结果经 dayConfigMap 同步 |
 | 云函数 | `sync` / `updateSettings` / `updateRecord` / `clearRecords` | 见 `云函数补丁-可选/` |
 

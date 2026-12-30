@@ -1589,5 +1589,20 @@
       "android",
       "ios"
     ]
+  },
+  {
+    "id": "F109",
+    "group": "系统",
+    "name": "隐私政策/用户协议改为应用内弹窗并更新内容",
+    "entry": "设置→关于与合规 / 首次隐私同意弹窗 / dlg-doc",
+    "impl": "新增 dlg-doc（doc-title/doc-body/doc-close）；openPrivacy/openTerms 改为 showDoc；内置最新隐私政策与用户协议正文；更新 privacy.html/terms.html；去掉 AI 助手相关描述",
+    "storage": "",
+    "sync": false,
+    "since": "1.1.334",
+    "desc": "v1.1.334：设置里的「隐私政策」「用户协议」以及首次启动隐私弹窗内的两个阅读按钮改为应用内弹窗直接展示全文，不再依赖外部浏览器打开旧网页；隐私政策与用户协议同步到当前功能（移除已下线的 AI 助手/第三方大模型描述，服务清单与百度地图/腾讯云开发 CloudBase 对齐）；本地 privacy.html/terms.html 同步更新。",
+    "platforms": [
+      "android",
+      "ios"
+    ]
   }
 ]
