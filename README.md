@@ -1,7 +1,7 @@
 # WorkTime · 个人工时打卡
 
 <!-- AUTO:VERSION -->
-> **当前版本 v1.1.328**（versionCode 517）· 构建于 2026-12-30
+> **当前版本 v1.1.329**（versionCode 518）· 构建于 2026-12-30
 <!-- /AUTO:VERSION -->
 
 
@@ -15,8 +15,8 @@
 
 | 项目 | 版本 | 说明 |
 |---|---|---|
-| APK | **v1.1.328** | versionCode 517 · 超管 4 套主题首页套用普通同款布局（紫曜→打卡盘 / 鎏金→手账印章 / 星港→环形宫格 / 绯夜→极简大数字），超管管理页形状随主题适配 |
-| Service Worker | `worktime-v313` | 改动页面后必须同步 +1，否则老缓存不更新 |
+| APK | **v1.1.329** | versionCode 518 · 移除 AI 助手：删除右下角机器人浮层 #aiChatWrap 与设置页「AI 助手」设置区块；initAIChat 无浮层直接返回 |
+| Service Worker | `worktime-v314` | 改动页面后必须同步 +1，否则老缓存不更新 |
 | 小程序 | **1.1.78** | 已上传（2026-12-22），改默认时间同步周期班次；当日跟随结果经 dayConfigMap 同步 |
 | 云函数 | `sync` / `updateSettings` / `updateRecord` / `clearRecords` | 见 `云函数补丁-可选/` |
 
