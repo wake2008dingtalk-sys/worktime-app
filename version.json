@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.329",
-  "versionCode": 518,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v518/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v518/worktime-release.apk",
-  "sha256": "2820964db05ecb63a81724a281bf2a7e61192f7eacbf0b61fc62b319b00fac16",
-  "notes": "v1.1.329 移除 AI 助手：删右下角机器人浮层 #aiChatWrap 与设置页 AI 助手设置区块（Key/高级自定义），顶层 AI 监听与 loadAIAdvanced 加空判断；initAIChat 保留（",
-  "publishedAt": "2026-12-30T07:41:22Z"
+  "versionName": "1.1.330",
+  "versionCode": 519,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v519/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v519/worktime-release.apk",
+  "sha256": "5e94e470ab78db9463ebe92048b69b98a372c1172c4674e48afa2ff9b51f2658",
+  "notes": "v1.1.330 去掉 APK 内全部功能备注文字：.hint/.set-note 统一隐藏；F105；守卫 test_v1330_hide_notes",
+  "publishedAt": "2026-12-30T08:18:29Z"
 }
