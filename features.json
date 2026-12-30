@@ -1648,5 +1648,19 @@
     "platforms": [
       "android"
     ]
+  },
+  {
+    "id": "F113",
+    "group": "系统",
+    "name": "超管操作与冻结生效提速（5 秒巡检 + 操作即查 + 云函数并行）",
+    "entry": "超级管理员页（设备管理/冻结/收回/刷新）/ 目标设备授权看守",
+    "impl": "WT_ADMIN_WATCH_MS 30000→5000；touchstart/pointerdown 3 秒节流补查；refreshAllWithMeta 先 loadAll 再后台推设备信息+静默刷新；adminAuth：addAuthLog 后台写、verifySuperSession/checkSuperIdentity 并行读、superList 四查询 Promise.all、handleCheck 15s 内跳过写库",
+    "storage": "",
+    "sync": false,
+    "since": "1.1.338",
+    "desc": "v1.1.338：管理员冻结/解冻/收回后目标设备最长 5 秒生效（一操作立即生效）；超管页打开/刷新不再等设备信息先出列表；云函数超管接口减少串行 DB 往返与重复写库。",
+    "platforms": [
+      "android"
+    ]
   }
 ]
