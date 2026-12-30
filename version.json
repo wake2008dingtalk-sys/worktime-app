@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.335",
-  "versionCode": 524,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v524/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v524/worktime-release.apk",
-  "sha256": "80606703adfc7627333f2e50b0e55b71ba1194629beea909f5e1d07e6106455c",
-  "notes": "v1.1.335 周期班次保存后今天立即生效 + 早班整点≥下班不算早班 + 跟随设置只覆盖改动字段",
-  "publishedAt": "2026-12-30T11:58:57Z"
+  "versionName": "1.1.336",
+  "versionCode": 525,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v525/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v525/worktime-release.apk",
+  "sha256": "f5d44a2b11aa47530071203172133e1a1d20d23c755a2de6659f0a106b65c990",
+  "notes": "v1.1.336 普通用户区退出登录：设置→更多→登录→退出登录（清本机授权令牌+超管会话→重载回授权锁屏；本地数据保留；仅 Android 已授权显示）；F111；守卫 test_v1336_user_logout 3",
+  "publishedAt": "2026-12-30T12:34:21Z"
 }
