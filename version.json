@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.340",
-  "versionCode": 529,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v529/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v529/worktime-release.apk",
-  "sha256": "883e298bb66ab6e8582b172e14a3a6b8be0b1cd60738d1cec3b708eebd39f035",
-  "notes": "v1.1.340 冻结可逆：解冻后目标设备自动恢复使用权（保留令牌+冻结等待页 1 秒看守→自动重载回应用；收回/过期仍清令牌）；F115；守卫 test_v1340 40/0",
-  "publishedAt": "2026-12-30T14:22:42Z"
+  "versionName": "1.1.341",
+  "versionCode": 530,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v530/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v530/worktime-release.apk",
+  "sha256": "cff7a8ab8e2649c2cc39568b1c0478cb49068ee3bcc7dd4be94a36a1b9925829",
+  "notes": "v1.1.341 修复解冻看守在锁屏发不出 check（window.CloudSync 锁屏未挂载，改走锁屏同通道 wtAdminCloudCall）；F116；守卫 test_v1340 45/0（含 1.340 缺",
+  "publishedAt": "2026-12-30T14:51:22Z"
 }
