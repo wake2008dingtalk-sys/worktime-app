@@ -1,7 +1,7 @@
 # WorkTime · 个人工时打卡
 
 <!-- AUTO:VERSION -->
-> **当前版本 v1.1.334**（versionCode 523）· 构建于 2026-12-30
+> **当前版本 v1.1.335**（versionCode 524）· 构建于 2026-12-30
 <!-- /AUTO:VERSION -->
 
 
@@ -15,9 +15,9 @@
 
 | 项目 | 版本 | 说明 |
 |---|---|---|
-| APK | **v1.1.334** | versionCode 523 · 隐私政策/用户协议改为应用内弹窗（同步更新内容），不再依赖外链浏览器 |
-| Service Worker | `worktime-v319` | 改动页面后必须同步 +1，否则老缓存不更新 |
-| 小程序 | **1.1.78** | 已上传（2026-12-22），改默认时间同步周期班次；当日跟随结果经 dayConfigMap 同步 |
+| APK | **v1.1.335** | versionCode 524 · 周期班次保存后今天立即生效；早班整点签退≥账面下班时刻按正常签退；跟随设置只覆盖本次改动字段 |
+| Service Worker | `worktime-v320` | 改动页面后必须同步 +1，否则老缓存不更新 |
+| 小程序 | **1.1.85** | 早班整点判定与 APK 1.1.335 同口径（cloud.earlyOutOf：整点<账面下班才算早班） |
 | 云函数 | `sync` / `updateSettings` / `updateRecord` / `clearRecords` | 见 `云函数补丁-可选/` |
 
 构建产物：GitHub Actions → artifact `worktime-release-signed` → `worktime-release.apk`（已签名）。
@@ -68,6 +68,7 @@ node smoke_render_v1117.mjs # 渲染冒烟（抓 TDZ、未挂载）
 
 | 版本 | 内容 |
 |---|---|
+| v1.1.335 | 周期班次保存后今天立即重算（清 followToday 覆盖、同步今日记录快照；单独班次/补录/修正过的今天除外）；早班整点≥账面下班时刻不算早班；跟随设置只覆盖改动字段 |
 | v1.1.57 | 假期同步加独立时间戳 `holidaysUpdatedAt`，不被整体设置覆盖 |
 | v1.1.56 | 假期标记纳入云同步；小程序端显示「假期 N 天」 |
 | v1.1.55 | 统计页「☑ 标假期」：点日历格子勾选，金黄色标记 |

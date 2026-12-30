@@ -1604,5 +1604,20 @@
       "android",
       "ios"
     ]
+  },
+  {
+    "id": "F110",
+    "group": "工时",
+    "name": "周期班次今天生效 + 早班整点判定 + 跟随设置只覆盖改动字段",
+    "entry": "设置→周期班次（按周几）/ 设置→当日跟随设置变动 / 今日工时与打卡记录",
+    "impl": "新增 wtRuleApplyToToday：保存周期班次清今天 followToday、同步今天记录 cfg 快照并重算（今天 userEdited/src 单独班次则不动）；computeShifts earlyOut = earlyMark && out.time < k.t.endMs（整点≥账面下班按正常签退结算）；_followTodayApplyDefaults(patch) 只覆盖本次改动字段；小程序 cloud.js earlyOutOf 同口径",
+    "storage": "",
+    "sync": false,
+    "since": "1.1.335",
+    "desc": "v1.1.335：修复 2026-12-30 现场 —— 周三周期班次 07:00–19:00 被今日跟随覆盖冲成默认班次（目标 13h30m、19:00 整点离岗被判早班 11h36m/¥243.66/完成 86%）。保存周期班次后今天立即按新规则重算（单独班次/补录/修正过的今天除外）；早班整点签退时刻已到或已过账面下班时刻不再算早班，按正常签退口径（按班次→整班，按实际→实际时长）；跟随设置只改动本次生效的字段，改时薪/午休不再冲掉当天周期班次。",
+    "platforms": [
+      "android",
+      "ios"
+    ]
   }
 ]
