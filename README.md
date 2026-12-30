@@ -1,7 +1,7 @@
 # WorkTime · 个人工时打卡
 
 <!-- AUTO:VERSION -->
-> **当前版本 v1.1.325**（versionCode 514）· 构建于 2026-12-30
+> **当前版本 v1.1.326**（versionCode 515）· 构建于 2026-12-30
 <!-- /AUTO:VERSION -->
 
 
@@ -15,8 +15,8 @@
 
 | 项目 | 版本 | 说明 |
 |---|---|---|
-| APK | **v1.1.325** | versionCode 514 · 个人位置标记只保留蓝色光点：移除 updatePosMarker 的 posCircle 与 applyPos 的 accCircle 两处精度圈（浅蓝圆边）；围栏/工作点/雷达扇面不变 |
-| Service Worker | `worktime-v310` | 改动页面后必须同步 +1，否则老缓存不更新 |
+| APK | **v1.1.326** | versionCode 515 · 地图恢复老规矩：不再记住展开态，每次启动/重建默认收起；退到后台自动收起（皮肤首页移除 wt-map-open、经典布局加回 collapsed），旧键 wt_skin_map_open 启动时清掉 |
+| Service Worker | `worktime-v311` | 改动页面后必须同步 +1，否则老缓存不更新 |
 | 小程序 | **1.1.78** | 已上传（2026-12-22），改默认时间同步周期班次；当日跟随结果经 dayConfigMap 同步 |
 | 云函数 | `sync` / `updateSettings` / `updateRecord` / `clearRecords` | 见 `云函数补丁-可选/` |
 

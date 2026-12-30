@@ -1474,5 +1474,19 @@
     "platforms": [
       "android"
     ]
+  },
+  {
+    "id": "F101",
+    "group": "系统",
+    "name": "地图恢复老规矩：每次启动/重建默认收起，退到后台自动收起（皮肤首页与经典布局都适用）",
+    "entry": "#wt-skin-home 地图卡右上角 展开/收起（.wt-map-x）；经典 .map-wrap + #map-collapse；visibilitychange(hidden) → collapseSkinMap()",
+    "impl": "按用户要求「退出后台默认自动收起」：① 移除展开态持久化——删除 readSkinMapOpen 与 toggleSkinMap 里写 localStorage wt_skin_map_open，syncSkinHome 重建不再按存储加 wt-map-open（每次启动/重建默认收起，会话内点展开只临时放大）；尾部脚本启动时清掉旧键 wt_skin_map_open。② 新增 collapseSkinMap()：退后台（document.hidden）时若有 #wt-skin-home 且带 wt-map-open → 移除 class + applySkinMapState 把按钮改回「展开」+ 派发 resize；否则（经典布局）给 .map-wrap 加 collapsed、写 wt_map_collapsed=1 并 fitFenceCard/positionWorkLayer 重排。③ 尾部脚本 document.addEventListener('visibilitychange') 在 hidden 时调用 collapseSkinMap()。经典布局原有「每次启动 apply(true) 默认收起」保持不变。",
+    "storage": "localStorage wt_map_collapsed（经典折叠）；不再使用 wt_skin_map_open",
+    "sync": false,
+    "since": "1.1.326",
+    "desc": "v1.1.326：地图不再记住上次展开状态——每次打开 App 默认收起；App 退到后台再回来，展开着的地图也会自动收起（皮肤首页和经典布局都是）。会话内点「展开」仍可临时放大。",
+    "platforms": [
+      "android"
+    ]
   }
 ]
