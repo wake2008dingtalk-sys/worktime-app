@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.325",
-  "versionCode": 514,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v514/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v514/worktime-release.apk",
-  "sha256": "d08f13f28cdf189cfb709e7861245895c92f2467cf1c1e005c6a7701e1ac605f",
-  "notes": "v1.1.325 个人位置标记只保留蓝色光点：移除 updatePosMarker 的 posCircle 与 applyPos 的 accCircle 两处精度圈（浅蓝圆边）；围栏/工作点/雷达扇面/精度文字不变；F1",
-  "publishedAt": "2026-12-30T04:12:57Z"
+  "versionName": "1.1.326",
+  "versionCode": 515,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v515/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v515/worktime-release.apk",
+  "sha256": "ce9b590f2db9e13443035ff97f35207355fbca8a30f49d0ebe7980ea17d4d17a",
+  "notes": "v1.1.326 地图恢复老规矩：不再记住展开态（每次启动/重建默认收起，删 readSkinMapOpen 与 wt_skin_map_open 读写并清旧键）；退到后台自动收起（visibilitychange hi",
+  "publishedAt": "2026-12-30T04:30:31Z"
 }
