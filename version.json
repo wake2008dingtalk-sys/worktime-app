@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.331",
-  "versionCode": 520,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v520/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v520/worktime-release.apk",
-  "sha256": "e2c41e639e32249a16395e88c9da5d24f190cb4aa96ccb5e268f803b674d47a6",
-  "notes": "v1.1.331 清理残留备注文字：删数据管理说明、班次编辑空态长句、标准上下班时间、数据管理页 5 条备注、地点每次约10米；hol-tip/map-fold-tip/bind-desc 补 set-note 隐藏；F",
-  "publishedAt": "2026-12-30T09:03:17Z"
+  "versionName": "1.1.332",
+  "versionCode": 521,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v521/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v521/worktime-release.apk",
+  "sha256": "2b8adee4159cd7fdf014edbd0bb18666fc1f5019e236ae706b9c6ddbff19fe4e",
+  "notes": "v1.1.332 设置页/总数据管理页底部为悬浮 tabbar 让位：滚动容器 #settings-scroll / #dm-scroll 底部内边距 96px+安全区（skin A tabbar 78px 留 18px",
+  "publishedAt": "2026-12-30T09:55:52Z"
 }
