@@ -1432,5 +1432,19 @@
     "platforms": [
       "android"
     ]
+  },
+  {
+    "id": "F98",
+    "group": "系统",
+    "name": "普通形态专属首页地图可自由展开/收起（展开后显示图层工具并记住状态）",
+    "entry": "#wt-skin-home 地图卡右上角 .wt-map-x[data-act=\"maptoggle\"]（文案 展开/收起）；localStorage wt_skin_map_open",
+    "impl": "skinHomeHtml 四套地图容器内都放 .wt-map-x 按钮；bindSkinHome 点击委托遇到 data-act=maptoggle → toggleSkinMap(host)：host.classList.toggle('wt-map-open')、写 localStorage wt_skin_map_open、applySkinMapState 更新按钮文案与 aria-label（展开/收起地图）、立即与 90ms 后各派发一次 resize 让地图重算尺寸；syncSkinHome 重建时若 readSkinMapOpen() 为真先加 wt-map-open 并 applySkinMapState 同步按钮文案。CSS：展开态高度 A 330 / B 290 / C 300 / D 290px（.map-wrap 与 #map 同步改），并显示 .map-tools 图层工具；按钮按皮肤配色（A 白胶囊 / B 墨线硬阴影方章 / C 深蓝玻璃 / D 白底墨线方角）；高度过渡 .25s。",
+    "storage": "localStorage wt_skin_map_open",
+    "sync": false,
+    "since": "1.1.322",
+    "desc": "v1.1.322：普通形态四套专属首页里的小地图卡右上角多了「展开 / 收起」按钮，点一下地图放大（330/290/300/290px）并露出图层工具，再点收起；展开状态会记住，换皮肤或重开 App 仍保持。",
+    "platforms": [
+      "android"
+    ]
   }
 ]
