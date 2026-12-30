@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.336",
-  "versionCode": 525,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v525/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v525/worktime-release.apk",
-  "sha256": "f5d44a2b11aa47530071203172133e1a1d20d23c755a2de6659f0a106b65c990",
-  "notes": "v1.1.336 普通用户区退出登录：设置→更多→登录→退出登录（清本机授权令牌+超管会话→重载回授权锁屏；本地数据保留；仅 Android 已授权显示）；F111；守卫 test_v1336_user_logout 3",
-  "publishedAt": "2026-12-30T12:34:21Z"
+  "versionName": "1.1.337",
+  "versionCode": 526,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v526/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v526/worktime-release.apk",
+  "sha256": "175ddc20f2caaf5ef78236484e263e9b057b935e85c6c43d35c7c8644ec11f02",
+  "notes": "v1.1.337 超管形态首页恢复专属皮肤布局与超管主题：不再隐藏 #wt-skin-home、隐藏用户壁纸 body::before 与旧快捷行、遮罩加主题光晕；F112；守卫 test_v1337_super_mod",
+  "publishedAt": "2026-12-30T13:07:49Z"
 }
