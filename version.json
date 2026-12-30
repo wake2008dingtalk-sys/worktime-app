@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.320",
-  "versionCode": 509,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v509/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v509/worktime-release.apk",
-  "sha256": "3ead2cdc879bc7bccb60d38755678def2d00be784a3c0332d635437546e70d3c",
-  "notes": "v1.1.320 普通形态专属布局 + 4 套主题皮肤（A 晨雾青柠 默认 / B 暖阳手账 / C 夜航深蓝 / D 墨白极简 + 可选经典）：设置→外观→专属主题，html[data-normal-skin]，app",
-  "publishedAt": "2026-12-30T01:13:43Z"
+  "versionName": "1.1.321",
+  "versionCode": 510,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v510/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v510/worktime-release.apk",
+  "sha256": "0e621af591c8109f88036adcca82c2824d67b2865cab8deac21d9256c3bd4090",
+  "notes": "v1.1.321 普通形态 4 套皮肤首页按预览 1:1 重排：#wt-skin-home 专属首页（A 环形主卡+2×2 宫格 / B 手账便签卡+圆形印章 / C 中央 236px 打卡盘+玻璃卡 / D 黑白大数字",
+  "publishedAt": "2026-12-30T02:37:23Z"
 }
