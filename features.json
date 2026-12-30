@@ -1404,5 +1404,19 @@
     "platforms": [
       "android"
     ]
+  },
+  {
+    "id": "F96",
+    "group": "系统",
+    "name": "普通形态专属布局 + 4 套主题皮肤：A 晨雾青柠（默认）/ B 暖阳手账 / C 夜航深蓝 / D 墨白极简 + 可选经典",
+    "entry": "设置 → 外观 → 专属主题（#wt-normal-skin 胶囊 → 底部弹层 #wt-nskin-sheet / #wt-nskin-list）；localStorage wt_normal_skin；html:not([data-mode=\"super\"])[data-normal-skin=\"a|b|c|d\"]",
+    "impl": "html 上新增 data-normal-skin=a|b|c|d（classic=无属性=原浅/深主题）。applyNormalSkin：设属性 + 清 data-theme（整站配色交给皮肤变量，applyTheme 在皮肤接管期间只记录不落 html），ensureNormalGreet 在 main 顶部插 #wt-greet（按时段问候 + 日期，B 皮肤另有日历块与 TODAY 印章），syncNormalSkinUi 同步设置页触发器与弹层选中态；setNormalSkin 写 localStorage。initTheme 开头先恢复皮肤，尾部独立脚本绑选择器（5 项：经典/A/B/C/D），超管形态通过 CSS 隐藏该行与弹层，不改超管属性。CSS：四套皮肤变量 + html:not([data-mode=\"super\"])[data-normal-skin] 统一覆写顶栏/卡片/地图/概览/按钮/底栏/设置页/输入框；A 浅绿渐变+悬浮圆角胶囊导航+主按钮整行绿色渐变；B 奶油点阵纸+墨线硬阴影卡+橙色印章主按钮+顶部橙条选中导航；C 深蓝渐变+玻璃卡+发光胶囊主按钮；D 大号时钟+隐藏品牌+黑白极简卡片+橙红偏移主按钮+导航圆点。弹层挂 body z-index 10060。顺带修：超管主题弹层打开时也挂到 body（原来留在 settings-page 层叠上下文里，底部被 tabbar 盖住），exitSuperMode 一并移除。",
+    "storage": "localStorage wt_normal_skin",
+    "sync": false,
+    "since": "1.1.320",
+    "desc": "v1.1.320：普通用户（授权码进入）有了自己独有的一套外观——设置 → 外观 → 专属主题里可选 4 套：A 晨雾青柠（浅绿清爽，默认）、B 暖阳手账（奶油暖色手账）、C 夜航深蓝（深色发光大按钮）、D 墨白极简（黑白大数字 + 橙红点缀）；也可选「经典」回到原来的浅色/深色主题。超管形态的皮肤不受影响。",
+    "platforms": [
+      "android"
+    ]
   }
 ]
