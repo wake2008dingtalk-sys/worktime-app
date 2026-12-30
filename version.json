@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.324",
-  "versionCode": 513,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v513/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v513/worktime-release.apk",
-  "sha256": "334781e6a087d74e1ecbc741eae15557c58db59fdc20911fbc2ab27cbd3485b2",
-  "notes": "v1.1.324 修普通形态首页地图「展开」不生效：展开态高度规则补 html:not([data-mode=super])[data-normal-skin] 前缀（原 (0,4,0) 输给基础高度 (0,5,1)，点",
-  "publishedAt": "2026-12-30T03:49:51Z"
+  "versionName": "1.1.325",
+  "versionCode": 514,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v514/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v514/worktime-release.apk",
+  "sha256": "d08f13f28cdf189cfb709e7861245895c92f2467cf1c1e005c6a7701e1ac605f",
+  "notes": "v1.1.325 个人位置标记只保留蓝色光点：移除 updatePosMarker 的 posCircle 与 applyPos 的 accCircle 两处精度圈（浅蓝圆边）；围栏/工作点/雷达扇面/精度文字不变；F1",
+  "publishedAt": "2026-12-30T04:12:57Z"
 }
