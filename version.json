@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.334",
-  "versionCode": 523,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v523/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v523/worktime-release.apk",
-  "sha256": "e4c795b12b7f70289b7b1a1a2f5237c0ce461945c47971d58c39f748aea0a0fc",
-  "notes": "v1.1.334 隐私政策/用户协议改为应用内弹窗：新增 dlg-doc 与内置最新全文，openPrivacy/openTerms 改 showDoc；更新 privacy.html/terms.html 并移除已下线",
-  "publishedAt": "2026-12-30T10:35:52Z"
+  "versionName": "1.1.335",
+  "versionCode": 524,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v524/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v524/worktime-release.apk",
+  "sha256": "80606703adfc7627333f2e50b0e55b71ba1194629beea909f5e1d07e6106455c",
+  "notes": "v1.1.335 周期班次保存后今天立即生效 + 早班整点≥下班不算早班 + 跟随设置只覆盖改动字段",
+  "publishedAt": "2026-12-30T11:58:57Z"
 }
