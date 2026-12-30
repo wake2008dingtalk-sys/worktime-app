@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.319",
-  "versionCode": 508,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v508/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v508/worktime-release.apk",
-  "sha256": "cad6fe7a9c400c2bad48cad37719324bfe41d1be11e00f9d9bc0b2bd1ec13e28",
-  "notes": "v1.1.319 锁屏「微信授权登录」按钮改为微信绿实底：修 CSS 优先级（原 #wt-al-swx 单 id 压不过 #wt-admin-lock .wt-al-btn.ghost 被染成蓝底），改为 #wt-adm",
-  "publishedAt": "2026-12-29T22:15:02Z"
+  "versionName": "1.1.320",
+  "versionCode": 509,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v509/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v509/worktime-release.apk",
+  "sha256": "3ead2cdc879bc7bccb60d38755678def2d00be784a3c0332d635437546e70d3c",
+  "notes": "v1.1.320 普通形态专属布局 + 4 套主题皮肤（A 晨雾青柠 默认 / B 暖阳手账 / C 夜航深蓝 / D 墨白极简 + 可选经典）：设置→外观→专属主题，html[data-normal-skin]，app",
+  "publishedAt": "2026-12-30T01:13:43Z"
 }
