@@ -1,7 +1,7 @@
 # WorkTime · 个人工时打卡
 
 <!-- AUTO:VERSION -->
-> **当前版本 v1.1.323**（versionCode 512）· 构建于 2026-12-30
+> **当前版本 v1.1.324**（versionCode 513）· 构建于 2026-12-30
 <!-- /AUTO:VERSION -->
 
 
@@ -15,8 +15,8 @@
 
 | 项目 | 版本 | 说明 |
 |---|---|---|
-| APK | **v1.1.323** | versionCode 512 · 普通形态首页地图恢复原工具栏（图层/路况/回工作点 + 标准/卫星/混合菜单，右下横排）；地图卡右上角仍可「展开/收起」；其余同 v1.1.322 |
-| Service Worker | `worktime-v308` | 改动页面后必须同步 +1，否则老缓存不更新 |
+| APK | **v1.1.324** | versionCode 513 · 修普通形态首页地图「展开」不生效（展开态高度规则补 `html:not([data-mode="super"])[data-normal-skin]` 前缀，压过基础高度）；其余同 v1.1.323 |
+| Service Worker | `worktime-v309` | 改动页面后必须同步 +1，否则老缓存不更新 |
 | 小程序 | **1.1.78** | 已上传（2026-12-22），改默认时间同步周期班次；当日跟随结果经 dayConfigMap 同步 |
 | 云函数 | `sync` / `updateSettings` / `updateRecord` / `clearRecords` | 见 `云函数补丁-可选/` |
 
