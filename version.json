@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.342",
-  "versionCode": 531,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v531/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v531/worktime-release.apk",
-  "sha256": "53703b7b51b1c2656bdc80f91363f5433130986e68ee1aa351f21cf62afb8e76",
-  "notes": "v1.1.342 设备卡地区诊断全简体中文（wtRegionDiagZh 翻译诊断码；IP 兜底→网络归属地兜底；版本写「版本 1.1.x」；内部诊断码上报不变）；F117；守卫 test_v1342 22/0",
-  "publishedAt": "2026-12-30T15:20:44Z"
+  "versionName": "1.1.343",
+  "versionCode": 532,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v532/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v532/worktime-release.apk",
+  "sha256": "46348e5d3449cc813232a21a4465c4efbab1e044c8a5dca525b083db9b52ee83",
+  "notes": "v1.1.343 设备地区名繁转简（wtT2S 3336 字表；原生/网页逆地理结果、缓存与设备卡地区行四处转简，旧云端数据兜底）；F118；守卫 test_v1343 20/0",
+  "publishedAt": "2026-12-30T15:41:39Z"
 }
