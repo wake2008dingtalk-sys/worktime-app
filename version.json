@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.339",
-  "versionCode": 528,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v528/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v528/worktime-release.apk",
-  "sha256": "504afb9d8396ef814938bfc007a7385c097830bac4ae746c21d6f2e92fada2f9",
-  "notes": "v1.1.339 超管冻结/收回秒级生效：前台授权巡检 5s→1s（后台不查、回前台/联网/操作仍即刻补查）；F114；test_v1338 27/0",
-  "publishedAt": "2026-12-30T13:58:00Z"
+  "versionName": "1.1.340",
+  "versionCode": 529,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v529/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v529/worktime-release.apk",
+  "sha256": "883e298bb66ab6e8582b172e14a3a6b8be0b1cd60738d1cec3b708eebd39f035",
+  "notes": "v1.1.340 冻结可逆：解冻后目标设备自动恢复使用权（保留令牌+冻结等待页 1 秒看守→自动重载回应用；收回/过期仍清令牌）；F115；守卫 test_v1340 40/0",
+  "publishedAt": "2026-12-30T14:22:42Z"
 }
