@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.341",
-  "versionCode": 530,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v530/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v530/worktime-release.apk",
-  "sha256": "cff7a8ab8e2649c2cc39568b1c0478cb49068ee3bcc7dd4be94a36a1b9925829",
-  "notes": "v1.1.341 修复解冻看守在锁屏发不出 check（window.CloudSync 锁屏未挂载，改走锁屏同通道 wtAdminCloudCall）；F116；守卫 test_v1340 45/0（含 1.340 缺",
-  "publishedAt": "2026-12-30T14:51:22Z"
+  "versionName": "1.1.342",
+  "versionCode": 531,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v531/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v531/worktime-release.apk",
+  "sha256": "53703b7b51b1c2656bdc80f91363f5433130986e68ee1aa351f21cf62afb8e76",
+  "notes": "v1.1.342 设备卡地区诊断全简体中文（wtRegionDiagZh 翻译诊断码；IP 兜底→网络归属地兜底；版本写「版本 1.1.x」；内部诊断码上报不变）；F117；守卫 test_v1342 22/0",
+  "publishedAt": "2026-12-30T15:20:44Z"
 }
