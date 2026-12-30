@@ -1502,5 +1502,19 @@
     "platforms": [
       "android"
     ]
+  },
+  {
+    "id": "F103",
+    "group": "系统",
+    "name": "超管 4 套主题首页套用普通同款布局（方案一）+ 超管管理页形状随主题适配",
+    "entry": "enterSuperMode / setSuperSkin → syncSkinHome(superSkinLayout(skin))；html[data-mode=\"super\"][data-super-skin=…] .wt-skin-home；#wt-super-page .wt-sp-card/.wt-sp-tabs/.wt-sp-tab/.wt-sp-btn",
+    "impl": "映射 SUPER_SKIN_LAYOUT = {violet:'c', gold:'b', starport:'a', crimson:'d'}（superSkinLayout）；enterSuperMode 改为 syncSkinHome(superSkinLayout(readSkin()))，setSuperSkin 在超管形态下切主题同时重建对应布局；syncSkinHome 仍把真实 map/addr/status 搬进槽位、MutationObserver 同步数值、data-act 转发真实按钮。CSS：html[data-mode=\"super\"] 下复用普通布局结构（.wt-sh-* 结构规则本身未加 :not(super)），新增超管专用配色覆盖——violet→C 夜航深蓝（暗紫玻璃盘/卡/chips）、gold→B 暖阳手账（黑金便签+金印章+墨线按钮）、starport→A 晨雾青柠（深蓝金环主卡+2×2 宫格）、crimson→D 墨白极简（暗夜绯红大数字+细线列表）；同时补齐超管下地图高度（112/104/96/132，展开 330/290/300/290）、.wt-ovcard 透明隐藏、地址胶囊/地址行定位；管理页按主题改形状：violet 18px 圆角+胶囊 tab/按钮、gold 14px+2px 金线+硬阴影、starport 22px+胶囊、crimson 6px 直角细线无阴影。",
+    "storage": "localStorage wt_super_skin",
+    "sync": false,
+    "since": "1.1.328",
+    "desc": "v1.1.328：超管四套主题的首页布局和普通四套一一对应——紫曜控制台用中央打卡盘、鎏金夜幕用手账便签卡+印章、星港蓝金用环形主卡+2×2 宫格、绯夜流光用大数字+细线列表（配色仍是各自超管皮肤）；超管管理页的卡片/标签/按钮形状也随主题一起变。",
+    "platforms": [
+      "android"
+    ]
   }
 ]
