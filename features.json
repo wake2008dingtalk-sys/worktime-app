@@ -1418,5 +1418,19 @@
     "platforms": [
       "android"
     ]
+  },
+  {
+    "id": "F97",
+    "group": "系统",
+    "name": "普通形态 4 套皮肤首页按预览 1:1 重排（环形主卡 / 手账印章 / 中央打卡盘 / 黑白极简）",
+    "entry": "#wt-skin-home（随 html[data-normal-skin] 重建）；真实 .map-wrap/.work-addr-bar/.status-bar 搬进 [data-slot] 槽位；按钮 [data-act] 转发真实按钮；MutationObserver 同步数值",
+    "impl": "skinHomeHtml(pick) 按皮肤返回专属首页结构：A 环形进度主卡（data-ring r52）+ 今日收入/定位胶囊 + 2×2 宫格（签到主瓦片/真实 GPS/百度地图/补卡）+ 地图胶囊；B 手账便签主卡（胶带/虚线/斜纹进度）+ 圆形印章签到 + 3 行墨线按钮 + 票根地图；C 236px 中央打卡盘（环 data-ring r104 + TODAY/工时/中心签到按钮 + 定位与目标轨道胶囊）+ 两张玻璃卡 + chips + 地图条；D 大号工时数字 + 黑条橙红进度 + 两列数字 + 黑色主按钮/GPS + 细线列表（地址/百度地图/补卡）+ 地图框。syncSkinHome(pick)：classic 时移除 #wt-skin-home 并把真实节点插回 .quick-row 之前、去 .wt-ovcard；皮肤时创建 host 插在 #wt-greet 之后，把真实 mapWrap/workAddr/statusBar append 进槽位，给概览卡加 .wt-ovcard（透明+隐藏 .overview/.pg-wrap，保留异常提示与对话框），bindSkinHome 委托点击 data-act → 真实 #btn-check/#btn-gps/#btn-bmap/#add-record-btn，paintSkinHome 把 #ov-hours/#ov-pay/#ov-progress/#ov-target/#ov-hours-sub/#ov-pay-sub/#loc-txt/#loc-detail/#btn-check 文案与禁用态写入 data-bind，按 ov-progress 百分比更新 data-ring 的 stroke-dasharray 与 data-bar 宽度；startSkinHomeObserver 用 MutationObserver 监听上述真实节点；enterSuperMode 先 syncSkinHome('classic') 还原原始首页、exitSuperMode 再按 readNormalSkin() 重建；#wt-greet/#wt-skin-home 纳入 wtTabNodes.home。",
+    "storage": "localStorage wt_normal_skin",
+    "sync": false,
+    "since": "1.1.321",
+    "desc": "v1.1.321：普通形态四套皮肤不再只是换色——首页按预览真正重排：A 环形工时主卡 + 2×2 功能宫格 + 地图胶囊；B 手账便签大卡 + 圆形印章签到 + 票根地图；C 中央大打卡盘（中心签到按钮）+ 玻璃数据卡；D 超大工时数字 + 黑色主按钮 + 细线列表。数值、签到按钮文案/禁用态与真实数据同步，地图/定位/地址仍是真实功能。",
+    "platforms": [
+      "android"
+    ]
   }
 ]
