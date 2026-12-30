@@ -1446,5 +1446,19 @@
     "platforms": [
       "android"
     ]
+  },
+  {
+    "id": "F99",
+    "group": "系统",
+    "name": "普通形态专属首页地图恢复原工具栏（图层/路况/回工作点 + 标准/卫星/混合图层菜单）",
+    "entry": "#wt-skin-home 地图槽位内的真实 .map-tools（#btn-layer-toggle / #btn-layer-traffic / #map-locate / #layer-menu 的 #btn-layer-normal/#btn-layer-sat/#btn-layer-hybrid）；右上角 .wt-map-x 仍为 展开/收起",
+    "impl": "v1.1.321 曾把 .wt-skin-home .wt-sh-map 里的 .map-tools/.map-fold-btn/.map-fold-tip 全部隐藏（小地图放不下），用户指出图层菜单等不见了。v1.1.323：不再隐藏 .map-tools（随真实 .map-wrap 一起搬进槽位，事件绑定原样有效），仅隐藏原折叠按钮/提示（折叠由 .wt-map-x 展开/收起代替）；CSS 把工具栏改为右下角横排（right8 bottom8，32px 小按钮，z-index 12），.layer-menu 改为在工具栏上方横排弹出（bottom40 right0，三个 48×30 按钮），选中态用皮肤主色 --ns-fp/--ns-fp-c；按 A/B/C/D 分别给工具按钮与图层菜单配色（A 白胶囊绿字 / B 墨线方章硬阴影 / C 深蓝玻璃青字 / D 白底墨线方角）；A/B/C 地址胶囊 max-width 收窄到 56%/54%/56%、文字 138/130/138px，避免与右下工具栏重叠。",
+    "storage": "localStorage wt_normal_skin / wt_skin_map_open",
+    "sync": false,
+    "since": "1.1.323",
+    "desc": "v1.1.323：普通形态四套专属首页的小地图不再缺功能——图层（标准/卫星/混合菜单）、路况、回工作点三个键都在，横排收在右下角；地图卡右上角仍是「展开/收起」。",
+    "platforms": [
+      "android"
+    ]
   }
 ]
