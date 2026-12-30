@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.321",
-  "versionCode": 510,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v510/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v510/worktime-release.apk",
-  "sha256": "0e621af591c8109f88036adcca82c2824d67b2865cab8deac21d9256c3bd4090",
-  "notes": "v1.1.321 普通形态 4 套皮肤首页按预览 1:1 重排：#wt-skin-home 专属首页（A 环形主卡+2×2 宫格 / B 手账便签卡+圆形印章 / C 中央 236px 打卡盘+玻璃卡 / D 黑白大数字",
-  "publishedAt": "2026-12-30T02:37:23Z"
+  "versionName": "1.1.322",
+  "versionCode": 511,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v511/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v511/worktime-release.apk",
+  "sha256": "ae19305f35bc65705c450350c7d7436a1c132c5e1274a792f1277cc45224f21c",
+  "notes": "v1.1.322 普通形态专属首页地图可自由展开/收起：地图卡右上角「展开/收起」按钮（A 330 / B 290 / C 300 / D 290px，展开显示图层工具），状态记 localStorage wt_skin",
+  "publishedAt": "2026-12-30T03:05:40Z"
 }
