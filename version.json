@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.323",
-  "versionCode": 512,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v512/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v512/worktime-release.apk",
-  "sha256": "15d01f48ccc59114921a49bfc376597d14fdc34e961b685a46593c5f8e2d5a38",
-  "notes": "v1.1.323 普通形态首页地图恢复原工具栏：图层/路况/回工作点三键 + 标准/卫星/混合图层菜单不再隐藏，改右下角横排小按钮、菜单上方横排弹出；地址胶囊收窄让位；F99；守卫 test_v1323_map_tool",
-  "publishedAt": "2026-12-30T03:31:08Z"
+  "versionName": "1.1.324",
+  "versionCode": 513,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v513/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v513/worktime-release.apk",
+  "sha256": "334781e6a087d74e1ecbc741eae15557c58db59fdc20911fbc2ab27cbd3485b2",
+  "notes": "v1.1.324 修普通形态首页地图「展开」不生效：展开态高度规则补 html:not([data-mode=super])[data-normal-skin] 前缀（原 (0,4,0) 输给基础高度 (0,5,1)，点",
+  "publishedAt": "2026-12-30T03:49:51Z"
 }
