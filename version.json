@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.328",
-  "versionCode": 517,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v517/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v517/worktime-release.apk",
-  "sha256": "0195bc4f86bd8a79c7f8bee0ec5bd21583839934f91fae27ef01f9bea2e972bb",
-  "notes": "v1.1.328 超管 4 套主题首页套用普通同款布局（方案一：紫曜→C 打卡盘 / 鎏金→B 手账印章 / 星港→A 环形宫格 / 绯夜→D 极简大数字）+ 超管管理页卡片/标签/按钮形状随主题适配；F103；守卫 t",
-  "publishedAt": "2026-12-30T06:45:13Z"
+  "versionName": "1.1.329",
+  "versionCode": 518,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v518/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v518/worktime-release.apk",
+  "sha256": "2820964db05ecb63a81724a281bf2a7e61192f7eacbf0b61fc62b319b00fac16",
+  "notes": "v1.1.329 移除 AI 助手：删右下角机器人浮层 #aiChatWrap 与设置页 AI 助手设置区块（Key/高级自定义），顶层 AI 监听与 loadAIAdvanced 加空判断；initAIChat 保留（",
+  "publishedAt": "2026-12-30T07:41:22Z"
 }
