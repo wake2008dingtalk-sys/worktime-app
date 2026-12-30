@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.333",
-  "versionCode": 522,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v522/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v522/worktime-release.apk",
-  "sha256": "42e50b01b1d5ef282580d9d9eaca5cbd7804d740182aca9a5e89be69667bb38c",
-  "notes": "v1.1.333 修复第三方服务清单/隐私弹窗空白：全局隐藏规则由 .hint,.set-note 改为仅 .set-note，备注型 .hint 逐个补 set-note；隐私同意弹窗、第三方服务清单、导入摘要、更新说",
-  "publishedAt": "2026-12-30T10:14:52Z"
+  "versionName": "1.1.334",
+  "versionCode": 523,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v523/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v523/worktime-release.apk",
+  "sha256": "e4c795b12b7f70289b7b1a1a2f5237c0ce461945c47971d58c39f748aea0a0fc",
+  "notes": "v1.1.334 隐私政策/用户协议改为应用内弹窗：新增 dlg-doc 与内置最新全文，openPrivacy/openTerms 改 showDoc；更新 privacy.html/terms.html 并移除已下线",
+  "publishedAt": "2026-12-30T10:35:52Z"
 }
