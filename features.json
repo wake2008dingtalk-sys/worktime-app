@@ -1574,5 +1574,20 @@
       "android",
       "ios"
     ]
+  },
+  {
+    "id": "F108",
+    "group": "系统",
+    "name": "修复第三方服务清单/隐私弹窗空白（.hint 与 .set-note 解耦）",
+    "entry": "dlg-sdk / dlg-privacy / import-summary / upd-note / confirm-text",
+    "impl": "全局隐藏规则由 .hint,.set-note 改为仅 .set-note；27 个备注型 .hint 补 set-note；隐私同意弹窗、第三方服务清单、导入摘要、更新说明、确认文案恢复可见；Android 第三方清单删除已下线的 AI 项并更新隐私说明",
+    "storage": "",
+    "sync": false,
+    "since": "1.1.333",
+    "desc": "v1.1.333：修复点击「查看第三方 SDK 清单」弹窗空白；根因是 v1.1.330 全局隐藏 .hint，而隐私同意弹窗（含阅读政策/协议按钮）、第三方服务清单、导入摘要、更新说明和通用确认文案都使用 .hint。现改为仅 .set-note 隐藏，备注型 .hint 逐个补 set-note；Android 第三方服务清单移除已下线的 AI 助手项并同步更新隐私说明，iOS 同步可见性修复。",
+    "platforms": [
+      "android",
+      "ios"
+    ]
   }
 ]
