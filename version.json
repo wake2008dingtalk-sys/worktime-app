@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.326",
-  "versionCode": 515,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v515/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v515/worktime-release.apk",
-  "sha256": "ce9b590f2db9e13443035ff97f35207355fbca8a30f49d0ebe7980ea17d4d17a",
-  "notes": "v1.1.326 地图恢复老规矩：不再记住展开态（每次启动/重建默认收起，删 readSkinMapOpen 与 wt_skin_map_open 读写并清旧键）；退到后台自动收起（visibilitychange hi",
-  "publishedAt": "2026-12-30T04:30:31Z"
+  "versionName": "1.1.327",
+  "versionCode": 516,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v516/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v516/worktime-release.apk",
+  "sha256": "e56ce9a722e6847e157cca4c4e4df46db6a18380a074794ee6e9e86eaa884dfb",
+  "notes": "v1.1.327 移除原生「经典（原主题）」：专属主题弹层只 4 项（A/B/C/D），readNormalSkin/normalSkinName/applyNormalSkin/setNormalSkin 不再识别 c",
+  "publishedAt": "2026-12-30T06:16:44Z"
 }
