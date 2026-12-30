@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.337",
-  "versionCode": 526,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v526/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v526/worktime-release.apk",
-  "sha256": "175ddc20f2caaf5ef78236484e263e9b057b935e85c6c43d35c7c8644ec11f02",
-  "notes": "v1.1.337 超管形态首页恢复专属皮肤布局与超管主题：不再隐藏 #wt-skin-home、隐藏用户壁纸 body::before 与旧快捷行、遮罩加主题光晕；F112；守卫 test_v1337_super_mod",
-  "publishedAt": "2026-12-30T13:07:49Z"
+  "versionName": "1.1.338",
+  "versionCode": 527,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v527/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v527/worktime-release.apk",
+  "sha256": "34ea84940a681d813b3ba0f56dedaed1086a408a924f548d562d08f19f3dc45a",
+  "notes": "v1.1.338 超管操作与冻结生效提速：授权巡检 30s→5s + 操作即查（3s 节流）；超管页先出列表后台推设备信息；adminAuth 并行读/日志不阻塞/巡检写库节流；F113；守卫 test_v1338 27",
+  "publishedAt": "2026-12-30T13:47:01Z"
 }
