@@ -1662,5 +1662,19 @@
     "platforms": [
       "android"
     ]
+  },
+  {
+    "id": "F114",
+    "group": "系统",
+    "name": "超管冻结/收回秒级生效（前台 1 秒授权巡检）",
+    "entry": "超级管理员页冻结/收回/解冻 → 目标设备前台实时响应",
+    "impl": "WT_ADMIN_WATCH_MS 5000→1000（仅前台可见；后台不查，回前台/联网/touchstart/pointerdown 仍即刻补查）；云函数 handleCheck 15 秒写库节流保持不变",
+    "storage": "",
+    "sync": false,
+    "since": "1.1.339",
+    "desc": "v1.1.339：按用户「要能一瞬间实现」——目标设备前台可见时每 1 秒轻量校验一次授权，管理员冻结/收回/解冻后最坏约 1 秒生效（点一下屏幕则立即生效）。",
+    "platforms": [
+      "android"
+    ]
   }
 ]
