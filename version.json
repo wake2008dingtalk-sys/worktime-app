@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.330",
-  "versionCode": 519,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v519/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v519/worktime-release.apk",
-  "sha256": "5e94e470ab78db9463ebe92048b69b98a372c1172c4674e48afa2ff9b51f2658",
-  "notes": "v1.1.330 去掉 APK 内全部功能备注文字：.hint/.set-note 统一隐藏；F105；守卫 test_v1330_hide_notes",
-  "publishedAt": "2026-12-30T08:18:29Z"
+  "versionName": "1.1.331",
+  "versionCode": 520,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v520/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v520/worktime-release.apk",
+  "sha256": "e2c41e639e32249a16395e88c9da5d24f190cb4aa96ccb5e268f803b674d47a6",
+  "notes": "v1.1.331 清理残留备注文字：删数据管理说明、班次编辑空态长句、标准上下班时间、数据管理页 5 条备注、地点每次约10米；hol-tip/map-fold-tip/bind-desc 补 set-note 隐藏；F",
+  "publishedAt": "2026-12-30T09:03:17Z"
 }
