@@ -1530,5 +1530,19 @@
     "platforms": [
       "android"
     ]
+  },
+  {
+    "id": "F105",
+    "group": "系统",
+    "name": "移除 APK 内全部功能备注文字（.hint / .set-note 统一隐藏）",
+    "entry": "全局 CSS：.hint,.set-note{display:none!important}",
+    "impl": "按用户「把APK中所有功能的备注文字全部去掉」：在样式末尾统一隐藏 .hint 与 .set-note 两类说明文字——设置页围栏范围说明、未到岗自动休说明、定位模式说明、微信同步账号/设备备注、高级自定义提示等全部不再显示；功能、按钮、数值、状态照旧。",
+    "storage": "",
+    "sync": false,
+    "since": "1.1.330",
+    "desc": "v1.1.330：去掉了界面里所有功能备注/说明小字（设置页等处的灰色说明、账号设备备注等），界面更干净，功能不变。",
+    "platforms": [
+      "android"
+    ]
   }
 ]
