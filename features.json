@@ -1676,5 +1676,19 @@
     "platforms": [
       "android"
     ]
+  },
+  {
+    "id": "F115",
+    "group": "系统",
+    "name": "冻结可逆：解冻后目标设备自动恢复使用权（无需重新授权）",
+    "entry": "超管页冻结/解冻 → 目标设备授权锁屏自动恢复",
+    "impl": "wtAdminKickOut('frozen') 不再 wtAdminWipeLicense，只落 wt_admin_frozen_note=1；wtAdminGateDecide 第 4 参 frozen；wtAdminFrozenWatchStart 每 1 秒（仅前台）轻量 check，authorized=true → 清标记并 reload 回应用；收回/过期/令牌失效 → 清令牌与标记回普通锁屏；锁屏文案 _frozenAuto 等待自动恢复",
+    "storage": "",
+    "sync": false,
+    "since": "1.1.340",
+    "desc": "v1.1.340：冻结视为可逆暂停，保留设备令牌；管理员在超管页点「解冻恢复」后目标设备约 1 秒内自动回到应用（本机数据/设置不变，无需重新申请授权码）。",
+    "platforms": [
+      "android"
+    ]
   }
 ]
