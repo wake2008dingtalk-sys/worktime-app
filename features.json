@@ -1619,5 +1619,20 @@
       "android",
       "ios"
     ]
+  },
+  {
+    "id": "F111",
+    "group": "系统",
+    "name": "普通用户区退出登录（回管理员授权锁屏）",
+    "entry": "设置→更多→登录→退出登录（仅 Android 已授权设备显示）",
+    "impl": "wtUserLogoutSync（Android+有效 wt_admin_license 才显示）+ wtUserLogoutNow（清 wt_admin_license、超管会话 → toast → reload → 授权锁屏）；不删本地数据/云端数据/白名单；iOS 端自动隐藏",
+    "storage": "",
+    "sync": false,
+    "since": "1.1.336",
+    "desc": "v1.1.336：设置为普通用户提供退出登录出口——二次确认后清除本机授权令牌回到管理员授权锁屏，再次进入需重新输入授权码或由超管重新授权；本地打卡记录与设置保留。",
+    "platforms": [
+      "android",
+      "ios"
+    ]
   }
 ]
