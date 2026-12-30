@@ -1544,5 +1544,20 @@
     "platforms": [
       "android"
     ]
+  },
+  {
+    "id": "F106",
+    "group": "系统",
+    "name": "清理残留备注文字（数据管理/班次空态/标准时间/数据管理页/提示）",
+    "entry": "设置页 / 总数据管理 / 班次编辑 / 地点微调 / hol-tip / map-fold-tip / bind-desc",
+    "impl": "删除数据管理行说明、标准上班/下班时间、数据管理页 5 条备注、每次约 10 米；renderShiftOverrides 无改动时不再输出 ovr-empty 说明句；hol-tip / map-fold-tip / bind-desc 补 set-note 统一隐藏",
+    "storage": "",
+    "sync": false,
+    "since": "1.1.331",
+    "desc": "v1.1.331：修 v1.1.330 未清干净的备注文字——设置页数据管理说明、班次编辑空态长句、标准上班/下班时间小字、总数据管理页 5 条备注、地点微调 10 米说明均已移除；班次/假期操作提示与绑定说明统一按 set-note 隐藏；功能、按钮、数值不变。",
+    "platforms": [
+      "android",
+      "ios"
+    ]
   }
 ]
