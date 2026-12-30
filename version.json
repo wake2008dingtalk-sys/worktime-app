@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.332",
-  "versionCode": 521,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v521/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v521/worktime-release.apk",
-  "sha256": "2b8adee4159cd7fdf014edbd0bb18666fc1f5019e236ae706b9c6ddbff19fe4e",
-  "notes": "v1.1.332 设置页/总数据管理页底部为悬浮 tabbar 让位：滚动容器 #settings-scroll / #dm-scroll 底部内边距 96px+安全区（skin A tabbar 78px 留 18px",
-  "publishedAt": "2026-12-30T09:55:52Z"
+  "versionName": "1.1.333",
+  "versionCode": 522,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v522/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v522/worktime-release.apk",
+  "sha256": "42e50b01b1d5ef282580d9d9eaca5cbd7804d740182aca9a5e89be69667bb38c",
+  "notes": "v1.1.333 修复第三方服务清单/隐私弹窗空白：全局隐藏规则由 .hint,.set-note 改为仅 .set-note，备注型 .hint 逐个补 set-note；隐私同意弹窗、第三方服务清单、导入摘要、更新说",
+  "publishedAt": "2026-12-30T10:14:52Z"
 }
