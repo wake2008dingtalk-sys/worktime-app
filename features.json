@@ -1704,5 +1704,19 @@
     "platforms": [
       "android"
     ]
+  },
+  {
+    "id": "F117",
+    "group": "系统",
+    "name": "设备卡「地区诊断」全简体中文显示",
+    "entry": "超管页 → 设备管理 → 设备卡「地区诊断」行",
+    "impl": "新增纯函数 wtRegionDiagZh：把内部诊断码（cache/rev_ok/geo_err:N/rev_fail:XXX/web_ok:bdc/web_ok:osm/…）译成简体中文（含组合码按「，」连接）；渲染行来源改「网络归属地兜底」、版本改「版本 1.1.x」；内部诊断码上报/入库不变",
+    "storage": "",
+    "sync": false,
+    "since": "1.1.342",
+    "desc": "v1.1.342：按用户要求设备地区相关文字一律简体中文——原「设备定位 · cache · v1.1.341」改为「设备定位 · 沿用缓存 · 版本 1.1.341」。",
+    "platforms": [
+      "android"
+    ]
   }
 ]
