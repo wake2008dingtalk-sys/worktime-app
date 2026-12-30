@@ -1488,5 +1488,19 @@
     "platforms": [
       "android"
     ]
+  },
+  {
+    "id": "F102",
+    "group": "系统",
+    "name": "移除原生「经典（原主题）」：普通形态只保留 A/B/C/D 四套专属皮肤",
+    "entry": "设置 → 外观 → 专属主题（#wt-nskin-list 4 行：晨雾青柠 / 暖阳手账 / 夜航深蓝 / 墨白极简）；旧设置页「主题 浅色/深色」行已删除",
+    "impl": "按用户要求去掉原生经典主题：① 尾部 OPTIONS 删除 classic 项（弹层只 4 行）；② readNormalSkin/normalSkinName/applyNormalSkin/setNormalSkin 不再识别 classic，旧数据 wt_normal_skin=classic 或非法值一律回落默认 A；③ 设置页删除「主题 浅色/深色」行（#wt-theme-row / #theme-light / #theme-dark / #theme-desc）及对应隐藏规则；④ 内部 syncSkinHome(\"classic\") 与 collapseSkinMap 的经典布局分支保留——仅用于超管形态进入时还原原始首页与超管下的地图收起，不再对普通用户暴露。",
+    "storage": "localStorage wt_normal_skin（a/b/c/d，classic 迁移为 a）",
+    "sync": false,
+    "since": "1.1.327",
+    "desc": "v1.1.327：去掉了「经典（原主题）」选项，普通形态固定使用四套专属皮肤（A 晨雾青柠默认 / B 暖阳手账 / C 夜航深蓝 / D 墨白极简）；以前选过经典的自动切到 A。",
+    "platforms": [
+      "android"
+    ]
   }
 ]
