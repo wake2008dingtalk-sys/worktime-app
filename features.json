@@ -1559,5 +1559,20 @@
       "android",
       "ios"
     ]
+  },
+  {
+    "id": "F107",
+    "group": "系统",
+    "name": "设置页/总数据管理页底部为悬浮 tabbar 让位",
+    "entry": "#settings-page #settings-scroll / #data-mgr #dm-scroll",
+    "impl": "滚动容器设 id，新增 padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important；移除设置页 40px 底部占位；skin A tabbar 高 64 + 距底 14 = 78px，96px 预留 18px 余量",
+    "storage": "",
+    "sync": false,
+    "since": "1.1.332",
+    "desc": "v1.1.332：修复设置页滑到底部时最后一行（第三方服务等）被悬浮底部导航栏遮挡的问题；同时给总数据管理页滚动容器补同样底部安全边距；不改任何功能与数据。",
+    "platforms": [
+      "android",
+      "ios"
+    ]
   }
 ]
