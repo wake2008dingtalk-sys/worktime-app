@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.322",
-  "versionCode": 511,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v511/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v511/worktime-release.apk",
-  "sha256": "ae19305f35bc65705c450350c7d7436a1c132c5e1274a792f1277cc45224f21c",
-  "notes": "v1.1.322 普通形态专属首页地图可自由展开/收起：地图卡右上角「展开/收起」按钮（A 330 / B 290 / C 300 / D 290px，展开显示图层工具），状态记 localStorage wt_skin",
-  "publishedAt": "2026-12-30T03:05:40Z"
+  "versionName": "1.1.323",
+  "versionCode": 512,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v512/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v512/worktime-release.apk",
+  "sha256": "15d01f48ccc59114921a49bfc376597d14fdc34e961b685a46593c5f8e2d5a38",
+  "notes": "v1.1.323 普通形态首页地图恢复原工具栏：图层/路况/回工作点三键 + 标准/卫星/混合图层菜单不再隐藏，改右下角横排小按钮、菜单上方横排弹出；地址胶囊收窄让位；F99；守卫 test_v1323_map_tool",
+  "publishedAt": "2026-12-30T03:31:08Z"
 }
