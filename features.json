@@ -1634,5 +1634,19 @@
       "android",
       "ios"
     ]
+  },
+  {
+    "id": "F112",
+    "group": "系统",
+    "name": "超管形态首页恢复专属皮肤布局与超管主题（去用户壁纸）",
+    "entry": "超管形态首页（SUPER 工具条下方）/ 超管主题切换",
+    "impl": "隐藏规则只留 #wt-greet（不再藏 #wt-skin-home）；html[data-mode=super] body::before 隐藏用户壁纸；main > .quick-row 隐藏；body::after 顶部径向光晕；沿用 v1.1.328 的 SUPER_SKIN_LAYOUT 与四套超管配色",
+    "storage": "",
+    "sync": false,
+    "since": "1.1.337",
+    "desc": "v1.1.337：修复超管形态仍显示旧版首页（快捷按钮行+空今日概览）且透出用户壁纸的问题；超管四皮肤按映射布局（紫曜→c/鎏金→b/星港→a/绯夜→d）完整显示并使用超管主题底色。",
+    "platforms": [
+      "android"
+    ]
   }
 ]
