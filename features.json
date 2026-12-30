@@ -1460,5 +1460,19 @@
     "platforms": [
       "android"
     ]
+  },
+  {
+    "id": "F100",
+    "group": "系统",
+    "name": "个人位置只保留蓝色光点标记：去掉围绕它的精度圈（浅蓝圆边）",
+    "entry": "地图 #map：updatePosMarker 的 posMarker（蓝色三层同心圆光点）；已移除 posCircle / accCircle 两处 BMap.Circle",
+    "impl": "按用户截图（黑圈圈住蓝点、橙线圈出精度圈边缘）要求，只留个人位置标记点，去掉精度圈：① updatePosMarker 里删除 `if (lastPos.acc) { posCircle = new BMap.Circle(...) ... }` 整段（含 posCircle 变量声明）；② applyPos 的 `if (bmap)` 分支里删除 accCircle（stroke #22d3ee / fill 0.10）整段，只保留 mapFollowUser 的 panTo；③ 蓝点 posMarker（BMap.Marker，24px 蓝色同心圆 SVG）不变；④ 围栏圈 fenceCircle（150m 红圈）、工作点黄色三角、雷达扫描扇面、状态栏精度文字均不变；⑤ 原生地图分支（wtNativeMapOn）的 updatePosition 调用不变。",
+    "storage": "",
+    "sync": false,
+    "since": "1.1.325",
+    "desc": "v1.1.325：地图上「我的位置」只保留蓝色光点标记，之前围绕它的浅蓝精度圆圈去掉了；围栏、工作地点标记和精度文字照旧。",
+    "platforms": [
+      "android"
+    ]
   }
 ]
