@@ -1690,5 +1690,19 @@
     "platforms": [
       "android"
     ]
+  },
+  {
+    "id": "F116",
+    "group": "系统",
+    "name": "解冻恢复看守改走锁屏云调用通道（修复锁屏下 window.CloudSync 未挂载导致解冻无反应）",
+    "entry": "冻结锁屏（等待管理员解冻自动恢复）",
+    "impl": "wtAdminFrozenWatchStart 的 probe 改调 wtAdminCloudCall(\"check\", …)（head 加载的 cloudbase SDK，锁屏申请/解锁同通道）；不再判 window.CloudSync.cloudCall（只在 initAIChat 赋值、锁屏不执行 init 时为 undefined）",
+    "storage": "",
+    "sync": false,
+    "since": "1.1.341",
+    "desc": "v1.1.341：修复 1.340 现场「超管解冻后目标设备仍无反应」——锁屏阶段 window.CloudSync 未挂载，看守提前 return 从未发出 check；改用锁屏同通道 wtAdminCloudCall 后，解冻由 1 秒看守感知并自动重载回应用。",
+    "platforms": [
+      "android"
+    ]
   }
 ]

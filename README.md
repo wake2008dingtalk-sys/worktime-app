@@ -1,7 +1,7 @@
 # WorkTime · 个人工时打卡
 
 <!-- AUTO:VERSION -->
-> **当前版本 v1.1.340**（versionCode 529）· 构建于 2026-12-30
+> **当前版本 v1.1.341**（versionCode 530）· 构建于 2026-12-30
 <!-- /AUTO:VERSION -->
 
 
@@ -15,8 +15,8 @@
 
 | 项目 | 版本 | 说明 |
 |---|---|---|
-| APK | **v1.1.340** | versionCode 529 · 冻结可逆：解冻后目标设备 1 秒内自动恢复使用权（保留令牌、无需重新授权）；收回/过期仍回授权锁屏 |
-| Service Worker | `worktime-v325` | 改动页面后必须同步 +1，否则老缓存不更新 |
+| APK | **v1.1.341** | versionCode 530 · 修复解冻看守在锁屏发不出 check（锁屏下 window.CloudSync 未挂载，改走锁屏同通道 wtAdminCloudCall）；解冻后目标设备自动恢复 |
+| Service Worker | `worktime-v326` | 改动页面后必须同步 +1，否则老缓存不更新 |
 | 小程序 | **1.1.85** | 早班整点判定与 APK 1.1.335 同口径（cloud.earlyOutOf：整点<账面下班才算早班） |
 | 云函数 | `sync` / `updateSettings` / `updateRecord` / `clearRecords` | 见 `云函数补丁-可选/` |
 
@@ -68,6 +68,7 @@ node smoke_render_v1117.mjs # 渲染冒烟（抓 TDZ、未挂载）
 
 | 版本 | 内容 |
 |---|---|
+| v1.1.341 | 修复解冻无反应：冻结看守改走 wtAdminCloudCall（锁屏阶段 window.CloudSync 未挂载，原实现提前 return 从未 check） |
 | v1.1.340 | 冻结可逆：被冻结保留本机令牌只落冻结标记；冻结锁屏开 1 秒解冻恢复看守，管理员解冻后自动重载回应用（无需重新授权）；收回/过期/令牌失效才清令牌 |
 | v1.1.339 | 超管冻结/收回秒级生效：前台授权巡检 5s→1s（仅前台；操作/回前台/联网仍即刻补查） |
 | v1.1.338 | 超管提速：目标设备授权巡检 30s→5s + 操作即查（3s 节流）；超管页先出列表后台推设备信息；adminAuth 并行查询/日志不阻塞/巡检写库节流 |
