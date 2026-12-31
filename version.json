@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.344",
-  "versionCode": 533,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v533/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v533/worktime-release.apk",
-  "sha256": "5121ca2c1b5208c67d2fb60774fafbac5647704d31c421dfab187107d8a711c0",
-  "notes": "v1.1.344 管理员授权锁改版为方案 E「午夜霓虹」（网格+青紫霓虹+角标卡片+青色主按钮+冻结橙金；保留全部 id/文案/逻辑）；F119；守卫 test_v1344 50/0",
-  "publishedAt": "2026-12-31T04:51:24Z"
+  "versionName": "1.1.345",
+  "versionCode": 534,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v534/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v534/worktime-release.apk",
+  "sha256": "ab8623805615fc2e0cb5efdfcd0b9a316ca2ff2e4e737056e15fdd843a167315",
+  "notes": "v1.1.345 超管设备实时监测：在线状态（≤30s 在线/≤2min 后台/更长离线）+ 运行状态（应用/今日考勤/定位/电量/网络，check 带 rt 变化才写库；superStatus 5 秒轻量轮询）+ 原生",
+  "publishedAt": "2026-12-31T12:22:25Z"
 }
