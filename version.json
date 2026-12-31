@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.345",
-  "versionCode": 534,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v534/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v534/worktime-release.apk",
-  "sha256": "ab8623805615fc2e0cb5efdfcd0b9a316ca2ff2e4e737056e15fdd843a167315",
-  "notes": "v1.1.345 超管设备实时监测：在线状态（≤30s 在线/≤2min 后台/更长离线）+ 运行状态（应用/今日考勤/定位/电量/网络，check 带 rt 变化才写库；superStatus 5 秒轻量轮询）+ 原生",
-  "publishedAt": "2026-12-31T12:22:25Z"
+  "versionName": "1.1.346",
+  "versionCode": 535,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v535/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v535/worktime-release.apk",
+  "sha256": "413fb8dab04126f502de0f52a922d0eb0edc1e408f09fc6c59f119e9263e8b2f",
+  "notes": "v1.1.346 超管确认弹窗改「终端确认」（预览方案 D）：8 处 window.confirm 原生白框换成 WT-SUPER // CONFIRM 自定义弹窗（风险等级 + › 标题 + effect 说明 + 高",
+  "publishedAt": "2026-12-31T14:43:42Z"
 }
