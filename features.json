@@ -1802,5 +1802,19 @@
     "platforms": [
       "android"
     ]
+  },
+  {
+    "id": "F124",
+    "group": "薪资与班次",
+    "name": "修复早退修正改当天账面下班后不同步记录快照",
+    "entry": "签退早于设置下班（10 分钟宽限）→ 弹「检测到早退」→ 选「是，改下班时间」→ 输入新下班时间保存",
+    "impl": "showEarlyLeaveDialog 写 DB.dayConfigMap[dk]（end=v,userEdited:true）后，用 recordCfgSnapshot(dk) 同步该日所有未删除记录的 cfg 快照（start/end/breakMin/rate/mode/off/hours）并更新 updatedAt，saveDB 后触发 CloudSync.onRecordChange",
+    "storage": "",
+    "sync": true,
+    "since": "1.1.349",
+    "desc": "v1.1.349：签退偏早时确认「早退」并改当天账面下班，原来只改 dayConfigMap 不同步记录 cfg → 工时/早班仍按旧快照不变（提示已重算但数字没动）。现在同步该日记录快照后按新下班重算。",
+    "platforms": [
+      "android"
+    ]
   }
 ]
