@@ -1,7 +1,7 @@
 # WorkTime · 个人工时打卡
 
 <!-- AUTO:VERSION -->
-> **当前版本 v1.1.347**（versionCode 536）· 构建于 2026-12-31
+> **当前版本 v1.1.348**（versionCode 537）· 构建于 2027-01-01
 <!-- /AUTO:VERSION -->
 
 
@@ -15,8 +15,8 @@
 
 | 项目 | 版本 | 说明 |
 |---|---|---|
-| APK | **v1.1.347** | versionCode 536 · 超管形态数据记录表改 HUD 读数风（方案 D）：记录表 + 月度统计表黑底青描边、等宽数字发光 |
-| Service Worker | `worktime-v332` | 改动页面后必须同步 +1，否则老缓存不更新 |
+| APK | **v1.1.348** | versionCode 537 · 修复当日跟随设置不同步今天记录快照（改下班时间后早班判定/工时仍按旧班次） |
+| Service Worker | `worktime-v333` | 改动页面后必须同步 +1，否则老缓存不更新 |
 | 小程序 | **1.1.85** | 早班整点判定与 APK 1.1.335 同口径（cloud.earlyOutOf：整点<账面下班才算早班） |
 | 云函数 | `sync` / `updateSettings` / `updateRecord` / `clearRecords` | 见 `云函数补丁-可选/` |
 

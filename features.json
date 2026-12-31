@@ -1788,5 +1788,19 @@
     "platforms": [
       "android"
     ]
+  },
+  {
+    "id": "F123",
+    "group": "薪资与班次",
+    "name": "修复当日跟随设置不同步今天记录快照（早班判定/工时仍按旧班次）",
+    "entry": "设置 → 薪资与班次 → 每日下班时间 / 上班时间 / 午休 / 时薪 / 计费模式（当日跟随设置变动 勾选，工作中）",
+    "impl": "_followTodayApplyDefaults 写完 DB.dayConfigMap[today]（followToday:true）后，把今天所有未删除记录的 cfg 快照同步为 recordCfgSnapshot(today)（start/end/breakMin/rate/mode/off/hours）并更新 updatedAt；changeDefaults 里 followed 为真时触发 CloudSync.onRecordChange 上传；签退后 isTodayWorking 为假不进入（定稿不动）",
+    "storage": "",
+    "sync": true,
+    "since": "1.1.348",
+    "desc": "v1.1.348：上班后把下班时间 21:00 改 22:00，设置页每班工时已是 14.5，但今日记录仍 21:00/13.5h/正常 不显示早班——因为今天 in 记录的 cfg 快照还是签到时的 21:00。现在跟随设置的同时同步今天记录的 cfg 快照，早班判定与工时/金额/目标立刻按新班次算。",
+    "platforms": [
+      "android"
+    ]
   }
 ]
