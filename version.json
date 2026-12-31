@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.343",
-  "versionCode": 532,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v532/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v532/worktime-release.apk",
-  "sha256": "46348e5d3449cc813232a21a4465c4efbab1e044c8a5dca525b083db9b52ee83",
-  "notes": "v1.1.343 设备地区名繁转简（wtT2S 3336 字表；原生/网页逆地理结果、缓存与设备卡地区行四处转简，旧云端数据兜底）；F118；守卫 test_v1343 20/0",
-  "publishedAt": "2026-12-30T15:41:39Z"
+  "versionName": "1.1.344",
+  "versionCode": 533,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v533/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v533/worktime-release.apk",
+  "sha256": "5121ca2c1b5208c67d2fb60774fafbac5647704d31c421dfab187107d8a711c0",
+  "notes": "v1.1.344 管理员授权锁改版为方案 E「午夜霓虹」（网格+青紫霓虹+角标卡片+青色主按钮+冻结橙金；保留全部 id/文案/逻辑）；F119；守卫 test_v1344 50/0",
+  "publishedAt": "2026-12-31T04:51:24Z"
 }
