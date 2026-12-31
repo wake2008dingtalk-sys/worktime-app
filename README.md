@@ -1,7 +1,7 @@
 # WorkTime · 个人工时打卡
 
 <!-- AUTO:VERSION -->
-> **当前版本 v1.1.345**（versionCode 534）· 构建于 2026-12-31
+> **当前版本 v1.1.346**（versionCode 535）· 构建于 2026-12-31
 <!-- /AUTO:VERSION -->
 
 
@@ -15,8 +15,8 @@
 
 | 项目 | 版本 | 说明 |
 |---|---|---|
-| APK | **v1.1.345** | versionCode 534 · 超管设备实时监测：设备卡「在线/后台/离线」徽标 + 应用状态/今日考勤/定位/电量/网络 + 顶部在线汇总，5 秒轻量轮询 |
-| Service Worker | `worktime-v330` | 改动页面后必须同步 +1，否则老缓存不更新 |
+| APK | **v1.1.346** | versionCode 535 · 超管确认弹窗改「终端确认」（方案 D）：8 处 window.confirm 原生白框换成 WT-SUPER // CONFIRM 自定义弹窗 |
+| Service Worker | `worktime-v331` | 改动页面后必须同步 +1，否则老缓存不更新 |
 | 小程序 | **1.1.85** | 早班整点判定与 APK 1.1.335 同口径（cloud.earlyOutOf：整点<账面下班才算早班） |
 | 云函数 | `sync` / `updateSettings` / `updateRecord` / `clearRecords` | 见 `云函数补丁-可选/` |
 

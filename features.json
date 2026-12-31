@@ -1760,5 +1760,19 @@
     "platforms": [
       "android"
     ]
+  },
+  {
+    "id": "F121",
+    "group": "系统",
+    "name": "超管确认弹窗改「终端确认」（方案 D）",
+    "entry": "超级管理员页 → 收回授权 / 冻结·解冻 / 清理 90 天 / 解除绑定 / 清空其他设备·清空云端数据 / 改管理员邮箱 / 解除微信绑定 / 退出超级管理员",
+    "impl": "新增 #wt-cf-mask 弹窗（固定 z-index 980，不跟皮肤：黑底 #04070b + 青描边 #1de9b6 + 等宽字体 + WT-SUPER // CONFIRM 抬头 + 风险等级 + › 标题 + effect 影响说明 + 取消/确认双键，高危红色确认键 / 低风险青色）；wtConfirmTerm(msg,{sub,subKind,ok,risk}) 返回 Promise<boolean>，首行标题、其余行 effect；8 处 window.confirm 改为 await（toggleFreezeDevice/revokeDevice/cleanupDevices/unbindBinding/runDangerOp/changeAdminEmail/unbindWechat/confirmLogout 改 async）；取消=点按钮/点遮罩",
+    "storage": "",
+    "sync": false,
+    "since": "1.1.346",
+    "desc": "v1.1.346：超管页的系统原生白色确认框（window.confirm）全部换成「终端确认」自定义弹窗（预览选定方案 D），配色与超管控制台一致，支持风险等级与 device/effect 摘要。",
+    "platforms": [
+      "android"
+    ]
   }
 ]
