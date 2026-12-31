@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.348",
-  "versionCode": 537,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v537/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v537/worktime-release.apk",
-  "sha256": "b3491c45dafd2d369a67c19023f150a065c14701f1e76382443e175d70af79f7",
-  "notes": "v1.1.348 修复当日跟随设置不同步今天记录快照：改下班 21:00→22:00 后 in 记录 cfg 仍是 21:00 → 早班判定 21:00<21:00 不成立不显示早班、工时/金额/目标仍 13.5h；跟随",
-  "publishedAt": "2026-12-31T16:20:36Z"
+  "versionName": "1.1.349",
+  "versionCode": 538,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v538/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v538/worktime-release.apk",
+  "sha256": "28262a5c0baf588d2f80bc5fcd2457ec4e2bb811181c6aae5db1556a555a58c6",
+  "notes": "v1.1.349 修复早退修正改当天账面下班后不同步记录快照：showEarlyLeaveDialog 写 dayConfigMap[dk].end 后未同步该日记录 cfg → 工时/早班仍按旧快照不变；现同步 + 云",
+  "publishedAt": "2026-12-31T16:50:30Z"
 }
