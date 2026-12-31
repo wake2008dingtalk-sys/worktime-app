@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.347",
-  "versionCode": 536,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v536/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v536/worktime-release.apk",
-  "sha256": "5677bc7344b45a6bacf7063b7e3b60816819d6d61c422f93b907c036ea3d9e94",
-  "notes": "v1.1.347 超管形态数据记录表改 HUD 读数风（预览方案 D）：今日打卡记录卡与月度统计表不再白底——黑底 #05070c + 青描边 #1de9b6 + 等宽数字，工时青发光、金额金发光、完成度色块；仅 htm",
-  "publishedAt": "2026-12-31T15:40:13Z"
+  "versionName": "1.1.348",
+  "versionCode": 537,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v537/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v537/worktime-release.apk",
+  "sha256": "b3491c45dafd2d369a67c19023f150a065c14701f1e76382443e175d70af79f7",
+  "notes": "v1.1.348 修复当日跟随设置不同步今天记录快照：改下班 21:00→22:00 后 in 记录 cfg 仍是 21:00 → 早班判定 21:00<21:00 不成立不显示早班、工时/金额/目标仍 13.5h；跟随",
+  "publishedAt": "2026-12-31T16:20:36Z"
 }
