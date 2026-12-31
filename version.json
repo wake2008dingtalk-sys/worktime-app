@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.346",
-  "versionCode": 535,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v535/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v535/worktime-release.apk",
-  "sha256": "413fb8dab04126f502de0f52a922d0eb0edc1e408f09fc6c59f119e9263e8b2f",
-  "notes": "v1.1.346 超管确认弹窗改「终端确认」（预览方案 D）：8 处 window.confirm 原生白框换成 WT-SUPER // CONFIRM 自定义弹窗（风险等级 + › 标题 + effect 说明 + 高",
-  "publishedAt": "2026-12-31T14:43:42Z"
+  "versionName": "1.1.347",
+  "versionCode": 536,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v536/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v536/worktime-release.apk",
+  "sha256": "5677bc7344b45a6bacf7063b7e3b60816819d6d61c422f93b907c036ea3d9e94",
+  "notes": "v1.1.347 超管形态数据记录表改 HUD 读数风（预览方案 D）：今日打卡记录卡与月度统计表不再白底——黑底 #05070c + 青描边 #1de9b6 + 等宽数字，工时青发光、金额金发光、完成度色块；仅 htm",
+  "publishedAt": "2026-12-31T15:40:13Z"
 }
