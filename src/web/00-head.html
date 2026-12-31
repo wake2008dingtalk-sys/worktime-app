@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html data-theme="light" lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>WorkTime · 定位签到</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b1220">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script>
+/* v1.1.290：启动入场只在设备首次进入主页时完整播放一次；之后直接进主页（首帧前隐藏，避免快闪）。 */
+(function () {
+  try {
+    var done = localStorage.getItem("splash_once_done") || "";
+    if (done !== "1") {
+      var legacy = localStorage.getItem("splash_full_at") || "";
+      if (legacy) {
+        done = "1";
+        try { localStorage.setItem("splash_once_done", "1"); } catch (e2) { /* 首帧脚本：存储不可用时不写标记，按首次处理 */ }
+      }
+    }
+    if (done === "1") document.documentElement.classList.add("wt-splash-skip");
+  } catch (e) {}
+})();
+</script>
+<link rel="apple-touch-icon" href="icon-192.png">
+<!-- v110: CloudBase Web SDK（APK 端匿名登录调云函数） -->
+<script src="cloudbase-sdk.min.js"></script>

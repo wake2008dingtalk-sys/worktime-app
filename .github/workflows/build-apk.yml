@@ -16,6 +16,10 @@ jobs:
         with:
           fetch-depth: 30
 
+      # v1.1.350：源码拆分 P1——index.html 由 src/web/ 36 段经 scripts/build_index.py 拼接生成；构建前校验没人直接改生成物
+      - name: Verify index.html matches src/web fragments (build_index --check)
+        run: python3 scripts/build_index.py --check
+
       # v1.1.210：版本号闸门——要发的版本必须严格大于线上，否则拒绝构建
       - name: Version gate
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'

@@ -1,7 +1,7 @@
 # WorkTime · 个人工时打卡
 
 <!-- AUTO:VERSION -->
-> **当前版本 v1.1.349**（versionCode 538）· 构建于 2027-01-01
+> **当前版本 v1.1.350**（versionCode 539）· 构建于 2027-01-01
 <!-- /AUTO:VERSION -->
 
 
@@ -15,8 +15,8 @@
 
 | 项目 | 版本 | 说明 |
 |---|---|---|
-| APK | **v1.1.349** | versionCode 538 · 修复早退修正改当天账面下班后不同步记录快照（工时未重算） |
-| Service Worker | `worktime-v334` | 改动页面后必须同步 +1，否则老缓存不更新 |
+| APK | **v1.1.350** | versionCode 539 · 源码拆分 P1：index.html → src/web/ 36 片段 + scripts/build_index.py + 分区标记注释（逻辑零变化） |
+| Service Worker | `worktime-v335` | 改动页面后必须同步 +1，否则老缓存不更新 |
 | 小程序 | **1.1.85** | 早班整点判定与 APK 1.1.335 同口径（cloud.earlyOutOf：整点<账面下班才算早班） |
 | 云函数 | `sync` / `updateSettings` / `updateRecord` / `clearRecords` | 见 `云函数补丁-可选/` |
 

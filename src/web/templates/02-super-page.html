@@ -1,0 +1,164 @@
+<template id="wt-super-tpl">
+<div id="wt-super-page" style="display:none;position:fixed;inset:0;z-index:950;background:var(--bg);flex-direction:column;overflow:hidden">
+  <div class="wt-sp-header">
+    <button id="wt-super-back" type="button" class="wt-sp-back">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      <span>返回</span>
+    </button>
+    <div class="wt-sp-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+      超级管理员
+    </div>
+    <div class="wt-sp-hrr" aria-hidden="true"></div>
+  </div>
+  <div class="wt-sp-scroll" id="wt-super-scroll">
+    <div id="wt-super-auth">
+      <div class="wt-sp-login-top">
+        <div class="wt-sp-login-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 018 0v3"/><circle cx="12" cy="15.5" r="1.3" fill="currentColor" stroke="none"/></svg></div>
+        <div><h2>选择验证方式</h2><p>通过后 180 天内可管理设备与安全设置</p></div>
+      </div>
+      <div class="wt-sp-card">
+        <div class="wt-sp-cardtitle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="3"/><path d="M4 7l8 6 8-6"/></svg>
+          邮箱验证 <span class="wt-sp-pill">推荐</span>
+        </div>
+        <div class="wt-sp-carddesc">需同时验证：<b>完整的开发者个人邮箱</b>、<b>6 位数字验证码</b>与<b>专用混合密码</b>。</div>
+        <label class="wt-sp-field"><span>开发者邮箱</span><input id="wt-super-email" type="text" inputmode="email" autocomplete="off" placeholder="请输入完整邮箱地址"></label>
+        <label class="wt-sp-field"><span>混合密码</span><input id="wt-super-pass" type="password" autocomplete="off" placeholder="专用混合密码（大小写/数字/符号）"></label>
+        <label class="wt-sp-field" style="margin-bottom:0"><span>验证码 <em class="wt-sp-label-note">（5 分钟内有效）</em></span>
+          <span class="wt-sp-inline"><input id="wt-super-code" type="text" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="6 位数字"><button class="fbtn wt-sp-send" id="wt-super-send" type="button">获取验证码</button></span>
+        </label>
+        <button class="fbtn primary wt-sp-btn wt-sp-block" id="wt-super-verify" type="button" style="margin-top:12px">获取超级管理员权限</button>
+        <div id="wt-super-msg" class="wt-sp-msg"></div>
+      </div>
+      <div class="wt-sp-or">或</div>
+      <div class="wt-sp-card wt-sp-wxcard">
+        <div class="wt-sp-wxrow">
+          <div class="wt-sp-wxbadge"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.3 4.2C5.3 4.2 2 6.9 2 10.2c0 1.9 1 3.6 2.6 4.7l-.6 2.1 2.3-1.2c.9.2 1.9.4 3 .4.2 0 .4 0 .6-.1-.1-.4-.2-.8-.2-1.3 0-3.2 3-5.7 6.7-5.7h.5c-.8-2.9-3.8-4.9-7.6-4.9zm-2.4 3.3a.9.9 0 110-1.8.9.9 0 010 1.8zm4.8 0a.9.9 0 110-1.8.9.9 0 010 1.8zm4.7 2.9c-3 0-5.5 2-5.5 4.5s2.8 4.5 5.5 4.5c.8 0 1.6-.2 2.3-.4l1.9 1-.5-1.7c1.1-.8 1.8-2.1 1.8-3.4 0-2.5-2.5-4.5-5.5-4.5zm-1.9 3.1a.8.8 0 110-1.6.8.8 0 010 1.6zm3.9 0a.8.8 0 110-1.6.8.8 0 010 1.6z"/></svg></div>
+          <div class="wt-sp-wxtxt"><b>微信授权登录</b><span>在已绑定的小程序里点「同意授权」，App 自动返回</span></div>
+        </div>
+        <button class="fbtn wt-sp-btn wt-sp-block wt-sp-wxbtn" id="wt-wx-login" type="button">微信授权（在小程序中确认）</button>
+        <div id="wt-wx-login-msg" class="wt-sp-msg"></div>
+      </div>
+      <div class="wt-sp-foot">会话 180 天内有效 · 退出后需重新验证</div>
+    </div>
+    <div id="wt-super-mgr" style="display:none">
+      <nav class="wt-sp-tabs" role="tablist" aria-label="超级管理员功能">
+        <button class="wt-sp-tab on" type="button" role="tab" data-tab="devices">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg>设备
+        </button>
+        <button class="wt-sp-tab" type="button" role="tab" data-tab="wechat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 17.5l-2 1.5.6-3A6.2 6.2 0 012 10.5C2 7 5.4 4 9.5 4s6.5 2.4 7.3 5.6"/><path d="M22 14.5c0-2.9-2.7-5.3-6-5.3s-6 2.4-6 5.3 2.7 5.3 6 5.3c.8 0 1.6-.1 2.3-.3l2.2 1.1-.5-2c1.2-1 2-2.4 2-4.1z"/></svg>微信
+        </button>
+        <button class="wt-sp-tab" type="button" role="tab" data-tab="security">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="3"/><path d="M8 10.5V7.5a4 4 0 018 0v3"/></svg>安全
+        </button>
+        <button class="wt-sp-tab" type="button" role="tab" data-tab="more">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg>更多
+        </button>
+      </nav>
+
+      <div class="wt-sp-panel on" data-panel="devices">
+        <div class="wt-sp-card">
+          <div class="wt-sp-cardh">
+            <h3>已授权设备 <span id="wt-super-count" class="wt-sp-count"></span></h3>
+            <button class="fbtn wt-sp-mini" id="wt-super-refresh" type="button">刷新</button>
+          </div>
+          <div id="wt-super-livebar" class="wt-sp-livebar" aria-live="polite"></div>
+          <div id="wt-super-devices" class="wt-sp-list">加载中…</div>
+          <div id="wt-super-mgr-msg" class="wt-sp-msg"></div>
+          <div class="wt-sp-grid2 wt-sp-actions">
+            <button class="fbtn wt-sp-act" id="wt-super-testmail" type="button">发送测试邮件</button>
+            <button class="fbtn wt-sp-act" id="wt-super-cleanup" type="button">清理 90 天未活动</button>
+            <button class="fbtn wt-sp-act wt-sp-quiet" id="wt-super-logout" type="button" style="grid-column:1/-1">退出超级管理员</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="wt-sp-panel" data-panel="wechat">
+        <div class="wt-sp-card">
+          <div class="wt-sp-cardh"><h3>管理员微信（微信授权）</h3></div>
+          <div id="wt-wx-status" class="wt-sp-wxstatus">加载中…</div>
+          <div class="wt-sp-grid2">
+            <button class="fbtn primary wt-sp-act" id="wt-wx-bind" type="button">生成微信绑定码</button>
+            <button class="fbtn wt-sp-act" id="wt-wx-unbind" type="button">解除微信绑定</button>
+          </div>
+          <div id="wt-wx-code" class="wt-sp-code"></div>
+          <div id="wt-wx-msg" class="wt-sp-msg"></div>
+        </div>
+        <div class="wt-sp-secn">微信绑定记录 <span id="wt-super-bindcount" class="wt-sp-count"></span></div>
+        <div class="wt-sp-card wt-sp-bindcard">
+          <div id="wt-super-bindings" class="wt-sp-list">加载中…</div>
+        </div>
+      </div>
+
+      <div class="wt-sp-panel" data-panel="security">
+        <div class="wt-sp-card wt-sp-acc-card">
+          <div class="wt-sp-acc" data-acc="pw">
+            <button class="wt-sp-acchead" type="button" id="wt-acc-pw-toggle" aria-expanded="false" aria-controls="wt-acc-pw-body">
+              <span class="wt-sp-accico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="3"/><path d="M8 10.5V7.5a4 4 0 018 0v3"/></svg></span>
+              <span class="wt-sp-accmeta"><span class="wt-sp-acctitle">修改专用混合密码</span><span class="wt-sp-accdesc">开发者邮箱 + 旧混合密码 + 验证码</span></span>
+              <svg class="wt-sp-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="wt-sp-accbody" id="wt-acc-pw-body" style="display:none">
+              <div class="hint set-note">需同时校验开发者邮箱、旧混合密码和发到该邮箱的验证码。修改成功后全部超级管理员会话失效，需用新密码重新验证。</div>
+              <label class="wt-sp-field"><span>开发者邮箱</span><input id="wt-pw-email" type="text" inputmode="email" autocomplete="off" placeholder="请输入完整邮箱地址"></label>
+              <label class="wt-sp-field"><span>旧混合密码</span><input id="wt-pw-old" type="password" autocomplete="off" placeholder="当前专用混合密码"></label>
+              <label class="wt-sp-field"><span>新混合密码</span><input id="wt-pw-new" type="password" autocomplete="off" placeholder="至少 8 位，需含字母和数字"></label>
+              <label class="wt-sp-field"><span>邮箱验证码</span>
+                <span class="wt-sp-inline"><input id="wt-pw-code" type="text" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="6 位数字"><button class="fbtn wt-sp-send" id="wt-pw-send" type="button">获取改密验证码</button></span>
+              </label>
+              <button class="fbtn primary wt-sp-btn wt-sp-block" id="wt-pw-save" type="button">修改专用混合密码</button>
+              <div id="wt-pw-msg" class="wt-sp-msg"></div>
+            </div>
+          </div>
+          <div class="wt-sp-acc" data-acc="email">
+            <button class="wt-sp-acchead" type="button" id="wt-acc-em-toggle" aria-expanded="false" aria-controls="wt-acc-em-body">
+              <span class="wt-sp-accico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="3"/><path d="M4 7l8 6 8-6"/></svg></span>
+              <span class="wt-sp-accmeta"><span class="wt-sp-acctitle">修改管理员邮箱</span><span class="wt-sp-accdesc">验证码改发新邮箱 · 全部会话失效</span></span>
+              <svg class="wt-sp-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="wt-sp-accbody" id="wt-acc-em-body" style="display:none">
+              <div class="hint set-note">需同时校验当前开发者邮箱、混合密码和发到当前邮箱的 6 位验证码；成功后管理员验证码改发新邮箱，全部超级管理员会话失效，需用新邮箱重新验证。</div>
+              <label class="wt-sp-field"><span>当前邮箱</span><input id="wt-em-email" type="text" inputmode="email" autocomplete="off" placeholder="当前完整邮箱地址"></label>
+              <label class="wt-sp-field"><span>混合密码</span><input id="wt-em-pass" type="password" autocomplete="off" placeholder="专用混合密码"></label>
+              <label class="wt-sp-field"><span>新管理员邮箱</span><input id="wt-em-new" type="text" inputmode="email" autocomplete="off" placeholder="新的完整邮箱地址"></label>
+              <label class="wt-sp-field"><span>验证码</span>
+                <span class="wt-sp-inline"><input id="wt-em-code" type="text" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="6 位数字"><button class="fbtn wt-sp-send" id="wt-em-send" type="button">获取验证码</button></span>
+              </label>
+              <button class="fbtn primary wt-sp-btn wt-sp-block" id="wt-em-save" type="button">修改管理员邮箱</button>
+              <div id="wt-em-msg" class="wt-sp-msg"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="wt-sp-panel" data-panel="more">
+        <div class="wt-sp-card wt-sp-danger">
+          <div class="wt-sp-cardh"><h3>危险操作（需邮箱确认码）</h3></div>
+          <div class="hint set-note">以下操作必须重新校验开发者邮箱、混合密码，并输入发到管理员邮箱的 6 位确认码；每次确认码只对所选操作有效（5 分钟）。清空其他设备授权会保留本机；清空云端同步数据会删除所有用户的 records / settings / syncLog（保留微信绑定），清空前自动备份到 adminCloudBackups。</div>
+          <label class="wt-sp-field"><span>开发者邮箱</span><input id="wt-danger-email" type="text" inputmode="email" autocomplete="off" placeholder="完整邮箱地址"></label>
+          <label class="wt-sp-field"><span>混合密码</span><input id="wt-danger-pass" type="password" autocomplete="off" placeholder="专用混合密码"></label>
+          <label class="wt-sp-field"><span>操作</span><select id="wt-danger-op"><option value="clear_devices">清空其他设备授权（保留本机）</option><option value="clear_cloud">清空云端同步数据（保留绑定）</option></select></label>
+          <label class="wt-sp-field"><span>确认码</span>
+            <span class="wt-sp-inline"><input id="wt-danger-code" type="text" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="6 位数字"><button class="fbtn wt-sp-send" id="wt-danger-send" type="button">获取确认码</button></span>
+          </label>
+          <button class="fbtn wt-sp-btn wt-sp-block wt-sp-dangerbtn" id="wt-danger-run" type="button">执行所选高危操作</button>
+          <div id="wt-danger-msg" class="wt-sp-msg"></div>
+        </div>
+        <div class="wt-sp-foot">超级管理员会话 180 天内有效 · 退出后需重新验证</div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- v1.1.346：超管确认弹窗（终端确认 · 预览方案 D）——取代超管页 8 处 window.confirm 原生白框 -->
+<div id="wt-cf-mask" class="wt-cf-mask" role="dialog" aria-modal="true" aria-label="操作确认">
+  <div class="wt-cf-card">
+    <div class="wt-cf-hd"><span>WT-SUPER // CONFIRM</span><span id="wt-cf-risk">风险: 高</span></div>
+    <div class="wt-cf-bd" id="wt-cf-lines"></div>
+    <div class="wt-cf-acts">
+      <button type="button" id="wt-cf-cancel">取消</button>
+      <button type="button" id="wt-cf-ok" class="ok">确认</button>
+    </div>
+  </div>
+</div>
+</template>

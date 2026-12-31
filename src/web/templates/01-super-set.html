@@ -1,0 +1,39 @@
+<!-- v1.1.317：双形态——普通形态不渲染任何超管节点（不是隐藏，是根本不生成）；下面两个 <template> 只在超管形态由脚本注入 -->
+<template id="wt-super-set-tpl">
+<div id="wt-super-settings">
+  <div class="set-sec"><span>管理员</span><span class="wt-super-en">CONTROL PANEL</span></div>
+  <div class="set-row wt-super-hl" id="wt-super-devrow" style="justify-content:space-between">
+    <label>设备管理</label>
+    <div style="display:flex;align-items:center;gap:10px">
+      <span id="wt-super-status" style="font-size:11px;color:var(--faint)">已开启</span>
+      <button class="fbtn primary" id="wt-super-open" type="button">进入 ›</button>
+    </div>
+  </div>
+  <div class="set-row" style="justify-content:space-between">
+    <label>安全设置</label>
+    <button class="fbtn" id="wt-super-sec-open" type="button">改密 / 改邮箱 ›</button>
+  </div>
+  <div class="set-row" style="justify-content:space-between">
+    <label>超管主题</label>
+    <button class="wt-skin-pick" id="wt-super-skin" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="超管主题">
+      <i class="wt-skin-dot" id="wt-super-skin-dot" data-skin="violet"></i>
+      <span id="wt-super-skin-name" style="color:var(--txt)">紫曜控制台</span>
+      <span class="wt-skin-caret">▾</span>
+    </button>
+  </div>
+  <div class="set-row" style="justify-content:space-between">
+    <label>管理模式工具条</label>
+    <div style="display:flex;align-items:center;gap:8px">
+      <span id="wt-super-toolbar-state" style="font-size:11px;color:var(--faint)">常驻显示</span>
+      <input type="checkbox" id="wt-super-toolbar-chk" checked style="width:18px;height:18px;accent-color:var(--acc)">
+    </div>
+  </div>
+  <div id="wt-skin-sheet" class="wt-skin-mask" hidden>
+    <div class="wt-skin-panel" role="listbox" aria-label="超管主题">
+      <div class="wt-skin-head"><b>超管主题</b><span class="wt-super-en">SUPER THEME</span></div>
+      <div id="wt-skin-list" class="wt-skin-list"></div>
+      <button class="wt-skin-cancel" id="wt-skin-close" type="button">取消</button>
+    </div>
+  </div>
+</div>
+</template>

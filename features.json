@@ -1816,5 +1816,19 @@
     "platforms": [
       "android"
     ]
+  },
+  {
+    "id": "F125",
+    "group": "系统",
+    "name": "源码拆分 P1：index.html → src/web/ 36 片段 + build_index.py + 分区标记",
+    "entry": "开发侧：worktime-app/src/web/（36 个源片段）+ worktime-app/scripts/build_index.py（拼接器）→ worktime-app/index.html（生成物，带 [NN/36] 分区标题注释）",
+    "impl": "P1 纯搬家：原 index.html 17196 行按连续区间切成 36 段（8 结构/样式/模板 + 28 脚本），字节级等价（--banner=off 拼接 sha256 与拆分前一致 ae1b5d8f…）；build_index.py 按 MANIFEST 行序拼接并给每段首行写分区注释（CSS/JS /* ===== [NN/36] path · 描述 ===== */、HTML <!-- ===== … -->）；--check 与磁盘 index.html 比对（CI 防手改生成物）；APP_VERSION 等源改动在 src/web/js/14-shift-holiday.js 改后再 build",
+    "storage": "",
+    "sync": false,
+    "since": "1.1.350",
+    "desc": "v1.1.350：index.html 拆为 src/web/ 36 个源片段（P1 纯搬家字节等价），由 scripts/build_index.py 拼回；生成的 index.html 每段带 [NN/36] 分区标题注释（APK 包内文件也有分区标记）；CI 加 --check 校验。逻辑、功能、行为零变化。",
+    "platforms": [
+      "android"
+    ]
   }
 ]

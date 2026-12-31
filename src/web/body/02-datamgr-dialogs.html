@@ -1,0 +1,581 @@
+<!-- ================= v1.1.15：总数据管理（全屏子页面） ================= -->
+<div id="data-mgr" style="display:none;position:fixed;inset:0;z-index:900;background:rgba(7,13,21,.55);backdrop-filter:blur(2px);flex-direction:column;overflow:hidden">
+  <div style="display:flex;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--panel);flex-shrink:0;gap:8px">
+    <button id="dm-back" style="background:none;border:none;color:var(--txt);font-size:20px;padding:4px 6px;cursor:pointer;display:flex;align-items:center;gap:4px">
+      <span>←</span><span style="font-size:15px">返回</span>
+    </button>
+    <span style="font-weight:600;font-size:16px">总数据管理</span>
+    <button class="fbtn" id="dm-undo" style="margin-left:auto;font-size:11px;padding:5px 9px">↶ 撤销</button>
+  </div>
+
+  <div id="dm-scroll" style="flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:14px 14px 60px;overscroll-behavior-y:contain">
+
+    <!-- 1. 总览 -->
+    <div class="card" style="margin-bottom:10px">
+      <h3><span class="dot"></span>数据总览</h3>
+      <div id="dm-overview" style="font-size:12.5px;line-height:2;color:var(--dim)">统计中…</div>
+    </div>
+
+    <!-- 2. 筛选 -->
+    <div class="card" style="margin-bottom:10px">
+      <h3><span class="dot"></span>筛选范围</h3>
+      <div class="set-row" style="margin-bottom:8px">
+        <label style="min-width:52px">起</label>
+        <input id="dm-from" type="date" style="flex:1;min-width:0">
+        <label style="min-width:auto">止</label>
+        <input id="dm-to" type="date" style="flex:1;min-width:0">
+      </div>
+      <div class="set-row" style="margin-bottom:8px">
+        <label style="min-width:52px">类型</label>
+        <select id="dm-type" style="flex:1;min-width:0;background:var(--bg2);color:var(--txt);border:1px solid var(--line2);border-radius:8px;padding:6px">
+          <option value="all">全部</option><option value="in">仅上班</option><option value="out">仅下班</option>
+        </select>
+        <label style="min-width:auto">状态</label>
+        <select id="dm-state" style="flex:1;min-width:0;background:var(--bg2);color:var(--txt);border:1px solid var(--line2);border-radius:8px;padding:6px">
+          <option value="active">有效</option><option value="deleted">已删除</option><option value="all">全部</option>
+        </select>
+      </div>
+      <div class="set-row" style="margin-bottom:4px;flex-wrap:wrap;gap:8px">
+        <label style="min-width:52px">命中</label>
+        <span id="dm-hit" style="color:var(--acc);font-weight:600;font-size:13px">0 条</span>
+        <span id="dm-sel-count" style="color:var(--faint);font-size:12px">已选 0 条</span>
+        <button class="fbtn" id="dm-quick-7" style="font-size:11px;padding:4px 8px">近7天</button>
+        <button class="fbtn" id="dm-quick-30" style="font-size:11px;padding:4px 8px">近30天</button>
+        <button class="fbtn" id="dm-quick-month" style="font-size:11px;padding:4px 8px">本月</button>
+        <button class="fbtn" id="dm-quick-all" style="font-size:11px;padding:4px 8px">全部</button>
+      </div>
+      <div class="set-row two" style="margin-bottom:2px;gap:8px">
+        <button class="fbtn" id="dm-sel-all">全选命中</button>
+        <button class="fbtn" id="dm-sel-none">清空选择</button>
+        <span class="set-note">不勾选时，操作作用于「筛选命中的全部」</span>
+      </div>
+    </div>
+
+    <!-- 3. 记录清单 -->
+    <div class="card" style="margin-bottom:10px">
+      <h3><span class="dot"></span>记录清单
+        <span id="dm-list-note" style="float:right;color:var(--faint);font-size:11px;font-weight:400"></span>
+      </h3>
+      <div id="dm-list" style="max-height:44vh;overflow-y:auto;overflow-x:hidden;font-size:12px;margin-top:6px"></div>
+    </div>
+
+    <!-- 4. 批量修改 -->
+    <div class="card" style="margin-bottom:10px">
+      <h3><span class="dot"></span>批量修改</h3>
+      <div class="set-row" style="margin-bottom:8px;flex-wrap:wrap;gap:6px">
+        <label style="min-width:64px">时间平移</label>
+        <input id="dm-shift-min" type="tel" placeholder="±分钟" style="width:78px">
+        <button class="fbtn primary" id="dm-shift-apply">应用平移</button>
+      </div>
+      <div class="set-row" style="margin-bottom:8px;flex-wrap:wrap;gap:6px">
+        <label style="min-width:64px">统一时刻</label>
+        <input id="dm-set-time" type="time">
+        <button class="fbtn primary" id="dm-set-time-apply">设为该时刻</button>
+      </div>
+      <div class="set-row" style="margin-bottom:8px;flex-wrap:wrap;gap:6px">
+        <label style="min-width:64px">改到某天</label>
+        <input id="dm-move-date" type="date">
+        <button class="fbtn primary" id="dm-move-apply">整体改期</button>
+      </div>
+      <div class="set-row" style="margin-bottom:6px;flex-wrap:wrap;gap:8px">
+        <label style="min-width:64px">改类型</label>
+        <button class="fbtn" id="dm-as-in">设为上班</button>
+        <button class="fbtn" id="dm-as-out">设为下班</button>
+      </div>
+      <div class="set-row" style="margin-bottom:6px;flex-wrap:wrap;gap:8px">
+        <label style="min-width:64px">删除/恢复</label>
+        <button class="fbtn" id="dm-del" style="color:var(--bad)">🗑 删除所选</button>
+        <button class="fbtn" id="dm-restore">♻ 恢复所选</button>
+      </div>
+      <div class="hint set-note">
+        只改「你选中的记录」，不会因为改数据而改动设置，也不会连带改动未选中的日期。
+        每次操作前自动存一份快照，点右上角「撤销」可整体回滚上一步。
+      </div>
+    </div>
+
+    <!-- 5. 批量补录 -->
+    <div class="card" style="margin-bottom:10px">
+      <h3><span class="dot"></span>批量补录</h3>
+      <div class="set-row" style="margin-bottom:8px;flex-wrap:wrap;gap:6px">
+        <label style="min-width:64px">日期区间</label>
+        <input id="dm-add-from" type="date" style="flex:1;min-width:0">
+        <span style="color:var(--faint)">~</span>
+        <input id="dm-add-to" type="date" style="flex:1;min-width:0">
+      </div>
+      <div class="set-row" style="margin-bottom:8px;flex-wrap:wrap;gap:6px">
+        <label style="min-width:64px">上班/下班</label>
+        <input id="dm-add-in" type="time" value="09:00">
+        <input id="dm-add-out" type="time" value="18:00">
+      </div>
+      <!-- v1.1.236：规则项收进可折叠的「高级规则」，默认收起，标题显示启用摘要 -->
+      <div class="bf-adv" style="margin-bottom:8px">
+        <button type="button" id="dm-add-adv-toggle" class="bf-adv-head">
+          <span>高级规则</span>
+          <span id="dm-add-adv-sum" class="bf-adv-sum">默认：跳过休息日 · 跳过已有记录 · 跳过假期 · 不含未来</span>
+          <span id="dm-add-adv-chev" class="bf-adv-chev">›</span>
+        </button>
+        <div id="dm-add-adv" class="bf-adv-body" style="display:none">
+          <div class="set-row" style="margin-bottom:8px;flex-wrap:wrap;gap:10px">
+            <label class="bf-chk"><input type="checkbox" id="dm-add-skipoff" checked> 跳过休息日</label>
+            <label class="bf-chk"><input type="checkbox" id="dm-add-skiphas" checked> 跳过已有记录</label>
+            <label class="bf-chk"><input type="checkbox" id="dm-add-skiphol" checked> 跳过假期</label>
+            <label class="bf-chk"><input type="checkbox" id="dm-add-skipfuture" checked> 不含未来日期</label>
+          </div>
+          <!-- v1.1.239：三种时间来源；第三种与设置完全独立，只作用于本次补录 -->
+          <div class="bf-mode">
+            <label class="bf-radio"><input type="radio" name="dm-src" value="fixed" checked> 固定时间</label>
+            <label class="bf-radio"><input type="radio" name="dm-src" value="rule"> 用设置里的规则</label>
+            <label class="bf-radio"><input type="radio" name="dm-src" value="custom"> 自定义规则</label>
+          </div>
+          <div id="dm-custom" style="display:none;margin-bottom:8px">
+            <div class="bf-cust-grid">
+              <div class="bf-cust-row">
+                <span class="bf-cust-day">周一</span>
+                <label class="bf-cust-use"><input type="checkbox" id="bf-c1-use"> 单独</label>
+                <input type="time" id="bf-c1-in" value="09:00" disabled>
+                <input type="time" id="bf-c1-out" value="18:00" disabled>
+                <label class="bf-cust-off"><input type="checkbox" id="bf-c1-off"> 休</label>
+              </div>
+              <div class="bf-cust-row">
+                <span class="bf-cust-day">周二</span>
+                <label class="bf-cust-use"><input type="checkbox" id="bf-c2-use"> 单独</label>
+                <input type="time" id="bf-c2-in" value="09:00" disabled>
+                <input type="time" id="bf-c2-out" value="18:00" disabled>
+                <label class="bf-cust-off"><input type="checkbox" id="bf-c2-off"> 休</label>
+              </div>
+              <div class="bf-cust-row">
+                <span class="bf-cust-day">周三</span>
+                <label class="bf-cust-use"><input type="checkbox" id="bf-c3-use"> 单独</label>
+                <input type="time" id="bf-c3-in" value="09:00" disabled>
+                <input type="time" id="bf-c3-out" value="18:00" disabled>
+                <label class="bf-cust-off"><input type="checkbox" id="bf-c3-off"> 休</label>
+              </div>
+              <div class="bf-cust-row">
+                <span class="bf-cust-day">周四</span>
+                <label class="bf-cust-use"><input type="checkbox" id="bf-c4-use"> 单独</label>
+                <input type="time" id="bf-c4-in" value="09:00" disabled>
+                <input type="time" id="bf-c4-out" value="18:00" disabled>
+                <label class="bf-cust-off"><input type="checkbox" id="bf-c4-off"> 休</label>
+              </div>
+              <div class="bf-cust-row">
+                <span class="bf-cust-day">周五</span>
+                <label class="bf-cust-use"><input type="checkbox" id="bf-c5-use"> 单独</label>
+                <input type="time" id="bf-c5-in" value="09:00" disabled>
+                <input type="time" id="bf-c5-out" value="18:00" disabled>
+                <label class="bf-cust-off"><input type="checkbox" id="bf-c5-off"> 休</label>
+              </div>
+              <div class="bf-cust-row">
+                <span class="bf-cust-day">周六</span>
+                <label class="bf-cust-use"><input type="checkbox" id="bf-c6-use"> 单独</label>
+                <input type="time" id="bf-c6-in" value="09:00" disabled>
+                <input type="time" id="bf-c6-out" value="18:00" disabled>
+                <label class="bf-cust-off"><input type="checkbox" id="bf-c6-off"> 休</label>
+              </div>
+              <div class="bf-cust-row">
+                <span class="bf-cust-day">周日</span>
+                <label class="bf-cust-use"><input type="checkbox" id="bf-c7-use"> 单独</label>
+                <input type="time" id="bf-c7-in" value="09:00" disabled>
+                <input type="time" id="bf-c7-out" value="18:00" disabled>
+                <label class="bf-cust-off"><input type="checkbox" id="bf-c7-off"> 休</label>
+              </div>
+            </div>
+            <div class="bf-special">
+              <div class="bf-special-head">
+                <span>特殊日期班次</span>
+                <button type="button" id="bf-special-add" class="bf-mini-btn">＋ 添加日期</button>
+              </div>
+              <div id="bf-special-list"></div>
+              <div class="hint set-note" style="margin:2px 0 0">这些日期用单独时间补，优先于上面的周几规则。</div>
+            </div>
+            <div class="hint set-note" style="margin:6px 0 0">勾「单独」的周几用自己的时间，没勾的沿用上面的默认上班/下班。只用于本次补录，不写入设置、不影响周期班次。</div>
+          </div>
+          <div class="set-row" style="margin-bottom:8px;flex-wrap:wrap;gap:6px">
+            <label style="min-width:64px">补录类型</label>
+            <select id="dm-add-kind" style="flex:1;min-width:0">
+              <option value="both">上下班都补（一天一对）</option>
+              <option value="in">只补上班</option>
+              <option value="out">只补下班</option>
+            </select>
+          </div>
+          <div class="hint set-note" style="margin:0">
+            重置为默认：跳过休息日、跳过已有记录、跳过假期、不含未来日期、上下班都补。
+          </div>
+        </div>
+      </div>
+      <div class="set-row" style="margin-bottom:4px">
+        <button class="fbtn primary" id="dm-add-apply">＋ 批量补录</button>
+      </div>
+      <div class="hint set-note">
+        补录记录来源记为 admin，与真实打卡区分；坐标只写当前真实定位（没有就留空），
+        不会伪造成工作地坐标。补录前会列出将跳过的天数让你确认。
+      </div>
+    </div>
+
+    <!-- 6. 备份与清理 -->
+    <div class="card">
+      <h3><span class="dot"></span>备份与清理</h3>
+      <div class="set-row" style="margin-bottom:8px;flex-wrap:wrap;gap:8px">
+        <button class="fbtn" id="dm-export">📤 导出备份</button>
+        <button class="fbtn" id="dm-import">📥 导入备份</button>
+        <button class="fbtn" id="dm-csv">📊 导出 CSV</button>
+      </div>
+      <div class="set-row" style="margin-bottom:8px;flex-wrap:wrap;gap:8px">
+        <button class="fbtn" id="dm-purge">🧹 清理已删除墓碑</button>
+        <span id="dm-purge-note" style="color:var(--faint);font-size:11.5px"></span>
+      </div>
+      <div class="set-row" style="margin-bottom:4px;flex-wrap:wrap;gap:8px">
+        <button class="fbtn" id="dm-clear" style="color:var(--bad)">☠ 清空全部记录</button>
+      </div>
+      <div class="hint set-note" id="dm-undo-note">尚未执行过批量操作。</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- 隐私政策与服务条款首次同意弹窗（v1.0.1 商店合规：不默认勾选、可随时在设置中查阅） -->
+<div class="dlg-mask" id="dlg-font">
+  <div class="dlg" style="max-height:88vh;overflow-y:auto;overflow-x:hidden">
+    <h3>字体样式</h3>
+    <div class="hint set-note">安卓 WebView 有独立字体方案，系统主题字体不会作用到这里。可选内置字体族，或上传自己的 .ttf/.otf 字体文件。</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0">
+      <button class="fbtn" id="ff-system">系统默认</button>
+      <button class="fbtn" id="ff-serif">宋体</button>
+      <button class="fbtn" id="ff-mono">等宽</button>
+      <button class="fbtn primary" id="ff-pick">上传字体文件</button>
+      <input id="ff-file" type="file" accept=".ttf,.otf,.ttc,font/*" style="display:none">
+    </div>
+    <div id="ff-preview" style="padding:12px;border:1px solid var(--line2);border-radius:10px;background:var(--bg2);font-size:16px;line-height:1.8;margin:8px 0">
+      13h 2m　¥273.76　今日打卡记录 WorkTime 0123
+    </div>
+    <div id="ff-status" style="color:var(--faint);font-size:12px;margin-bottom:8px">未上传自定义字体</div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:12px">
+      <button class="fbtn" id="ff-cancel">取消</button>
+      <button class="fbtn primary" id="ff-save">保存</button>
+    </div>
+  </div>
+</div>
+
+<div class="dlg-mask" id="dlg-wallpaper">
+  <div class="dlg" style="max-height:88vh;overflow-y:auto;overflow-x:hidden">
+    <h3>背景壁纸</h3>
+    <div class="hint set-note">选一张照片，会自动缩放适配屏幕；照片偏亮时自动加深遮罩，保证文字可读。</div>
+    <div style="display:flex;gap:12px;align-items:center;margin:12px 0">
+      <img id="wp-preview" alt="预览" style="width:96px;height:150px;object-fit:cover;border-radius:10px;border:1px solid var(--line2);background:var(--bg2)">
+      <div style="display:flex;flex-direction:column;gap:8px;flex:1">
+        <input id="wp-file" type="file" accept="image/*" style="display:none">
+        <button class="fbtn primary" id="wp-pick">选择照片</button>
+        <span id="wp-size" style="color:var(--faint);font-size:12px">未选择照片</span>
+      </div>
+    </div>
+    <div class="set-row two">
+      <label>自动调色</label>
+      <button class="fbtn" id="wp-auto" style="font-size:12px;padding:4px 10px">开启</button>
+      <span id="wp-auto-desc" class="set-note" style="color:var(--faint);font-size:12px">按曝光 / 对比 / 饱和度自动校正</span>
+    </div>
+    <div class="set-row">
+      <label>调色强度</label>
+      <input id="wp-tone" type="range" min="0" max="100" step="5" value="60" style="flex:1">
+      <span id="wp-tone-v" style="width:42px;text-align:right">60%</span>
+    </div>
+
+    <div class="set-row">
+      <label>模糊</label>
+      <input id="wp-blur" type="range" min="0" max="12" step="1" value="0" style="flex:1">
+      <span id="wp-blur-v" style="width:42px;text-align:right">0px</span>
+    </div>
+    <div class="set-row">
+      <label>暗度</label>
+      <input id="wp-dim" type="range" min="0" max="70" step="2" value="28" style="flex:1">
+      <span id="wp-dim-v" style="width:42px;text-align:right">28%</span>
+    </div>
+    <div class="set-row two">
+      <label>填充方式</label>
+      <button class="fbtn" id="wp-fit-cover" style="font-size:12px;padding:4px 10px">铺满</button>
+      <button class="fbtn" id="wp-fit-contain" style="font-size:12px;padding:4px 10px">完整</button>
+      <span id="wp-fit-desc" class="set-note" style="font-size:12px">铺满会裁掉边缘</span>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px">
+      <button class="fbtn" id="wp-cancel">取消</button>
+      <button class="fbtn primary" id="wp-save">保存</button>
+    </div>
+  </div>
+</div>
+
+<div class="dlg-mask" id="dlg-privacy">
+  <div class="dlg" style="max-width:430px">
+    <h3>隐私政策与服务条款</h3>
+    <div class="hint" style="text-align:left;line-height:1.85;max-height:52vh;overflow-y:auto;overflow-x:hidden">
+      感谢您使用 <b>WorkTime</b>。在开始使用前，请先阅读并同意以下内容：<br>
+      · <b>《隐私政策》</b>：说明我们会申请哪些权限、数据存在哪里、是否上传。<br>
+      · <b>《用户协议》</b>：说明本工具的使用范围与责任边界。<br><br>
+      <b>核心结论先说：</b>您的打卡记录默认<b>只存在您自己的手机上</b>，我们不收集、不上传、不分享您的任何个人信息；
+      地图、云端同步两项服务由您自主选择是否开启，开启后才会有对应数据交互。<br><br>
+      点击“同意并继续”表示您已完整阅读并同意上述条款；点击“不同意”将退出应用。
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="fbtn" id="privacy-open-policy">📄 阅读隐私政策</button>
+        <button class="fbtn" id="privacy-open-terms">📄 阅读用户协议</button>
+      </div>
+    </div>
+    <div class="dlg-actions">
+      <button class="fbtn" id="privacy-disagree">不同意</button>
+      <button class="fbtn primary" id="privacy-agree">同意并继续</button>
+    </div>
+  </div>
+</div>
+
+<!-- 第三方 SDK 清单弹窗 -->
+<div class="dlg-mask" id="dlg-sdk">
+  <div class="dlg" style="max-width:430px">
+    <h3>第三方服务清单</h3>
+    <div class="hint" style="text-align:left;line-height:1.85;max-height:52vh;overflow-y:auto;overflow-x:hidden">
+      本应用未集成任何广告、统计、埋点类 SDK。仅在您主动使用相关功能时涉及以下第三方服务：<br><br>
+      <b>1. 百度地图开放平台</b>（lbsyun.baidu.com）<br>
+      　用途：地图显示、地点检索、坐标转换、唤起导航。<br>
+      　涉及数据：设备网络信息、您检索的地名关键词、您选点的坐标。<br><br>
+      <b>2. 腾讯云开发 CloudBase</b>（tencentcloud.com）<br>
+      　用途：可选功能「云端同步 / 微信小程序绑定」，用于多端数据同步。<br>
+      　涉及数据：您自主上传的打卡记录与设置项。<br>
+      　说明：不开启则完全不传输任何数据。
+    </div>
+    <div class="dlg-actions">
+      <button class="fbtn primary" id="sdk-close">知道了</button>
+    </div>
+  </div>
+</div>
+
+<!-- v1.1.334：应用内隐私政策 / 用户协议（不再依赖外部浏览器） -->
+<div class="dlg-mask" id="dlg-doc">
+  <div class="dlg" style="max-width:460px">
+    <h3 id="doc-title">隐私政策</h3>
+    <div id="doc-body" class="doc-body"></div>
+    <div class="dlg-actions">
+      <button class="fbtn primary" id="doc-close" type="button">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- 按天设置弹窗 -->
+<div class="dlg-mask" id="dlg-daily">
+  <div class="dlg">
+    <h3>按天设置每班工时目标</h3>
+    <div class="hint set-note">下方列出最近 14 天，可分别设置每天的目标工时（小时）。留空则使用默认值 <span id="dh-default">8</span> 小时。</div>
+    <div class="dh-list" id="dh-list"></div>
+    <div class="dlg-actions">
+      <button class="fbtn" id="dh-cancel">取消</button>
+      <button class="fbtn primary" id="dh-save">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- 按天设置每日午休时长弹窗 -->
+<div class="dlg-mask" id="dlg-break-daily">
+  <div class="dlg">
+    <h3>按天设置每日午休时长</h3>
+    <div class="hint set-note">下方列出最近 14 天，可分别设置每天的午休时长（分钟）。留空则使用默认值 <span id="db-default">30</span> 分钟。</div>
+    <div class="dh-list" id="db-list"></div>
+    <div class="dlg-actions">
+      <button class="fbtn" id="db-cancel">取消</button>
+      <button class="fbtn primary" id="db-save">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- 历史记录编辑弹窗（统用） -->
+<div class="dlg-mask" id="dlg-edit">
+  <div class="dlg">
+    <h3 id="edit-label">修正下班时间</h3>
+    <div class="hint set-note" id="edit-hint">调整该班次的下班打卡时间，系统将自动重新计算当日工时与收入。</div>
+    <div class="set-row" style="margin-top:12px">
+      <label id="edit-time-label">下班时间</label>
+      <input id="edit-time" type="datetime-local" style="flex:1">
+    </div>
+    <div class="set-row" style="margin-top:8px">
+      <label id="edit-start-time-label">上班时间</label>
+      <input id="edit-start-time" type="datetime-local" style="flex:1">
+    </div>
+    <div class="dlg-actions">
+      <button class="fbtn" id="edit-cancel">取消</button>
+      <button class="fbtn primary" id="edit-save">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- 补录打卡弹窗 -->
+<div class="dlg-mask" id="dlg-add-record">
+  <div class="dlg">
+    <h3>补录打卡</h3>
+    <div class="hint set-note">选择补录的打卡类型与时间，系统将新增一条打卡记录。</div>
+    <div class="set-row" style="margin-top:12px">
+      <label>打卡类型</label>
+      <select id="add-type" style="flex:1">
+        <option value="in">上班</option>
+        <option value="out">下班</option>
+      </select>
+    </div>
+    <div class="set-row" style="margin-top:12px">
+      <label>打卡时间</label>
+      <input id="add-time" type="datetime-local" style="flex:1">
+    </div>
+    <div class="dlg-actions">
+      <button class="fbtn" id="add-cancel">取消</button>
+      <button class="fbtn primary" id="add-save">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- 统一班次编辑器（T5.2/T5.4：任意日期，一次改完） -->
+<div class="dlg-mask" id="dlg-shift-editor">
+  <div class="dlg">
+    <h3>班次编辑器</h3>
+    <div class="hint set-note" id="shift-src-hint">选择日期后一次修改：上下班 / 午休 / 计费模式 / 休息日</div>
+    <div class="set-row" style="margin-top:10px"><label>日期</label><input id="se-date" type="date" style="flex:1"></div>
+    <div class="set-row"><label>上班</label><input id="se-start" type="time" value="09:00"></div>
+    <div class="set-row"><label>下班</label><input id="se-end" type="time" value="18:00"></div>
+    <div class="set-row"><label>午休</label><input id="se-break" type="tel" value="30" style="width:70px"><span style="color:var(--faint);font-size:12px">分钟</span></div>
+    <div class="set-row"><label>计费</label>
+      <select id="se-mode" style="flex:1"><option value="shift">按班次</option><option value="actual">按实际时长</option></select>
+    </div>
+    <div class="set-row two"><label>休息日</label>
+      <label style="display:flex;align-items:center;gap:6px;font-size:13px"><input type="checkbox" id="se-off" style="width:16px;height:16px"> 当天休息</label>
+      <span class="set-note">不计目标，仍保留自动签到</span>
+    </div>
+    <div class="dlg-actions">
+      <button class="fbtn" id="se-cancel">取消</button>
+      <button class="fbtn primary" id="se-save">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- 周期班次（按周几） -->
+<div class="dlg-mask" id="dlg-weekday">
+  <div class="dlg">
+    <h3>周期班次（按周几）</h3>
+    <div class="hint set-note">勾选星期左边的框启用该天；勾「休息日」则不计目标、但仍保留自动签到。保存时自动冻结历史。</div>
+    <div class="wd-count" id="wd-count"></div>
+    <div id="weekday-list" style="max-height:48vh;overflow-y:auto;overflow-x:hidden;margin-top:6px;padding-right:2px"></div>
+    <div class="dlg-actions">
+      <button class="fbtn" id="wd-cancel">取消</button>
+      <button class="fbtn primary" id="wd-save">保存</button>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- v1.1.35：工作地点设置（二级页） -->
+<div class="dlg-mask" id="dlg-place">
+  <div class="dlg" style="max-height:88vh;overflow-y:auto;overflow-x:hidden">
+    <h3>工作地点</h3>
+    <div class="hint set-note">搜索或输入名称，确认坐标后点「保存此地点」。围栏与定位模式在上一个页面调整。</div>
+    <div class="set-row">
+      <label></label>
+      <input id="set-place-name" type="text" placeholder="如：公司/工厂/门店名称" style="width:200px">
+      <button class="fbtn primary" id="save-place-name">保存名称</button>
+    </div>
+    <div class="set-row">
+      <label></label>
+      <div class="sug-wrap">
+        <input id="search-place-name" type="text" placeholder="输入公司名自动搜索定位" style="width:200px" autocomplete="off">
+        <div class="sug-list" id="place-sug-list" style="display:none"></div>
+      </div>
+      <button class="fbtn primary" id="btn-search-place">搜索并设置</button>
+    </div>
+    <div class="set-row">
+      <label>工作地点</label>
+      <input id="set-lat" type="text" placeholder="纬度" style="width:100px">
+      <input id="set-lng" type="text" placeholder="经度" style="width:100px">
+    </div>
+    <div class="set-row" style="margin-top:4px;gap:4px">
+      <label style="min-width:auto;color:var(--faint);font-size:12px">微调</label>
+      <button class="fbtn" id="nudge-n" title="向北移10米">↑北</button>
+      <button class="fbtn" id="nudge-s" title="向南移10米">↓南</button>
+      <button class="fbtn" id="nudge-w" title="向西移10米">←西</button>
+      <button class="fbtn" id="nudge-e" title="向东移10米">→东</button>
+    </div>
+    <div class="set-row" style="margin-top:4px">
+      <button class="fbtn primary" id="save-place">保存地点</button>
+      <button class="fbtn" id="place-here">设为当前位置</button>
+      <button class="fbtn" id="map-center-place">📌 把地图中心设为工作地</button>
+    </div>
+    <div class="dlg-actions">
+      <button class="fbtn" id="place-cancel">关闭</button>
+    </div>
+  </div>
+</div>
+<!-- 打卡流水底账（证据层） -->
+<div class="dlg-mask" id="dlg-ledger">
+  <div class="dlg" style="max-height:88vh">
+    <h3>打卡流水（证据层）</h3>
+    <div class="set-row" style="margin:8px 0">
+      <label>月份</label>
+      <input id="ledger-month" type="month" style="flex:1">
+      <button class="fbtn" id="ledger-refresh">刷新</button>
+    </div>
+    <div class="hint set-note" style="margin-bottom:8px">逐条真实记录：真实时刻 · 来源 · 精度 · 距工作点 · 坐标。软删除记录置灰可恢复。</div>
+    <div id="ledger-list" style="max-height:50vh;overflow-y:auto;overflow-x:hidden;font-size:12px"></div>
+    <div class="dlg-actions"><button class="fbtn primary" id="ledger-close">关闭</button></div>
+  </div>
+</div>
+
+<!-- 导入预览 -->
+<!-- v1.1.264 记录操作底部面板：替代行内 ⋯ 开合（不会因事件重发被收起） -->
+<div class="dlg-mask" id="dlg-rec-actions">
+  <div class="dlg" role="dialog" aria-modal="true" aria-label="记录操作">
+    <h3 style="margin:0 0 4px">这条记录怎么处理</h3>
+    <div class="hint set-note" style="margin:0 0 12px">修正只改这一条记录的时刻；删除可撤销（回收站保留墓碑）</div>
+    <div class="rec-act-list">
+      <button class="fbtn primary" id="rec-act-in" type="button">修正上班时间</button>
+      <button class="fbtn primary" id="rec-act-out" type="button">修正下班时间</button>
+      <button class="fbtn" id="rec-act-del" type="button" style="color:var(--bad);border-color:rgba(248,113,113,.45)">删除这条记录</button>
+    </div>
+    <div class="dlg-actions">
+      <button class="fbtn" id="rec-act-cancel" type="button">取消</button>
+    </div>
+  </div>
+</div>
+
+<div class="dlg-mask" id="dlg-import">
+  <div class="dlg">
+    <h3>导入备份</h3>
+    <div class="hint" id="import-summary">—</div>
+    <div id="import-list" style="max-height:38vh;overflow-y:auto;overflow-x:hidden;font-size:12px;margin:8px 0"></div>
+    <div class="dlg-actions">
+      <button class="fbtn" id="import-cancel">取消</button>
+      <button class="fbtn primary" id="import-confirm">合并导入</button>
+    </div>
+  </div>
+</div>
+
+<!-- 通用自绘确认弹层（替代系统 confirm/prompt） -->
+<!-- v1.1.74：应用内更新（检查 → 下载 → 安装，全程不跳出应用） -->
+<div class="dlg-mask" id="dlg-update">
+  <div class="dlg">
+    <h3>发现新版本 <span id="upd-ver" style="color:var(--acc)"></span></h3>
+    <div class="hint" id="upd-note">—</div>
+    <div id="upd-progress" style="display:none;margin:12px 0 4px">
+      <div style="height:8px;background:rgba(255,255,255,.12);border-radius:4px;overflow:hidden">
+        <i id="upd-bar" style="display:block;height:100%;width:0;background:linear-gradient(90deg,#22d3ee,#5eead4);transition:width .25s"></i>
+      </div>
+      <div id="upd-pct" style="font-size:12px;color:var(--faint);margin-top:8px">准备下载…</div>
+    </div>
+    <div class="dlg-actions">
+      <button class="fbtn" id="upd-later">稍后再说</button>
+      <button class="fbtn primary" id="upd-now">立即更新</button>
+    </div>
+  </div>
+</div>
+
+<div class="dlg-mask" id="dlg-confirm">
+  <div class="dlg">
+    <h3 id="confirm-title">确认</h3>
+    <div class="hint" id="confirm-text">—</div>
+    <input id="confirm-input" type="text" style="display:none;width:100%;margin-top:10px;padding:10px;border-radius:10px;border:1px solid var(--line2);background:var(--panel2);color:var(--txt)">
+    <div class="dlg-actions">
+      <button class="fbtn" id="confirm-cancel">取消</button>
+      <button class="fbtn primary" id="confirm-ok">确定</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+

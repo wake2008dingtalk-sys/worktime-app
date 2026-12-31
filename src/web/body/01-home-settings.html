@@ -1,0 +1,401 @@
+</head>
+<body>
+
+<!-- 启动画面 -->
+<div id="app-splash">
+  <div class="spl-grid"></div>
+  <div class="spl-horizon"></div>
+  <div class="spl-stage">
+    <div class="spl-radar"></div>
+    <div class="spl-ticks"></div>
+    <div class="spl-ring r1"></div>
+    <div class="spl-ring r2"></div>
+    <div class="spl-pin"></div>
+    <div class="spl-wave w1"></div>
+    <div class="spl-wave w2"></div>
+    <div class="spl-wave w3"></div>
+    <div class="spl-orbit"></div>
+    <div class="spl-badge"><i class="spl-check"></i></div>
+    <div class="spl-brand">
+      <div class="spl-logo"><i></i></div>
+      <div class="spl-title">WorkTime</div>
+      <div class="spl-sub">定位签到 · 工时统计</div>
+    </div>
+  </div>
+  <div class="spl-scan"></div>
+  <div class="spl-hud tl"></div><div class="spl-hud tr"></div>
+  <div class="spl-hud bl"></div><div class="spl-hud br"></div>
+</div>
+
+<header class="topbar">
+  <div class="brand">
+    <img class="logo" src="icon-192.png" alt="WorkTime">
+    <span>WorkTime</span>
+  </div>
+  <div class="clock" id="clock">--:--</div>
+</header>
+
+<main>
+  <div class="storage-warn hidden" id="storage-warn">⚠ 浏览器限制了本地存储，数据可能无法保存，请使用「导出数据」定期备份</div>
+  <!-- v1.1.119：工作地址条（在地图卡片上方，替代地图内文字标签） -->
+  <div class="work-addr-bar">
+    <svg class="wa-icon" viewBox="0 0 44 40" aria-hidden="true">
+      <defs><linearGradient id="wag" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#FFD75E"/><stop offset=".55" stop-color="#F7B500"/><stop offset="1" stop-color="#E09600"/>
+      </linearGradient></defs>
+      <path d="M22 38 L2.5 4.5 H41.5 Z" fill="url(#wag)" stroke="#6B4200" stroke-width="3" stroke-linejoin="round"/>
+      <text x="22" y="22" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="700" fill="#5A3600">工</text>
+    </svg>
+    <span class="wa-txt" id="work-addr-txt">工作地址 · 未设置</span>
+  </div>
+
+  <!-- 地图 -->
+  <div class="map-wrap card" style="padding:0;margin-bottom:12px">
+    <div id="map"></div>
+
+    <button class="map-fold-btn" id="map-collapse" title="折叠地图" aria-label="折叠地图">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <div class="map-fold-tip set-note" id="map-fold-tip">地图已折叠 · 点右上角展开</div>
+
+    <div class="map-tools">
+      <button class="map-tool-btn" id="btn-layer-toggle" title="图层" aria-label="图层">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 16l9 5 9-5"/></svg>
+      </button>
+      <button class="map-tool-btn" id="btn-layer-traffic" title="交通路况" aria-label="交通路况">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="3" width="8" height="18" rx="3"/><circle cx="12" cy="8" r="1.6"/><circle cx="12" cy="13" r="1.6"/><circle cx="12" cy="18" r="1.6"/></svg>
+      </button>
+      <button class="map-tool-btn" id="map-locate" title="回到工作地点" aria-label="回到工作地点">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+      </button>
+      <div class="layer-menu" id="layer-menu">
+        <button class="map-layer-btn active" id="btn-layer-normal" title="标准地图">标准</button>
+        <button class="map-layer-btn" id="btn-layer-sat" title="卫星地图">卫星</button>
+        <button class="map-layer-btn" id="btn-layer-hybrid" title="混合地图">混合</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 定位状态 + 快捷操作 -->
+  <div class="status-bar">
+    <span class="status-chip" id="loc-chip"><i></i><span id="loc-txt">定位未启动</span></span>
+    <span id="loc-detail" style="color:var(--faint);font-size:12px"></span>
+  </div>
+  <div class="quick-row">
+    <button class="qbtn ghost" id="btn-gps">📡 真实GPS</button>
+    <button class="qbtn primary" id="btn-check">📌 上班签到</button>
+    <button class="qbtn ghost" id="btn-bmap">🗺 百度地图</button>
+  </div>
+
+  <!-- 今日概览 -->
+  <div class="card">
+    <h3><span class="dot"></span>今日概览</h3>
+    <div class="overview">
+      <div class="ov-cell">
+        <div class="k">今日工时</div>
+        <div class="v acc" id="ov-hours">0h</div>
+        <div class="sub" id="ov-hours-sub">--</div>
+      </div>
+      <div class="ov-cell">
+        <div class="k">今日收入</div>
+        <div class="v ok" id="ov-pay">¥0.00</div>
+        <div class="sub" id="ov-pay-sub">--</div>
+      </div>
+      <div class="ov-cell">
+        <div class="k">目标进度</div>
+        <div class="v warn" id="ov-progress">0%</div>
+        <div class="sub" id="ov-target">目标 8h</div>
+  </div>
+</div>
+    <div class="anomaly-box" id="anomaly-box" style="display:none"></div>
+
+<!-- 按天设置每日上班时间弹窗 -->
+
+
+<div class="dlg-mask" id="dlg-start-daily">
+  <div class="dlg">
+    <h3>按天设置每日上班时间</h3>
+    <div class="hint set-note">下方列出最近 14 天，可分别设置每天的上班时间（如 08:30）。留空则使用默认值 <span id="ds-default">09:00</span></div>
+    <div class="dh-list" id="ds-list"></div>
+    <div class="dlg-actions">
+      <button class="fbtn" id="ds-cancel">取消</button>
+      <button class="fbtn primary" id="ds-save">保存</button>
+    </div>
+  </div>
+</div>
+<!-- 按天设置下班时间弹窗 -->
+<div class="dlg-mask" id="dlg-end-daily">
+  <div class="dlg">
+    <h3>按天设置每日下班时间</h3>
+    <div class="hint set-note">下方列出最近 14 天，可分别设置每天的下班时间（如 18:00）。留空则使用默认值 <span id="de-default">18:00</span></div>
+    <div class="dh-list" id="de-list"></div>
+    <div class="dlg-actions">
+      <button class="fbtn" id="de-cancel">取消</button>
+      <button class="fbtn primary" id="de-save">保存</button>
+    </div>
+  </div>
+</div>
+    <div class="pg-wrap">
+      <div class="pg-label"><span>工时进度</span><span id="pg-label-text">0h / 8h</span></div>
+      <div class="pg-bar"><i id="pg-bar" style="width:0%"></i></div>
+    </div>
+  </div>
+
+  <!-- 设置入口 -->
+  <div class="card" style="cursor:pointer" id="settings-entry">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 0">
+      <div style="display:flex;align-items:center;gap:10px">
+        <span style="font-size:18px">⚙️</span>
+        <span style="font-weight:600;font-size:15px">我的设置</span>
+      </div>
+      <span style="color:var(--faint);font-size:20px">›</span>
+    </div>
+  </div>
+
+  <!-- 打卡记录 -->
+  <div class="card">
+    <h3><span class="dot"></span>今日打卡记录
+      <button class="fbtn" id="btn-ledger" style="float:right;padding:4px 10px;font-size:11px;margin-left:6px">📒 流水</button>
+      <button class="fbtn" id="add-record-btn" style="float:right;padding:4px 10px;font-size:11px;background:rgba(52,211,153,0.15);color:var(--ok)">+ 补录打卡</button>
+    </h3>
+    <div class="tbl-wrap">
+      <table class="tbl" id="rec-table">
+        <thead><tr><th>日期</th><th>来源</th><th>上班时间</th><th>下班时间</th><th>工时</th><th>收入</th><th>状态</th><th>操作</th></tr></thead>
+        <tbody id="rec-list"></tbody>
+      </table>
+      <div class="empty" id="rec-empty" style="display:none">
+        <div id="rec-empty-txt">今日暂无打卡记录</div>
+        <button class="empty-act" id="rec-empty-add" type="button">＋ 补录一条</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 工时统计 -->
+  <div class="card">
+    <h3><span class="dot"></span>工时统计</h3>
+    <div class="period-tabs">
+      <button class="active" data-period="7">近7天</button>
+      <button data-period="month">本月</button>
+      <button data-period="60">近60天</button>
+      <button data-period="all">全部</button>
+    </div>
+    <div id="trend-wrap" style="margin-bottom:10px">
+      <canvas id="trend-canvas" height="90" style="width:100%;height:90px;display:block"></canvas>
+    </div>
+    <div id="cal-nav" style="display:flex;align-items:center;gap:10px;margin:0 0 8px">
+      <button id="cal-prev" class="hol-chip" style="padding:4px 9px">‹</button>
+      <span id="cal-label" style="font-size:13px;font-weight:600;min-width:104px;text-align:center">—</span>
+      <button id="cal-next" class="hol-chip" style="padding:4px 9px">›</button>
+      <button id="cal-today" class="hol-chip" style="margin-left:auto;display:none">回到本月</button>
+    </div>
+    <div id="hol-list" class="hol-list"></div>
+    <div id="hol-toolbar" style="display:flex;align-items:center;gap:8px;margin:0 0 10px">
+      <button id="hol-btn" class="hol-chip">☑ 标假期</button>
+      <span id="hol-tip" class="set-note" style="font-size:11px;color:var(--dim);display:none">点日期勾选，再点一次取消</span>
+      <span style="flex:1"></span>
+      <button id="hol-save" class="hol-chip gold" style="display:none">保存</button>
+      <button id="hol-cancel" class="hol-chip" style="display:none">取消</button>
+    </div>
+    <div class="mon-bar" id="mon-bar" style="display:none"></div>
+    <div class="tbl-wrap" id="stats-container">
+      <div id="stats-body"></div>
+      <div class="empty" id="stats-empty" style="display:none">暂无记录</div>
+    </div>
+  </div>
+</main>
+
+<!-- 全屏设置页面（微信式侧滑弹窗） -->
+<div id="settings-page" style="display:none;position:fixed;inset:0;z-index:800;background:rgba(7,13,21,.55);backdrop-filter:blur(2px);flex-direction:column;overflow:hidden">
+  <!-- 标题栏 -->
+  <div style="display:flex;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--panel);flex-shrink:0">
+    <button id="settings-back" style="background:none;border:none;color:var(--txt);font-size:20px;padding:4px 8px;cursor:pointer;display:flex;align-items:center;gap:4px">
+      <span>←</span>
+      <span style="font-size:15px">返回</span>
+    </button>
+    <span style="margin-left:auto;margin-right:auto;font-weight:600;font-size:16px;position:absolute;left:50%;transform:translateX(-50%)">设置</span>
+    <div style="width:60px"></div>
+  </div>
+  
+  <!-- 设置内容区（可滚动） -->
+  <div id="settings-scroll" style="flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:16px 16px 0;overscroll-behavior-y:contain">
+
+    <div class="set-sec">外观</div>
+<div class="set-row two" id="wt-nskin-row">
+      <label>专属主题</label>
+      <button class="wt-skin-pick" id="wt-normal-skin" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="专属主题">
+        <i class="wt-skin-dot" id="wt-normal-skin-dot" data-skin="a"></i>
+        <span id="wt-normal-skin-name">晨雾青柠</span>
+        <span class="wt-skin-caret">▾</span>
+      </button>
+    </div>
+<div class="set-row two">
+      <label>字体样式</label>
+      <button class="fbtn" id="open-font" style="font-size:12px;padding:4px 10px">设置</button>
+      <span id="font-desc" class="set-note" style="font-size:12px">当前：系统默认</span>
+    </div>
+
+<div class="set-row two">
+      <label>背景壁纸</label>
+      <button class="fbtn" id="open-wallpaper" style="font-size:12px;padding:4px 10px">更换</button>
+      <button class="fbtn" id="reset-wallpaper" style="font-size:12px;padding:4px 10px">恢复默认</button>
+      <span id="wallpaper-desc" class="set-note" style="color:var(--faint);font-size:12px">当前：默认城市背景</span>
+    </div>
+
+    <div class="set-sec">薪资与班次</div>
+<div class="set-row">
+      <label>时薪</label>
+      <input id="set-pay" type="tel" value="25" style="width:70px">
+      <span style="color:var(--faint);font-size:12px">元/小时</span>
+      <button class="fbtn primary" id="save-pay">保存</button>
+    </div>
+<div class="set-row two">
+      <label>每班工时</label>
+      <span id="set-hours-display" style="color:var(--acc);font-weight:600;width:70px;display:inline-block">8</span>
+      <div class="hours-note-line"><span id="set-hours-note" class="set-note" style="color:var(--faint);font-size:12px">小时（自动计算）</span><label class="follow-today-lbl" title="勾选后：当日处于工作状态（已签到、未签退）时，修改每日上班/下班/午休/时薪/计费模式会立即应用到今天的班次；未签到或已签退则不改今天"><input type="checkbox" id="set-follow-today" checked> 当日跟随设置变动</label></div>
+    </div>
+<div class="set-row">
+      <label>每日上班时间</label>
+      <input id="set-start" type="time" value="09:00">
+      <button class="fbtn primary" id="save-start">保存</button>
+    </div>
+<div class="set-row">
+      <label>每日下班时间</label>
+      <input id="set-end" type="time" value="18:00">
+      <button class="fbtn primary" id="save-end">保存</button>
+    </div>
+<div class="set-row two">
+      <label>每日午休</label>
+      <input id="set-break" type="tel" value="30" style="width:70px">
+      <span class="set-note" style="color:var(--faint);font-size:12px">分钟（从工时中扣除）</span>
+      <button class="fbtn primary" id="save-break">保存</button>
+    </div>
+<div class="set-row two">
+      <label>计费模式</label>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button class="fbtn" id="bill-shift" style="font-size:12px;padding:4px 10px">按班次</button>
+        <button class="fbtn" id="bill-actual" style="font-size:12px;padding:4px 10px">按实际时长</button>
+      </div>
+      <span id="bill-desc" class="set-note">按班次：工时 = 设置班次 − 午休</span>
+    </div>
+<div class="set-row two">
+      <label>周期班次</label>
+      <button class="fbtn" id="edit-weekday" style="font-size:12px;padding:4px 10px">按周几设置</button>
+      <span id="weekday-desc" class="set-note">周一~周日可设不同班次/休息日</span>
+    </div>
+<div class="set-row two">
+      <label>班次编辑</label>
+      <button class="fbtn" id="open-shift-editor" style="font-size:12px;padding:4px 10px">编辑某天班次</button>
+      <span class="set-note">任意日期，一次改完上/下班/午休/模式/休息日</span>
+    </div>
+    <div id="shift-overrides"></div>
+
+    <div class="set-sec">打卡与定位</div>
+
+    <div class="set-row">
+      <label>工作地点</label>
+      <span id="place-summary" style="color:var(--faint);font-size:12px;flex:1;min-width:0;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">未设置</span>
+      <button class="fbtn" id="btn-place-settings">设置…</button>
+    </div>
+
+
+
+
+
+<div class="set-row two">
+      <label>围栏半径</label>
+      <input id="set-fence" type="tel" value="200" style="width:70px">
+      <span class="set-note" style="flex:0 0 auto;margin-top:0;font-size:12px">米</span>
+      <button class="fbtn primary" id="save-fence">保存</button>
+      <label style="display:flex;align-items:center;gap:6px;margin-left:auto;font-size:12px;color:var(--faint)">
+        <input type="checkbox" id="auto-check-in" checked style="width:16px;height:16px"> 自动签到
+      </label>
+      <span class="set-note">范围 50–2000 米，进入范围自动签到</span>
+    </div>
+<div class="set-row two"><label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="auto-leave-miss" checked style="width:16px;height:16px"> 未到岗自动休假</label><span class="set-note">过了下班时间仍没打卡、班次时间内也没进过工作区围栏 → 当天按休假显示（不计工时/薪资）；当天有打卡、补录或到过围栏即自动恢复普通日。从最早有记录的日期起算，更早的空白日不倒推。</span></div>
+<div class="set-row two">
+      <label>定位模式</label>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button class="fbtn" id="mode-standard" style="font-size:12px;padding:4px 10px">标准</button>
+        <button class="fbtn" id="mode-low" style="font-size:12px;padding:4px 10px">低功耗</button>
+        <span id="mode-desc" class="set-note">标准模式：灵敏围栏，30秒轮询</span>
+        <button class="fbtn" id="demo-sim" style="font-size:11px;padding:3px 8px;margin-left:6px;color:var(--warn)">演示模式</button>
+      </div>
+    </div>
+
+<div class="set-sec">同步与账号</div>
+<div class="set-row" style="flex-direction:column;align-items:stretch;gap:8px">
+      <label>微信同步</label>
+      <div id="cloud-bind-status" style="padding:8px 0">
+        <div class="cloud-status offline">
+          <span class="cloud-dot"></span>
+          <span>未绑定微信</span>
+        </div>
+      </div>
+      <div id="bind-diag" style="font-size:10.5px;opacity:.55;line-height:1.5;margin-top:2px"></div>
+    </div>
+
+    <div class="set-sec">数据</div>
+<div class="set-row" style="margin-top:4px;flex-wrap:wrap;gap:8px">
+      <label>导出 / 导入</label>
+      <button class="fbtn" id="export-data">📤 导出备份</button>
+      <button class="fbtn" id="import-data">📥 导入备份</button>
+      <button class="fbtn" id="export-csv">📊 导出 CSV</button>
+      <button class="fbtn" id="reset-data" style="color:var(--bad)">🗑 清空数据</button>
+      <input type="file" id="import-file" accept=".json,application/json" style="display:none">
+    </div>
+<div class="set-row" style="flex-wrap:wrap;gap:8px;border-top:1px solid var(--line);padding-top:12px">
+      <label>数据管理</label>
+      <button class="fbtn primary" id="open-data-mgr">🗂 总数据管理</button>
+    </div>
+<div class="hint set-note">
+      工作地点请通过上方输入框设置。地图上拖拽红色标记可微调位置。个别日期要改班次，用上方「班次编辑」。数据自动保存在本地，也可导出备份。
+    </div>
+
+    <div class="set-sec">更多</div>
+
+<!-- wt:slot:UPDATE_ROW -->
+<div class="set-row" style="justify-content:space-between">
+      <label>检查更新</label>
+      <div style="display:flex;align-items:center;gap:10px">
+        <span id="update-hint" style="font-size:11px;color:var(--faint)">当前 v—</span>
+        <button class="fbtn" id="btn-check-update">检查</button>
+      </div>
+    </div>
+<!-- /wt:slot:UPDATE_ROW -->
+<div class="set-row" style="margin-top:12px;border-top:1px solid var(--line);padding-top:12px">
+      <label>软件下载</label>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <a href="https://github.com/wake2008dingtalk-sys/KY/releases/latest" class="fbtn primary" style="text-decoration:none" target="_blank">⬇️ 下载最新版 APK</a>
+        <a href="https://github.com/wake2008dingtalk-sys/KY/releases" class="fbtn" style="text-decoration:none" target="_blank">📋 查看所有版本</a>
+      </div>
+    </div>
+<div class="set-row" style="margin-top:12px;border-top:1px solid var(--line);padding-top:12px">
+      <label>关于与合规</label>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <button class="fbtn" id="btn-privacy">📄 隐私政策</button>
+        <button class="fbtn" id="btn-terms">📄 用户协议</button>
+        <span id="app-ver-label" style="color:var(--faint);font-size:12px">版本 1.1.10</span>
+      </div>
+    </div>
+<div class="set-row">
+      <label>第三方服务</label>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <button class="fbtn" id="btn-sdk-list">🔌 查看第三方 SDK 清单</button>
+      </div>
+    </div>
+<div class="set-row" id="wt-user-logout-row" style="display:none;margin-top:12px;border-top:1px solid var(--line);padding-top:12px">
+      <label>登录</label>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <span id="wt-user-login-hint" style="color:var(--faint);font-size:12px">本机已授权</span>
+        <button class="fbtn" id="wt-user-logout" style="color:var(--bad)">退出登录</button>
+      </div>
+    </div>
+<div class="hint set-note" style="margin-top:4px">
+      开发者邮箱：<span id="dev-email-label">待填写（上架前请告知你的真实邮箱）</span>　包名：com.worktime.tracker
+    </div>
+  </div>
+  </div>
+
+
+
+<!-- ================= v1.1.286：超级管理员（仅 Android APK） ================= -->
