@@ -1,7 +1,7 @@
 # WorkTime · 个人工时打卡
 
 <!-- AUTO:VERSION -->
-> **当前版本 v1.1.343**（versionCode 532）· 构建于 2026-12-30
+> **当前版本 v1.1.344**（versionCode 533）· 构建于 2026-12-31
 <!-- /AUTO:VERSION -->
 
 
@@ -15,8 +15,8 @@
 
 | 项目 | 版本 | 说明 |
 |---|---|---|
-| APK | **v1.1.343** | versionCode 532 · 设备「地区」名繁转简（wtT2S 3336 字表，逆地理源头/缓存/设备卡显示三处转简）；地区诊断全中文沿用 |
-| Service Worker | `worktime-v328` | 改动页面后必须同步 +1，否则老缓存不更新 |
+| APK | **v1.1.344** | versionCode 533 · 管理员授权锁改版方案 E「午夜霓虹」（网格底纹 + 青紫霓虹、角标卡片、青色主按钮、冻结核显橙金；功能与 id 不变） |
+| Service Worker | `worktime-v329` | 改动页面后必须同步 +1，否则老缓存不更新 |
 | 小程序 | **1.1.85** | 早班整点判定与 APK 1.1.335 同口径（cloud.earlyOutOf：整点<账面下班才算早班） |
 | 云函数 | `sync` / `updateSettings` / `updateRecord` / `clearRecords` | 见 `云函数补丁-可选/` |
 
@@ -68,6 +68,7 @@ node smoke_render_v1117.mjs # 渲染冒烟（抓 TDZ、未挂载）
 
 | 版本 | 内容 |
 |---|---|
+| v1.1.344 | 管理员授权锁改版方案 E「午夜霓虹」：重写 wtAdminCss 与锁屏 DOM（普通区包进 #wt-al-mainact、超管区 #wt-al-superbox 重排、冻结态 .wt-al-frozen 橙金）；功能、文案、id 全保留 |
 | v1.1.343 | 设备「地区」名繁转简：内置 wtT2S 字表，原生/网页逆地理结果、缓存与设备卡「地区」显示都转简体（旧云端数据显示时兜底） |
 | v1.1.342 | 设备卡「地区诊断」全简体中文：来源「网络归属地兜底」、诊断码译中文（沿用缓存/定位解析成功/定位超时…）、版本「版本 1.1.x」；内部诊断码上报不变 |
 | v1.1.341 | 修复解冻无反应：冻结看守改走 wtAdminCloudCall（锁屏阶段 window.CloudSync 未挂载，原实现提前 return 从未 check） |

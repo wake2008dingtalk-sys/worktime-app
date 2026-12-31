@@ -1732,5 +1732,19 @@
     "platforms": [
       "android"
     ]
+  },
+  {
+    "id": "F119",
+    "group": "系统",
+    "name": "APK 管理员授权锁改版为方案 E「午夜霓虹」",
+    "entry": "APK 启动未授权/已冻结时的管理员授权锁屏",
+    "impl": "重写 wtAdminCss()：网格底纹+青紫霓虹光、角标卡片、品牌行（WORKTIME / 安全接入·管理员校验）+ 状态胶囊、青色主按钮、洋红次级按钮、下划线式状态条；wtAdminShowLock DOM 重排为 普通授权区 #wt-al-mainact（标题/说明/状态/6位码/邮箱/双按钮/超管入口）+ 超管区 #wt-al-superbox（返回/标题/邮箱/密码/验证码+获取/登录/或/微信）+ 底部退出；冻结态 .wt-al-frozen 橙金覆盖；保留全部原 id、文案、_reqLabel/_descHtml/_frozenAuto 逻辑与 toggleSuperBox",
+    "storage": "",
+    "sync": false,
+    "since": "1.1.344",
+    "desc": "v1.1.344：按用户选定的方案 E 重做授权锁屏视觉与布局（午夜霓虹：黑底青网格与紫红光晕、青色发光主按钮、洋红描边次级、角标卡片）；冻结态转橙金；功能与口径零变化。",
+    "platforms": [
+      "android"
+    ]
   }
 ]
