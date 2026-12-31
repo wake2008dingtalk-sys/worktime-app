@@ -329,6 +329,29 @@ function sanitizeRegionDiag(v) {
 function sanitizeAppVersion(v) {
   return String(v == null ? '' : v).replace(/[^0-9A-Za-z.]/g, '').slice(0, 16)
 }
+/* v1.1.345：设备运行状态 rt（超管「实时监测」用）。设备随 1 秒轻量 check 一起上报；变化才写库；
+   超管页每 5 秒调 superStatus 轻量轮询读取。
+   rt = { fg:1 前台 / 0 已退到后台, att:今日考勤, loc:定位状态, bat:电量 0-100 或 null, chg:0|1, net:网络 } */
+function sanitizeRtText(v, max) {
+  return String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]/g, '').replace(/\s+/g, ' ').trim().slice(0, max)
+}
+function sanitizeRt(rt) {
+  if (!rt || typeof rt !== 'object' || Array.isArray(rt)) return null
+  const bat = Number(rt.bat)
+  return {
+    fg: (rt.fg === 0 || rt.fg === false || rt.fg === '0') ? 0 : 1,
+    att: sanitizeRtText(rt.att, 24),
+    loc: sanitizeRtText(rt.loc, 24),
+    bat: (rt.bat == null || rt.bat === '' || !isFinite(bat) || bat < 0 || bat > 100) ? null : Math.round(bat),
+    chg: (rt.chg === 1 || rt.chg === true || rt.chg === '1') ? 1 : 0,
+    net: sanitizeRtText(rt.net, 16)
+  }
+}
+function rtSame(a, b) {
+  if (!a || !b) return false
+  return Number(a.fg) === Number(b.fg) && String(a.att || '') === String(b.att || '') && String(a.loc || '') === String(b.loc || '') &&
+    (a.bat == null ? null : Number(a.bat)) === (b.bat == null ? null : Number(b.bat)) && Number(a.chg) === Number(b.chg) && String(a.net || '') === String(b.net || '')
+}
 
 async function handleVerify(ev) {
   const deviceId = String(ev.deviceId || '')
@@ -414,6 +437,9 @@ async function handleCheck(ev) {
     if (rdiag && rdiag !== String(rec.regionDiag || '')) patch.regionDiag = rdiag
     const aver = sanitizeAppVersion(ev.appVersion)
     if (aver && aver !== String(rec.appVersion || '')) patch.appVersion = aver
+    /* v1.1.345：运行状态 rt（前台/后台、考勤、定位、电量、网络）——只在与上次不同时写，避免 1 秒巡检放大写库 */
+    const rtNow = sanitizeRt(ev.rt)
+    if (rtNow && !rtSame(rtNow, rec.rt)) { patch.rt = rtNow; patch.rtAt = Date.now() }
     regionNow = patch.region || regionNow
     regionSourceNow = patch.regionSource || regionSourceNow
     if (Object.keys(patch).length) await db.collection(C_DEVICES).doc(did).update({ data: patch })
@@ -676,6 +702,8 @@ async function handleSuperList(ev) {
       regionSource: d.regionSource === 'device' ? 'device' : (d.regionSource === 'ip' ? 'ip' : ''),
       regionDiag: sanitizeRegionDiag(d.regionDiag || ''),
       appVersion: sanitizeAppVersion(d.appVersion || ''),
+      rt: (d.rt && typeof d.rt === 'object') ? sanitizeRt(d.rt) : null,
+      rtAt: Number(d.rtAt || 0),
       frozen: d.frozen === true,
       isDev: d.isDev === true,
       current: d.deviceId === deviceId
@@ -1683,6 +1711,27 @@ async function handleSuperWechatApprove(ev) {
   return { code: 0, message: d === 'approve' ? '已同意授权' : '已拒绝授权', data: { status: status } }
 }
 
+/* v1.1.345：超管页「设备实时监测」轻量轮询——只回每台设备的心跳时间 + 运行状态 rt（读 1 次设备表，
+   不拉绑定/日志/微信/日志审计），超管页停留时每 5 秒调一次。 */
+async function handleSuperStatus(ev) {
+  const vr = await verifySuperSession(ev)
+  if (vr.code !== 0) return vr
+  let devices = []
+  try {
+    const res = await db.collection(C_DEVICES).where({ _id: _.exists(true) }).limit(100).get()
+    devices = ((res && res.data) || []).map(function (d) {
+      return {
+        deviceId: d.deviceId || '',
+        lastSeenAt: Number(d.lastSeenAt || 0),
+        frozen: d.frozen === true,
+        rt: (d.rt && typeof d.rt === 'object') ? sanitizeRt(d.rt) : null,
+        rtAt: Number(d.rtAt || 0)
+      }
+    })
+  } catch (e) { console.error('[adminAuth] super status:', e && (e.message || e)) }
+  return { code: 0, data: { devices: devices, serverTime: Date.now() } }
+}
+
 exports.main = async (event) => {
   const ev = event || {}
   if (__bootErr) {
@@ -1698,6 +1747,7 @@ exports.main = async (event) => {
     if (ev.action === 'superRequest') return await handleSuperRequest(ev)
     if (ev.action === 'superVerify') return await handleSuperVerify(ev)
     if (ev.action === 'superList') return await handleSuperList(ev)
+    if (ev.action === 'superStatus') return await handleSuperStatus(ev)
     if (ev.action === 'superRevoke') return await handleSuperRevoke(ev)
     if (ev.action === 'superUpdateDevice') return await handleSuperUpdateDevice(ev)
     if (ev.action === 'superCleanupDevices') return await handleSuperCleanupDevices(ev)

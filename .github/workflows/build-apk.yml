@@ -949,6 +949,46 @@ jobs:
                               signReceiver = null;
                           }
                       }
+                  // v1.1.345：超管设备监测用——一次返回电量 / 是否充电 / 网络类型（JS 每 60 秒刷一次）
+                  @PluginMethod
+                  public void getPowerInfo(PluginCall call) {
+                      JSObject ret = new JSObject();
+                      try {
+                          android.os.BatteryManager bm = (android.os.BatteryManager) getContext().getSystemService(Context.BATTERY_SERVICE);
+                          if (bm != null) {
+                              int cap = bm.getIntProperty(android.os.BatteryManager.BATTERY_PROPERTY_CAPACITY);
+                              if (cap >= 0 && cap <= 100) ret.put("bat", cap);
+                              if (Build.VERSION.SDK_INT >= 23) ret.put("chg", bm.isCharging());
+                          }
+                      } catch (Exception e) { Log.w(TAG, "getPowerInfo battery: " + e.getMessage()); }
+                      try {
+                          android.net.ConnectivityManager cm = (android.net.ConnectivityManager) getContext().getSystemService(Context.CONNECTIVITY_SERVICE);
+                          String net = "无网络";
+                          if (cm != null) {
+                              android.net.Network n = cm.getActiveNetwork();
+                              android.net.NetworkCapabilities nc = n != null ? cm.getNetworkCapabilities(n) : null;
+                              if (nc != null && nc.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_INTERNET)) {
+                                  if (nc.hasTransport(android.net.NetworkCapabilities.TRANSPORT_WIFI)) net = "Wi-Fi";
+                                  else if (nc.hasTransport(android.net.NetworkCapabilities.TRANSPORT_ETHERNET)) net = "有线网络";
+                                  else if (nc.hasTransport(android.net.NetworkCapabilities.TRANSPORT_CELLULAR)) {
+                                      net = "移动网络";
+                                      try {
+                                          android.telephony.TelephonyManager tm = (android.telephony.TelephonyManager) getContext().getSystemService(Context.TELEPHONY_SERVICE);
+                                          int dt = tm != null ? tm.getDataNetworkType() : 0;
+                                          String g = "";
+                                          if (dt == android.telephony.TelephonyManager.NETWORK_TYPE_NR) g = "5G";
+                                          else if (dt == android.telephony.TelephonyManager.NETWORK_TYPE_LTE) g = "4G";
+                                          else if (dt == android.telephony.TelephonyManager.NETWORK_TYPE_UMTS || dt == android.telephony.TelephonyManager.NETWORK_TYPE_HSDPA || dt == android.telephony.TelephonyManager.NETWORK_TYPE_HSUPA || dt == android.telephony.TelephonyManager.NETWORK_TYPE_HSPA || dt == android.telephony.TelephonyManager.NETWORK_TYPE_HSPAP) g = "3G";
+                                          else if (dt == android.telephony.TelephonyManager.NETWORK_TYPE_GPRS || dt == android.telephony.TelephonyManager.NETWORK_TYPE_EDGE || dt == android.telephony.TelephonyManager.NETWORK_TYPE_GSM) g = "2G";
+                                          if (!g.isEmpty()) net = "移动网络 · " + g;
+                                      } catch (Exception e2) {}
+                                  }
+                              }
+                          }
+                          ret.put("net", net);
+                      } catch (Exception e3) { Log.w(TAG, "getPowerInfo net: " + e3.getMessage()); }
+                      call.resolve(ret);
+                  }
                   @PluginMethod
                   public void saveDataBackup(PluginCall call) {
                       String data = call.getString("data", "");
