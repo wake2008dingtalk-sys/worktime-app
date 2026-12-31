@@ -1774,5 +1774,19 @@
     "platforms": [
       "android"
     ]
+  },
+  {
+    "id": "F122",
+    "group": "系统",
+    "name": "超管形态数据记录表改 HUD 读数风（方案 D）",
+    "entry": "超管形态（html[data-mode=super]）下：今日打卡记录 / 记录行 #rec-table、统计页月度统计表 .month-table、月卡 .m-card",
+    "impl": "新增一段 html[data-mode=\"super\"] 作用域的 CSS 覆盖写死的白底规则：.tbl-wrap:has(>#rec-table) 黑底 #05070c + 青描边 #1de9b6 圆角 10；#rec-table/.rr-* 等宽字体，rr-day #d7e3e0、rr-time #7fa39d、rr-h 青 #1de9b6 15px 700 发光、rr-pay 金 #ffcf5c 15px 700 发光、tag 色块（ok/in/ontime 绿、warn/out/late 金、off 灰）；.m-card 黑底青边、m-title 青等宽、month-table 表头青、td #d7e3e0 居中、hours-cell 青发光、money-cell 金发光、完成度 tag ok 绿/warn 金/late 红、m-sum 青底；普通形态无 data-mode=super 不受影响",
+    "storage": "",
+    "sync": false,
+    "since": "1.1.347",
+    "desc": "v1.1.347：超管暗色皮肤下白框浅字的「今日打卡记录」与「月度统计表」改成黑底青描边、等宽数字发光的 HUD 读数风（预览选定方案 D），工时/金额/时间高对比清晰；不跟皮肤；普通形态样式不变。",
+    "platforms": [
+      "android"
+    ]
   }
 ]
