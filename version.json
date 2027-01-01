@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.357",
-  "versionCode": 546,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v546/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v546/worktime-release.apk",
-  "sha256": "a2e610946171e78f05c1602f9703a8e7d63ed8e7473fb61f377e196d2f446b46",
-  "notes": "v1.1.357 围栏+工作地标换新样式：深海蓝液态玻璃倒三角白工字 + 双层冰蓝细圆环（固定），玻璃高光缓慢流动（rAF）；自绘 Canvas 与 DOM 锁图层两套同步；F132；守卫 test_v1357",
-  "publishedAt": "2027-01-01T05:04:19Z"
+  "versionName": "1.1.358",
+  "versionCode": 547,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v547/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v547/worktime-release.apk",
+  "sha256": "0f160fa16a70dcec0389e7b3ee4c2e38023a67c66a16d0465ebe6549094d7641",
+  "notes": "v1.1.358 围栏+工作地标定稿：深海军蓝液态玻璃倒三角（顶部横向高光流动+灰白工字）+ 双层冰蓝细圆环（固定+静态弧形高光）；自绘与 DOM 锁图层两套同步；F132 since 1.1.358；守卫 test_v",
+  "publishedAt": "2027-01-01T05:17:38Z"
 }
