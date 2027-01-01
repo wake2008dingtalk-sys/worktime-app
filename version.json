@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.372",
-  "versionCode": 561,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v561/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v561/worktime-release.apk",
-  "sha256": "2430dfa2b88ff927a8f146ca49e98b4cedea10660aa55b62ad306d707a569897",
-  "notes": "v1.1.372 版本递增（无功能改动，供真机测试）",
-  "publishedAt": "2027-01-01T10:44:16Z"
+  "versionName": "1.1.373",
+  "versionCode": 562,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v562/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v562/worktime-release.apk",
+  "sha256": "ea5d151567c8318fedff99e71bd53710a73d7b89c235d92a650fc00483fdda5a",
+  "notes": "v1.1.373 下载代码加固：worker static 化防多实例竞态、downloadAndInstall 清 ERR、fetchParallel 分块读循环检查 CANCELLED",
+  "publishedAt": "2027-01-01T11:03:54Z"
 }
