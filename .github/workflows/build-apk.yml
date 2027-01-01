@@ -2681,8 +2681,8 @@ jobs:
                           return fetchSingle(url, target);
                       }
                       probe = (HttpURLConnection) new URL(url).openConnection();
-                      probe.setConnectTimeout(3000);
-                      probe.setReadTimeout(8000);
+                      probe.setConnectTimeout(10000);   /* v1.1.371：移动数据连接建立慢 */
+                      probe.setReadTimeout(15000);      /* v1.1.371：移动数据响应慢 */
                       probe.setRequestProperty("Range", "bytes=0-3");
                       probe.setRequestProperty("User-Agent", "WorkTime-Updater");
                       int code = probe.getResponseCode();
@@ -2845,6 +2845,21 @@ jobs:
                           c.setRequestProperty("Range", "bytes=" + existing + "-");
                       }
                       int code = c.getResponseCode();
+                      /* v1.1.371：续传时若服务器不支持 Range（返回 200 完整内容），
+                         直接 seek+append 会把文件写坏——删掉重新完整下载（递归一次，existing 归 0） */
+                      if (existing > 0 && code == 200) {
+                          c.disconnect();
+                          target.delete();
+                          DL.set(0);
+                          TOT = 0;
+                          return fetchSingle(url, target);
+                      }
+                      /* v1.1.371：续传时 416 说明已到末尾（target 可能已完整），视为下载完成交给 sha256 校验 */
+                      if (existing > 0 && code == 416) {
+                          c.disconnect();
+                          TOT = target.length();
+                          return true;
+                      }
                       if (code >= 400 && code != 206) return false;
                       if (TOT <= 0) {
                           String cr = c.getHeaderField("Content-Range");
