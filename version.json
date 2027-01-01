@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.363",
-  "versionCode": 552,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v552/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v552/worktime-release.apk",
-  "sha256": "ae800cb3a5a831b090e82e1345da70dec2b6c48b6e6b608f111d5364a7a43ec9",
-  "notes": "v1.1.363 自动更新下载进度可见+可暂停/继续：通知栏进度条+设置页进度条+暂停/继续按钮，原生断点续传（Range+seek）；F133；守卫 test_v1363",
-  "publishedAt": "2027-01-01T08:14:17Z"
+  "versionName": "1.1.364",
+  "versionCode": 553,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v553/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v553/worktime-release.apk",
+  "sha256": "31593cf1028e630f6c5f1c877420cbe2a62e3d0114428894883480e67af2973b",
+  "notes": "v1.1.364 工时统计砍掉「近7天」选项，默认「本月」",
+  "publishedAt": "2027-01-01T08:32:40Z"
 }
