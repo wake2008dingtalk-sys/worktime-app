@@ -2657,6 +2657,10 @@ jobs:
                               } catch (Exception ignored) {}
                           }
                           ST = CANCELLED ? "cancelled" : "failed";
+                          /* v1.1.369：失败时给具体错误，别让前端只显示笼统的「网络或文件校验失败」 */
+                          if (!CANCELLED && (ERR == null || ERR.length() == 0)) {
+                              ERR = "所有下载源均无法访问（网络不可达或源被拦截）";
+                          }
                       }
                   });
                   worker.start();
@@ -2697,6 +2701,7 @@ jobs:
                           }
                           hs.close();
                           if (got < 4 || hb[0] != 0x50 || hb[1] != 0x4B || hb[2] != 0x03 || hb[3] != 0x04) {
+                              ERR = "下载源返回了非 APK 内容（可能被网络劫持或镜像异常）";
                               probe.disconnect();
                               return false;
                           }
@@ -2787,7 +2792,7 @@ jobs:
                                               f.seek(from);
                                               c = (HttpURLConnection) new URL(src).openConnection();
                                               c.setConnectTimeout(8000);
-                                              c.setReadTimeout(30000);
+                                              c.setReadTimeout(60000);   /* v1.1.369：移动数据慢速网络每块更宽容 */
                                               c.setRequestProperty("Range", "bytes=" + from + "-" + end);
                                               c.setRequestProperty("User-Agent", "WorkTime-Updater");
                                               if (c.getResponseCode() != 206) { continue; }
@@ -2833,7 +2838,7 @@ jobs:
                       long existing = target.exists() ? target.length() : 0;
                       c = (HttpURLConnection) new URL(url).openConnection();
                       c.setConnectTimeout(10000);
-                      c.setReadTimeout(25000);
+                      c.setReadTimeout(120000);   /* v1.1.369：移动数据慢速网络下载 17MB 需要几分钟，25s 会超时失败 */
                       c.setInstanceFollowRedirects(true);
                       c.setRequestProperty("User-Agent", "WorkTime-Updater");
                       if (existing > 0) {
