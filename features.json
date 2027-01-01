@@ -1830,5 +1830,19 @@
     "platforms": [
       "android"
     ]
+  },
+  {
+    "id": "F126",
+    "group": "系统",
+    "name": "按功能优缺点评估改进：清 qc 旧账 + 普通形态 C 皮肤记录表/月表跟随主题",
+    "entry": "① 静态质检 qc_apk 30/0（原 28/2）；② 普通形态皮肤 C 夜航深蓝 → 首页今日打卡记录 / 统计页月度统计表",
+    "impl": "① 删 src/web/js/20-place-rec-action.js 里 1.1.329 删 AI 助手后残留的死代码（$(\"#save-ai-key\") 监听、saveAIAdvanced、loadAIAdvanced 及 3 个监听 + init 调用；AI_DEFAULT / getAIConfig 保留给 initAIChat）；src/web/js/26-super-mode.js 注释里 <template id=\"wt-super-tpl\"> 字面量改为 wt-super-tpl 模板（qc 不再误判重复 id）；② 01-core.css 追加 html:not([data-mode=super])[data-normal-skin=\"c\"] 作用域：rec-table 透明底/皮肤变量/标签色块，month-table 表头 var(--acc)/td 透明/工时 var(--txt) 700 / 应发 var(--acc) 700 / 完成度色块 / sum 行 / m-sum 统一改成 C 皮肤变量",
+    "storage": "",
+    "sync": false,
+    "since": "1.1.351",
+    "desc": "v1.1.351：按 2027-01-01 的「功能优缺点评估」改进建议落地两条 —— qc 28/2 旧账清零（体检 14/14 满分），普通形态深色皮肤 C（夜航深蓝）下记录表/月度表不再白底、数据文字跟主题清晰显示。",
+    "platforms": [
+      "android"
+    ]
   }
 ]

@@ -838,14 +838,9 @@ document.addEventListener("visibilitychange", function() {
   } catch (e) { Logger.error("visibilitychange reconcile:", e); }
   showAnomalyWarnings();
 });
-$("#save-ai-key") && $("#save-ai-key").addEventListener("click", () => {
-  const key = $("#ai-api-key").value.trim();
-  localStorage.setItem("ai_api_key", key);
-  // 同步更新当前会话中的 apiKey
-  if (typeof apiKey !== 'undefined') apiKey = key;
-  toast(key ? "AI API Key 已保存" : "已清除 API Key", key ? "ok" : "warn");
-});
-// 高级自定义 AI 配置
+// v1.1.351：清 1.1.329 删 AI 助手后残留的死代码 —— save-ai-key 监听 / saveAIAdvanced / loadAIAdvanced
+// 及对应的 3 个事件监听与初始化调用（引用的 #save-ai-key、#ai-* 节点早已不存在，qc「引用的 id 均存在」红）。
+// AI_DEFAULT 与 getAIConfig() 保留：initAIChat 仍在用。
 let AI_DEFAULT = {
   model: "glm-4-flash",
   url: "https://open.bigmodel.cn/api/paas/v4/chat/completions",
@@ -861,53 +856,6 @@ function getAIConfig() {
   } catch(e) {}
   return Object.assign({key: localStorage.getItem("ai_api_key") || ""}, AI_DEFAULT);
 }
-function saveAIAdvanced() {
-  let cfg = {
-    useCustom: $("#ai-use-custom").checked,
-    model: $("#ai-model").value.trim() || AI_DEFAULT.model,
-    url: $("#ai-url").value.trim() || AI_DEFAULT.url,
-    authPrefix: $("#ai-auth-prefix").value.trim() || AI_DEFAULT.authPrefix,
-    temperature: parseFloat($("#ai-temp").value) || AI_DEFAULT.temperature,
-    maxTokens: parseInt($("#ai-max-tokens").value, 10) || AI_DEFAULT.maxTokens,
-    responsePath: $("#ai-response-path").value.trim() || AI_DEFAULT.responsePath
-  };
-  localStorage.setItem("ai_custom", JSON.stringify(cfg));
-  toast("自定义AI配置已保存", "ok");
-}
-function loadAIAdvanced() {
-  if (!$("#ai-model")) return;   // v1.1.329：AI 助手设置区块已移除，无节点直接返回
-  try {
-    let cfg = JSON.parse(localStorage.getItem("ai_custom") || "{}");
-    $("#ai-use-custom").checked = !!cfg.useCustom;
-    $("#ai-model").value = cfg.model || "";
-    $("#ai-url").value = cfg.url || "";
-    $("#ai-auth-prefix").value = cfg.authPrefix || "";
-    $("#ai-temp").value = cfg.temperature != null ? cfg.temperature : "";
-    $("#ai-max-tokens").value = cfg.maxTokens != null ? cfg.maxTokens : "";
-    $("#ai-response-path").value = cfg.responsePath || "";
-  } catch(e) {}
-}
-$("#save-ai-advanced") && $("#save-ai-advanced").addEventListener("click", saveAIAdvanced);
-$("#reset-ai-advanced") && $("#reset-ai-advanced").addEventListener("click", () => {
-  $("#ai-use-custom").checked = false;
-  $("#ai-model").value = "";
-  $("#ai-url").value = "";
-  $("#ai-auth-prefix").value = "";
-  $("#ai-temp").value = "";
-  $("#ai-max-tokens").value = "";
-  $("#ai-response-path").value = "";
-  localStorage.removeItem("ai_custom");
-  toast("已恢复默认配置", "ok");
-});
-$("#toggle-ai-advanced") && $("#toggle-ai-advanced").addEventListener("click", function() {
-  let panel = $("#ai-advanced-panel");
-  let isHidden = panel.style.display === "none";
-  panel.style.display = isHidden ? "block" : "none";
-  this.textContent = isHidden ? "高级自定义 ▲" : "高级自定义 ▼";
-  if (isHidden) loadAIAdvanced();
-});
-// 初始化时加载高级配置
-loadAIAdvanced();
 document.querySelectorAll(".period-tabs button").forEach(b => {
   b.addEventListener("click", () => {
     document.querySelectorAll(".period-tabs button").forEach(x => x.classList.remove("active"));

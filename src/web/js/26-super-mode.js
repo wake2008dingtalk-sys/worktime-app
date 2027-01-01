@@ -74,7 +74,7 @@
   /* ===== v1.1.317：双形态核心 =====
      普通形态：不渲染任何超管节点（没有管理员分组、没有超管页、没有 SUPER 徽标、没有管理工具条）。
      超管形态：html[data-mode="super"] + data-super-skin → 整站换肤；设置页顶部注入「管理员」分组；
-     顶栏注入 SUPER 徽标与常驻管理工具条；超管页由 <template id="wt-super-tpl"> 克隆进 body。
+     顶栏注入 SUPER 徽标与常驻管理工具条；超管页由 wt-super-tpl 模板克隆进 body。
      退出 / 会话失效 / 401 → exitSuperMode：属性、皮肤、节点一并移除，恢复普通主题。 */
   function readSkin() {
     try {

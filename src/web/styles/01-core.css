@@ -1007,4 +1007,46 @@ body{padding-bottom:72px}
 #wt-super-page .wt-sp-editrow{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:12px;color:var(--dim);flex-wrap:wrap}
 #wt-super-page .wt-sp-badge.warn{background:rgba(248,113,113,.16);color:#f87171}
 #wt-super-page .wt-sp-sub{font-size:11px;font-weight:400;color:var(--dim);margin-left:4px}
+/* ===== v1.1.351：普通形态深色皮肤 C（夜航深蓝）下记录表 / 月度统计表跟随主题 —— 数据文字用皮肤变量，不再白底浅字 ===== */
+html:not([data-mode="super"])[data-normal-skin="c"] #rec-table{background:transparent;color:var(--txt)}
+html:not([data-mode="super"])[data-normal-skin="c"] #rec-table td{background:transparent;color:var(--txt);border-bottom:0}
+html:not([data-mode="super"])[data-normal-skin="c"] #rec-table tr{border-bottom:1px solid var(--line)}
+html:not([data-mode="super"])[data-normal-skin="c"] #rec-table tr:hover td{background:rgba(125,211,252,.08)}
+html:not([data-mode="super"])[data-normal-skin="c"] #rec-table .rr-day{color:var(--txt)}
+html:not([data-mode="super"])[data-normal-skin="c"] #rec-table .rr-today{color:var(--acc)}
+html:not([data-mode="super"])[data-normal-skin="c"] #rec-table .rr-src,
+html:not([data-mode="super"])[data-normal-skin="c"] #rec-table .rr-time{color:var(--dim)}
+html:not([data-mode="super"])[data-normal-skin="c"] #rec-table .rr-time em{color:var(--faint)}
+html:not([data-mode="super"])[data-normal-skin="c"] #rec-table .rr-h{color:var(--txt);font-weight:700}
+html:not([data-mode="super"])[data-normal-skin="c"] #rec-table .rr-pay{color:var(--acc);font-weight:700}
+html:not([data-mode="super"])[data-normal-skin="c"] #rec-table .tag.ok,
+html:not([data-mode="super"])[data-normal-skin="c"] #rec-table .tag.in,
+html:not([data-mode="super"])[data-normal-skin="c"] #rec-table .tag.ontime{color:var(--ok);background:rgba(94,234,212,.12);border:1px solid rgba(94,234,212,.35)}
+html:not([data-mode="super"])[data-normal-skin="c"] #rec-table .tag.warn,
+html:not([data-mode="super"])[data-normal-skin="c"] #rec-table .tag.out,
+html:not([data-mode="super"])[data-normal-skin="c"] #rec-table .tag.late{color:var(--warn);background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.35)}
+html:not([data-mode="super"])[data-normal-skin="c"] #rec-table .tag.off,
+html:not([data-mode="super"])[data-normal-skin="c"] #rec-table .tag.break{color:var(--dim)}
+html:not([data-mode="super"])[data-normal-skin="c"] .m-card{background:var(--panel);border:1px solid var(--line2)}
+html:not([data-mode="super"])[data-normal-skin="c"] .m-title{color:var(--txt)}
+html:not([data-mode="super"])[data-normal-skin="c"] .m-count,
+html:not([data-mode="super"])[data-normal-skin="c"] .m-stats{color:var(--dim)}
+html:not([data-mode="super"])[data-normal-skin="c"] .m-stats b{color:var(--ok)}
+html:not([data-mode="super"])[data-normal-skin="c"] .month-table th{color:var(--acc);background:transparent;border-bottom:1px solid var(--line2)}
+html:not([data-mode="super"])[data-normal-skin="c"] .month-table tbody td{background:transparent;color:var(--txt);border-bottom:1px solid var(--line)}
+html:not([data-mode="super"])[data-normal-skin="c"] .month-table tbody tr:nth-child(even){background:rgba(125,211,252,.035)}
+html:not([data-mode="super"])[data-normal-skin="c"] .month-table tbody tr:hover{background:rgba(125,211,252,.07)}
+html:not([data-mode="super"])[data-normal-skin="c"] .month-table td.date-cell{color:var(--dim)}
+html:not([data-mode="super"])[data-normal-skin="c"] .month-table td.hours-cell{color:var(--txt);font-weight:700}
+html:not([data-mode="super"])[data-normal-skin="c"] .month-table td.money-cell{color:var(--acc);font-weight:700}
+html:not([data-mode="super"])[data-normal-skin="c"] .month-table .m-today{color:var(--acc)}
+html:not([data-mode="super"])[data-normal-skin="c"] .month-table .m-tag,
+html:not([data-mode="super"])[data-normal-skin="c"] .month-table .m-dash{color:var(--faint)}
+html:not([data-mode="super"])[data-normal-skin="c"] .month-table .tag.ok{color:var(--ok);background:rgba(94,234,212,.12);border:1px solid rgba(94,234,212,.35)}
+html:not([data-mode="super"])[data-normal-skin="c"] .month-table .tag.warn{color:var(--warn);background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.35)}
+html:not([data-mode="super"])[data-normal-skin="c"] .month-table .tag.late{color:var(--bad);background:rgba(251,113,133,.12);border:1px solid rgba(251,113,133,.35)}
+html:not([data-mode="super"])[data-normal-skin="c"] .month-table .sum-row td{background:rgba(56,189,248,.10);color:var(--acc);border-top:1px solid var(--line2)}
+html:not([data-mode="super"])[data-normal-skin="c"] .m-sum{background:var(--panel2);color:var(--txt)}
+html:not([data-mode="super"])[data-normal-skin="c"] .m-sum-k{color:var(--txt)}
+html:not([data-mode="super"])[data-normal-skin="c"] .m-sum-v{color:var(--dim)}
 </style>
