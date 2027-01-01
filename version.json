@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.362",
-  "versionCode": 551,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v551/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v551/worktime-release.apk",
-  "sha256": "5708a3aa1479b486b42db3105ad293a2aa61f9e3af506d2058945d650d92dd70",
-  "notes": "v1.1.362 修复 js/27-privacy-docs.js 分区注释显示成正文文字：build_index.py 对 <!-- 开头片段误用 JS 注释 banner → 改用 HTML 注释",
-  "publishedAt": "2027-01-01T07:50:35Z"
+  "versionName": "1.1.363",
+  "versionCode": 552,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v552/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v552/worktime-release.apk",
+  "sha256": "ae800cb3a5a831b090e82e1345da70dec2b6c48b6e6b608f111d5364a7a43ec9",
+  "notes": "v1.1.363 自动更新下载进度可见+可暂停/继续：通知栏进度条+设置页进度条+暂停/继续按钮，原生断点续传（Range+seek）；F133；守卫 test_v1363",
+  "publishedAt": "2027-01-01T08:14:17Z"
 }
