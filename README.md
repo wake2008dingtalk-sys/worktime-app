@@ -15,7 +15,7 @@
 
 | 项目 | 版本 | 说明 |
 |---|---|---|
-| APK | **v1.1.358** | versionCode 548 · 围栏+工作地标定稿（深海蓝三角+冰蓝双圈+高光流动） |
+| APK | **v1.1.359** | versionCode 548 · 围栏+工作地标定稿（深海蓝三角+冰蓝双圈+高光流动） |
 | Service Worker | `worktime-v344` | 改动页面后必须同步 +1，否则老缓存不更新 |
 | 小程序 | **1.1.85** | 早班整点判定与 APK 1.1.335 同口径（cloud.earlyOutOf：整点<账面下班才算早班） |
 | 云函数 | `sync` / `updateSettings` / `updateRecord` / `clearRecords` | 见 `云函数补丁-可选/` |
