@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.355",
-  "versionCode": 544,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v544/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v544/worktime-release.apk",
-  "sha256": "fa248cae1f2d4208c7582cb2554549d797f512e8b92fc56e92a56002aef151eb",
-  "notes": "v1.1.355 记录行补「为什么这样算」说明：renderRecords 加 rr-why 行（口径/班次/午休/时薪/早班取整/未签退/休息日），假期行加说明；F130；守卫 test_v1355",
-  "publishedAt": "2027-01-01T03:44:13Z"
+  "versionName": "1.1.356",
+  "versionCode": 545,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v545/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v545/worktime-release.apk",
+  "sha256": "433b22429bb057aaec8963de108edb9ee671cf4039ba78d29d5abf9cb7266f3e",
+  "notes": "v1.1.356 更新通知+后台自动更新：原生 Updater 加 notify；自动检查发现新版发系统通知并后台下载（autoStartUpdate/pollAutoUpdateProgress），下载完自动拉起安装器",
+  "publishedAt": "2027-01-01T04:16:29Z"
 }
