@@ -1942,5 +1942,19 @@
     "platforms": [
       "android"
     ]
+  },
+  {
+    "id": "F134",
+    "group": "安全",
+    "name": "网络防火墙 + 安全加固",
+    "entry": "网络请求白名单拦截；原生防调试检测 + 签名哈希观测",
+    "impl": "02-log.js 加 NET_ALLOWLIST 白名单 + 重写 window.fetch（白名单外 http/https 拦截，相对 URL/data:/blob:/intent: 放行）；WorkTimePlugin 加 checkSecurity（debuggable 检测 + SHA-256 签名哈希 sigHash）；13-native-sqlite.js 加 __wtSecurity 观测 + 启动调用 checkSecurity",
+    "storage": "",
+    "sync": false,
+    "since": "1.1.375",
+    "desc": "v1.1.375：加网络防火墙（只放行必要域名）+ 安全加固（防调试检测、签名哈希观测，防二次打包）。",
+    "platforms": [
+      "android"
+    ]
   }
 ]

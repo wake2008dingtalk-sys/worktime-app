@@ -36,3 +36,36 @@ function _silent(tag, e) {
 }
 window.__wtSilent = function () { return _SILENT_RING.slice(); };
 
+/* ===== v1.1.375：网络防火墙 =====
+   只放行 WorkTime 功能必要的域名，其余 http/https 请求一律拦截（防追踪、防恶意脚本偷偷联网）。
+   相对 URL / data: / blob: / intent: 等非 http(s) 协议放行，不误伤。 */
+const NET_ALLOWLIST = [
+  "api.bigdatacloud.net", "api.github.com", "api.ipify.org",
+  "api.map.baidu.com", "cdn.jsdelivr.net", "ghfast.top",
+  "github.com", "lbsyun.baidu.com", "nominatim.openstreetmap.org",
+  "open.bigmodel.cn", "raw.githubusercontent.com",
+  "wake2008dingtalk-sys.github.io", "www.baidu.com"
+];
+function netAllowed(url) {
+  try {
+    const u = String(url || "");
+    if (!/^https?:\/\//i.test(u)) return true;
+    const host = u.replace(/^https?:\/\//i, "").split("/")[0].split(":")[0].toLowerCase();
+    for (let i = 0; i < NET_ALLOWLIST.length; i++) {
+      const a = NET_ALLOWLIST[i];
+      if (host === a || host.endsWith("." + a)) return true;
+    }
+    return false;
+  } catch (e) { return true; }
+}
+if (typeof window.fetch === "function") {
+  const _origFetch = window.fetch;
+  window.fetch = function (url, opts) {
+    if (!netAllowed(url)) {
+      Logger.warn("[防火墙] 拦截非白名单请求:", String(url).slice(0, 120));
+      return Promise.reject(new Error("网络请求被防火墙拦截"));
+    }
+    return _origFetch.apply(this, arguments);
+  };
+}
+

@@ -138,6 +138,23 @@ function getNativePlugin() {
   } catch (e) { return null; }
 }
 
+/* v1.1.375：安全加固观测——防调试检测 + 签名哈希（控制台 __wtSecurity 可查，防二次打包比对用） */
+window.__wtSecurity = { debuggable: null, sig: "", checked: false };
+(function checkSecurity() {
+  const P = getNativePlugin();
+  if (!P || typeof P.checkSecurity !== "function") return;
+  try {
+    P.checkSecurity({}).then(function (r) {
+      window.__wtSecurity.debuggable = !!r.debuggable;
+      window.__wtSecurity.sig = r.sig || "";
+      window.__wtSecurity.checked = true;
+      if (window.__wtSecurity.debuggable) {
+        Logger.warn("检测到调试版本（debuggable），这不是正式发布包");
+      }
+    }).catch(function () {});
+  } catch (e) {}
+})();
+
 // v108: 同步设置到原生后台服务（工作地点/围栏/上下班时间窗/轮询间隔）。
 // 上下班时间传「当日零点起分钟数」，服务侧每天自算窗口——App 隔天不打开也不过期。
 // 此前只在启动时同步一次，用户改设置后原生层一直用旧值。

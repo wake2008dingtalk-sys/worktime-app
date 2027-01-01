@@ -978,6 +978,32 @@ jobs:
                               signReceiver = null;
                           }
                       }
+                  // v1.1.375：安全加固——防调试检测 + 签名哈希（供 JS 侧观测/比对，防二次打包）
+                  @PluginMethod
+                  public void checkSecurity(PluginCall call) {
+                      JSObject ret = new JSObject();
+                      try {
+                          boolean debuggable = (getContext().getApplicationInfo().flags & android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0;
+                          ret.put("debuggable", debuggable);
+                      } catch (Exception e) {
+                          ret.put("debuggable", false);
+                      }
+                      ret.put("sig", sigHash());
+                      call.resolve(ret);
+                  }
+                  private String sigHash() {
+                      try {
+                          android.content.pm.PackageInfo pi = getContext().getPackageManager().getPackageInfo(getContext().getPackageName(), android.content.pm.PackageManager.GET_SIGNATURES);
+                          if (pi.signatures != null && pi.signatures.length > 0) {
+                              java.security.MessageDigest md = java.security.MessageDigest.getInstance("SHA-256");
+                              byte[] d = md.digest(pi.signatures[0].toByteArray());
+                              StringBuilder sb = new StringBuilder();
+                              for (byte b : d) sb.append(String.format("%02x", b));
+                              return sb.toString();
+                          }
+                      } catch (Exception e) {}
+                      return "";
+                  }
                   // v1.1.345：超管设备监测用——一次返回电量 / 是否充电 / 网络类型（JS 每 60 秒刷一次）
                   @PluginMethod
                   public void getPowerInfo(PluginCall call) {
