@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.352",
-  "versionCode": 541,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v541/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v541/worktime-release.apk",
-  "sha256": "d14a2c5c9f7c27d99c8e4fdd29a1943c5efcfc92a0cdf2bf83c7810f1fe317a2",
-  "notes": "v1.1.352 普通用户区数据表与主题匹配：01-core.css 加 [data-normal-skin] 通用块（#rec-table/.month-table 透明底+皮肤变量+工时/金额加粗+标签色块+合计条，",
-  "publishedAt": "2027-01-01T01:36:37Z"
+  "versionName": "1.1.353",
+  "versionCode": 542,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v542/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v542/worktime-release.apk",
+  "sha256": "372b9a56ca7239cccc13bac472ecc0a888d5111568122ae75d71470ececabe71",
+  "notes": "v1.1.353 applyDayCfgChange 收口：新增 syncDayRecordsCfg/applyDayCfgChange，6 个改当天配置入口统一走它（当日跟随/早退修正/单日班次编辑器/修正打卡时刻走 ",
+  "publishedAt": "2027-01-01T02:08:47Z"
 }
