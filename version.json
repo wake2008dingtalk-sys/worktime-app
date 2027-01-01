@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.374",
-  "versionCode": 563,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v563/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v563/worktime-release.apk",
-  "sha256": "a48565225131fb1f0c59404770cb026633a03ac3fa3fe33d5a8b48ccf6272a8f",
-  "notes": "v1.1.374 修复旧版本 APK 残留导致 sha256 不匹配：新下载先删旧文件（resume=false），继续/换线路才续传",
-  "publishedAt": "2027-01-01T11:21:26Z"
+  "versionName": "1.1.375",
+  "versionCode": 564,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v564/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v564/worktime-release.apk",
+  "sha256": "52cda1fed87c21b94807bf4280cac3303bb0fd60d79e7a58ca56edf580cf28c6",
+  "notes": "v1.1.375 网络防火墙（fetch 白名单拦截）+ 安全加固（checkSecurity 防调试/签名哈希）；F134；守卫 test_v1375",
+  "publishedAt": "2027-01-01T13:48:58Z"
 }
