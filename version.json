@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.377",
-  "versionCode": 566,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v566/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v566/worktime-release.apk",
-  "sha256": "16a82f170691a030d0db10e0af7d67bbcd0e60be70ed1fe96b2aaa23735d57ef",
-  "notes": "v1.1.377 防火墙 netAllowed host 提取修 / ? # 边界（api.ipify.org?format=json 不再误拦）+ 白名单补 tcloudbasegateway.com / tcb.cl",
-  "publishedAt": "2027-01-01T15:12:31Z"
+  "versionName": "1.1.378",
+  "versionCode": 567,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v567/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v567/worktime-release.apk",
+  "sha256": "8b1e88e8c6d3e2b52517c80d04ce0dc8a5f44b61f47917e89431af7e20a3ed88",
+  "notes": "v1.1.378 停用并行分段下载，改单流断点续传（修复暂停后继续从头重下、进度显示不对等）",
+  "publishedAt": "2027-01-01T16:05:26Z"
 }
