@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.353",
-  "versionCode": 542,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v542/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v542/worktime-release.apk",
-  "sha256": "372b9a56ca7239cccc13bac472ecc0a888d5111568122ae75d71470ececabe71",
-  "notes": "v1.1.353 applyDayCfgChange 收口：新增 syncDayRecordsCfg/applyDayCfgChange，6 个改当天配置入口统一走它（当日跟随/早退修正/单日班次编辑器/修正打卡时刻走 ",
-  "publishedAt": "2027-01-01T02:08:47Z"
+  "versionName": "1.1.354",
+  "versionCode": 543,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v543/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v543/worktime-release.apk",
+  "sha256": "70873f6c640bb068278b8df8878931b6f4cb2630dbb10c576393bbac399565dd",
+  "notes": "v1.1.354 普通区 3 处原生 confirm 换自定义弹窗：新增 wtConfirmBox（跟随主题，定位权限/解除绑定/退出登录），#wt-confirm-mask 节点+CSS+Promise 助手；F129",
+  "publishedAt": "2027-01-01T02:44:30Z"
 }
