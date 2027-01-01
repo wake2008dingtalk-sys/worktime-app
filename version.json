@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.361",
-  "versionCode": 550,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v550/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v550/worktime-release.apk",
-  "sha256": "434a4311385459b70d23eb98e9c741ac596887d3b609222fdd2f5c3b41a91188",
-  "notes": "v1.1.361 围栏+地标+扫描线定稿 C3-C3 冰晶深：圆环 #4FB8E8、三角 #1E5C78→#0C3850、扫描齐平，地标加底部内发光+次高光+顶边高光线（高清玻璃）；加 .gitattributes 强制",
-  "publishedAt": "2027-01-01T07:29:07Z"
+  "versionName": "1.1.362",
+  "versionCode": 551,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v551/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v551/worktime-release.apk",
+  "sha256": "5708a3aa1479b486b42db3105ad293a2aa61f9e3af506d2058945d650d92dd70",
+  "notes": "v1.1.362 修复 js/27-privacy-docs.js 分区注释显示成正文文字：build_index.py 对 <!-- 开头片段误用 JS 注释 banner → 改用 HTML 注释",
+  "publishedAt": "2027-01-01T07:50:35Z"
 }
