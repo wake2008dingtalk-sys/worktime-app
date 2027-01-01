@@ -2751,9 +2751,10 @@ jobs:
                          下载完成后用实际文件大小回填，前端仍能正常收尾 */
                       if (total > 0) {
                           TOT = total;
-                          if (rangeOk && total > 3 * 1024 * 1024 && rangeSane(url)) {
-                              return fetchParallel(url, target, total);
-                          }
+                          /* v1.1.378：停用并行分段下载（fetchParallel）。它 pre-allocate 全文件
+                             （raf.setLength(total)）+ 取消/失败时删文件，导致「暂停→继续」时部分文件已丢，
+                             从头重下、进度显示与实际不一致。单流 fetchSingle 本身支持 Range 续传
+                             （existing>0 时 seek+append），17MB 单流足够快且可真正断点续传。 */
                       } else {
                           TOT = 0;
                       }
