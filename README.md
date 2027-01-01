@@ -1,7 +1,7 @@
 # WorkTime · 个人工时打卡
 
 <!-- AUTO:VERSION -->
-> **当前版本 v1.1.366**（versionCode 555）· 构建于 2027-01-01
+> **当前版本 v1.1.367**（versionCode 556）· 构建于 2027-01-01
 <!-- /AUTO:VERSION -->
 
 
@@ -15,8 +15,8 @@
 
 | 项目 | 版本 | 说明 |
 |---|---|---|
-| APK | **v1.1.366** | versionCode 555 · 版本递增（供真机测试自动更新） |
-| Service Worker | `worktime-v351` | 改动页面后必须同步 +1，否则老缓存不更新 |
+| APK | **v1.1.366** | versionCode 556 · 版本递增（供真机测试自动更新） |
+| Service Worker | `worktime-v352` | 改动页面后必须同步 +1，否则老缓存不更新 |
 | 小程序 | **1.1.85** | 早班整点判定与 APK 1.1.335 同口径（cloud.earlyOutOf：整点<账面下班才算早班） |
 | 云函数 | `sync` / `updateSettings` / `updateRecord` / `clearRecords` | 见 `云函数补丁-可选/` |
 

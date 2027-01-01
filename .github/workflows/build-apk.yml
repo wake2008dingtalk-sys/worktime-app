@@ -2595,6 +2595,8 @@ jobs:
               private static volatile long TOT = 0;
               private static volatile String ST = "idle";
               private static volatile boolean CANCELLED = false;
+              /* v1.1.367：活动下载连接 —— 取消下载时 disconnect 真正中断阻塞的 I/O（interrupt 对网络读无效） */
+              private static volatile HttpURLConnection ACTIVE = null;
               private Thread worker = null;
 
               private File apkFile() {
@@ -2643,6 +2645,8 @@ jobs:
                                               return;
                                           }
                                       }
+                                      /* v1.1.367：total 未知时，下载完成后用实际文件大小回填，前端能正常收尾 */
+                                      if (TOT <= 0) TOT = target.length();
                                       ST = "ready";
                                       NotificationHelper.cancelUpdateNotification(getContext());
                                       new Handler(Looper.getMainLooper()).post(new Runnable() {
@@ -2706,11 +2710,15 @@ jobs:
                       if (!rangeOk && code == 200) total = probe.getContentLength();
                       probe.disconnect();
                       probe = null;
-                      if (total <= 0) return false;
-
-                      TOT = total;
-                      if (rangeOk && total > 3 * 1024 * 1024 && rangeSane(url)) {
-                          return fetchParallel(url, target, total);
+                      /* v1.1.367：total 未知时不再直接失败——继续走单流下载（TOT 保持 0），
+                         下载完成后用实际文件大小回填，前端仍能正常收尾 */
+                      if (total > 0) {
+                          TOT = total;
+                          if (rangeOk && total > 3 * 1024 * 1024 && rangeSane(url)) {
+                              return fetchParallel(url, target, total);
+                          }
+                      } else {
+                          TOT = 0;
                       }
                       return fetchSingle(url, target);
                   } catch (Exception e) {
@@ -2764,7 +2772,7 @@ jobs:
                               @Override public void run() {
                                   int idx;
                                   while ((idx = cursor.getAndIncrement()) < CHUNKS) {
-                                      if (failed[0]) return;
+                                      if (failed[0] || CANCELLED) return;
                                       long start = idx * chunk;
                                       long end = Math.min(total - 1, start + chunk - 1);
                                       if (start > end) continue;
@@ -2841,6 +2849,7 @@ jobs:
                           if (TOT <= 0) TOT = c.getContentLength();
                       }
                       InputStream in = c.getInputStream();
+                      ACTIVE = c;
                       RandomAccessFile f = new RandomAccessFile(target, "rw");
                       if (existing > 0) f.seek(existing);
                       byte[] buf = new byte[64 * 1024];
@@ -2856,6 +2865,7 @@ jobs:
                   } catch (Exception e) {
                       return false;
                   } finally {
+                      try { if (ACTIVE == c) ACTIVE = null; } catch (Exception ignored) {}
                       try { if (c != null) c.disconnect(); } catch (Exception ignored) {}
                   }
               }
@@ -2902,6 +2912,8 @@ jobs:
               public void cancel(PluginCall call) {
                   CANCELLED = true;
                   if (worker != null) worker.interrupt();
+                  /* v1.1.367：disconnect 活动连接，真正中断阻塞的网络读（interrupt 对 I/O 无效） */
+                  try { if (ACTIVE != null) ACTIVE.disconnect(); } catch (Exception ignored) {}
                   ST = "cancelled";
                   NotificationHelper.cancelUpdateNotification(getContext());
                   JSObject r = new JSObject();

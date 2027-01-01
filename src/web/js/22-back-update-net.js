@@ -244,7 +244,7 @@ function updPauseDownload() {
   updCancelDownload();
   setUpdHint("下载已暂停 · 点击「继续更新」续传");
 }
-/* v1.1.363：继续下载（断点续传） */
+/* v1.1.363：继续下载（断点续传）——复用 autoStartUpdate，其内部同时接弹窗 + 通知栏进度 */
 function updResumeDownload() {
   if (updState.downloading || updState.autoDone) return;
   updState.paused = false;
@@ -267,6 +267,7 @@ function autoStartUpdate(meta) {
     .then(function () {
       /* v1.1.365：开始下载立即发一条进度通知（带版本号），后续每轮覆盖同一条（固定 ID） */
       updNotifyProgress("正在下载 WorkTime v" + meta.versionName, "0% · 正在连接…", 0, 100);
+      pollUpdateProgress();
       pollAutoUpdateProgress();
     })
     .catch(function (e) {
@@ -541,6 +542,22 @@ function pollUpdateProgress() {
       var bar = document.getElementById("upd-bar");
       var pct = document.getElementById("upd-pct");
       if (!bar || !pct) return;
+      /* v1.1.367：弹窗内暂停/继续按钮状态 */
+      var pr = document.getElementById("upd-pause-resume");
+      var pauseBtn = document.getElementById("upd-pause-btn");
+      var resumeBtn = document.getElementById("upd-resume-btn");
+      if (pr) pr.style.display = "flex";
+      if (pauseBtn) pauseBtn.style.display = updState.downloading ? "" : "none";
+      if (resumeBtn) resumeBtn.style.display = updState.paused ? "" : "none";
+      if (p && p.status === "cancelled") {
+        clearInterval(updState.pollTimer);
+        updState.downloading = false;
+        updState.paused = true;
+        if (pct) pct.textContent = "已暂停 · 点「继续」断点续传";
+        if (pauseBtn) pauseBtn.style.display = "none";
+        if (resumeBtn) resumeBtn.style.display = "";
+        return;
+      }
       if (p && p.status === "running" && p.total > 0 && p.downloaded >= p.total) {
         var bv = document.getElementById("upd-bar");
         var pv = document.getElementById("upd-pct");
@@ -599,6 +616,8 @@ function pollUpdateProgress() {
         clearInterval(updState.pollTimer);
         updState.downloading = false;
         updState.autoDone = true;
+        var prDone = document.getElementById("upd-pause-resume");
+        if (prDone) prDone.style.display = "none";
         /* v1.1.356：下载完成也发一条系统通知，双保险（用户可能已切走） */
         updNotify("WorkTime 新版本已就绪", "v" + ((updState.latest && updState.latest.versionName) || "") + " 已下载完成，正在打开安装器");
         try {
@@ -760,6 +779,11 @@ window.wtFlushBeforeUpdate = function() {
   if (pauseBtn) pauseBtn.addEventListener("click", function () { updPauseDownload(); });
   var resumeBtn = document.getElementById("btn-upd-resume");
   if (resumeBtn) resumeBtn.addEventListener("click", function () { updResumeDownload(); });
+  /* v1.1.367：更新弹窗内「暂停 / 继续」按钮 */
+  var dlgPauseBtn = document.getElementById("upd-pause-btn");
+  if (dlgPauseBtn) dlgPauseBtn.addEventListener("click", function () { updPauseDownload(); });
+  var dlgResumeBtn = document.getElementById("upd-resume-btn");
+  if (dlgResumeBtn) dlgResumeBtn.addEventListener("click", function () { updResumeDownload(); });
 
   setUpdHint("当前 v" + APP_VERSION);
   /* v1.1.198：4s → 900ms。首屏渲染完就查；多源竞速下 1–2 秒就出结果。
