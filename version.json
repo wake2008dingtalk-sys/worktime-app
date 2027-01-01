@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.367",
-  "versionCode": 556,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v556/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v556/worktime-release.apk",
-  "sha256": "850e27e6739c193037c079f22576af1cab7da169f3d7f431a0fa80e74e1d42fd",
-  "notes": "v1.1.367 修复下载 total=0 与暂停/继续无反应：原生 ACTIVE disconnect 真正中断、total 未知继续下载+完成后回填、fetchParallel 检查 CANCELLED、更新弹窗加暂",
-  "publishedAt": "2027-01-01T09:38:00Z"
+  "versionName": "1.1.368",
+  "versionCode": 557,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v557/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v557/worktime-release.apk",
+  "sha256": "e870a90b4f7b3ff824a01d902a3084a00ca2872eaca521ed428edcbb54477ec1",
+  "notes": "v1.1.368 版本递增（无功能改动，供真机测试）",
+  "publishedAt": "2027-01-01T09:51:36Z"
 }
