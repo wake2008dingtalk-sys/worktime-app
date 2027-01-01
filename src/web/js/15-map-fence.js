@@ -659,18 +659,18 @@ function buildRadarFanIcon(rpx) {
     g.moveTo(c, c);
     g.arc(c, c, R, a0, a1);
     g.closePath();
-    g.fillStyle = "rgba(111,168,224," + (0.02 + 0.40 * Math.pow(t, 1.7)).toFixed(3) + ")";
+    g.fillStyle = "rgba(79,184,232," + (0.02 + 0.40 * Math.pow(t, 1.7)).toFixed(3) + ")";
     g.fill();
   }
   /* 前缘亮线，让扫描边有「刃」的实感 */
   g.beginPath(); g.moveTo(c, c); g.lineTo(c + R, c);
-  g.lineWidth = 1.6; g.strokeStyle = "rgba(200,230,255,0.95)"; g.stroke();
+  g.lineWidth = 1.6; g.strokeStyle = "rgba(205,240,255,0.97)"; g.stroke();
   return { url: cv.toDataURL("image/png"), size: S };
 }
 
 /* 工作点标记：沿用 v1.1.118 的「工地指示牌黄」倒三角 + 内嵌「工」字（同一份 SVG，
    只是从 BMap.Icon 换成 DOM 背景图，这样它才能和圈、扇面共用一个位移原点） */
-var WORK_PIN_SVG = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDQ0IDQwIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPgo8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMyQjNBOEMiLz4KPHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiMxRTJCNkUiLz4KPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTYyMDVFIi8+CjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0iZ2xvdyIgY3g9IjAuNSIgY3k9IjAuNSIgcj0iMC41Ij4KPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRkZGRkZGIiBzdG9wLW9wYWNpdHk9IjAuOCIvPgo8c3RvcCBvZmZzZXQ9IjAuNSIgc3RvcC1jb2xvcj0iIzlGQjhFOCIgc3RvcC1vcGFjaXR5PSIwLjM1Ii8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzlGQjhFOCIgc3RvcC1vcGFjaXR5PSIwIi8+CjwvcmFkaWFsR3JhZGllbnQ+CjwvZGVmcz4KPHBhdGggZD0iTTIyIDM4IEwyLjUgNC41IEg0MS41IFoiIGZpbGw9InVybCgjZykiIHN0cm9rZT0iIzg4OThDOCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjxwYXRoIGQ9Ik02IDYuNSBMMjAgMzMiIHN0cm9rZT0iI0M4RDRGMCIgc3Ryb2tlLXdpZHRoPSIxLjQiIHN0cm9rZS1vcGFjaXR5PSIwLjU1IiBmaWxsPSJub25lIi8+CjxlbGxpcHNlIGN4PSIyOCIgY3k9IjIzIiByeD0iOSIgcnk9IjYiIGZpbGw9InVybCgjZ2xvdykiLz4KPHRleHQgeD0iMjIiIHk9IjIxLjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjQzhDREQ4Ij7lt6U8L3RleHQ+Cjwvc3ZnPg==";
+var WORK_PIN_SVG = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDQ0IDQwIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPgo8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMxRTVDNzgiLz4KPHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiMxODUwNkEiLz4KPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMEMzODUwIi8+CjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0iZ2xvdyIgY3g9IjAuNSIgY3k9IjAuNSIgcj0iMC41Ij4KPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRkZGRkZGIiBzdG9wLW9wYWNpdHk9IjAuOCIvPgo8c3RvcCBvZmZzZXQ9IjAuNSIgc3RvcC1jb2xvcj0iI0NERUVGQyIgc3RvcC1vcGFjaXR5PSIwLjM1Ii8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0NERUVGQyIgc3RvcC1vcGFjaXR5PSIwIi8+CjwvcmFkaWFsR3JhZGllbnQ+CjwvZGVmcz4KPHBhdGggZD0iTTIyIDM4IEwyLjUgNC41IEg0MS41IFoiIGZpbGw9InVybCgjZykiIHN0cm9rZT0iIzVFQUVEOCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjxwYXRoIGQ9Ik02IDYuNSBMMjAgMzMiIHN0cm9rZT0iI0RDRTRGMCIgc3Ryb2tlLXdpZHRoPSIxLjQiIHN0cm9rZS1vcGFjaXR5PSIwLjYiIGZpbGw9Im5vbmUiLz4KPGVsbGlwc2UgY3g9IjI4IiBjeT0iMjMiIHJ4PSI5IiByeT0iNiIgZmlsbD0idXJsKCNnbG93KSIvPgo8dGV4dCB4PSIyMiIgeT0iMjEuNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNEQ0U0RUMiPuW3pTwvdGV4dD4KPC9zdmc+";
 
 function radarFanTransform(deg) {
   /* 位图的前缘固定在正东、尾迹画在顺时针侧；CSS 的 rotate 正角也是顺时针，
@@ -1252,10 +1252,10 @@ function adoptFenceCircle() {
     if (fenceCircleChecked) return;          /* 已经判过且失败过，不再重试 */
     fenceCircleChecked = true;
     fenceCircle = new BMap.Circle(radarCenterBd, radarRadiusM, {
-      strokeColor: "#6FA8E0",
+      strokeColor: "#4FB8E8",
       strokeWeight: 2,
       strokeOpacity: 1,
-      fillColor: "#6FA8E0",
+      fillColor: "#4FB8E8",
       fillOpacity: 0
     });
     bmap.addOverlay(fenceCircle);
@@ -2004,8 +2004,8 @@ function drawMap(time) {
   if (rPx > 3) {
     // 外圈：冰蓝细实线 + 淡填充
     g.beginPath(); g.arc(fc.x, fc.y, rPx, 0, Math.PI * 2);
-    g.fillStyle = "rgba(111,168,224,.05)"; g.fill();
-    g.strokeStyle = "rgba(111,168,224,.85)"; g.lineWidth = 2; g.stroke();
+    g.fillStyle = "rgba(79,184,232,.05)"; g.fill();
+    g.strokeStyle = "rgba(79,184,232,.95)"; g.lineWidth = 2; g.stroke();
     // 外圈白色纺锤形高光斑（沿弧线短条 + 辉光）
     g.save();
     g.shadowColor = "rgba(255,255,255,.8)"; g.shadowBlur = 6;
@@ -2016,7 +2016,7 @@ function drawMap(time) {
     g.restore();
     // 内圈：同心，半径约 60%，冰蓝细实线（略淡）
     g.beginPath(); g.arc(fc.x, fc.y, rPx * 0.60, 0, Math.PI * 2);
-    g.strokeStyle = "rgba(158,200,236,.6)"; g.lineWidth = 1.5; g.stroke();
+    g.strokeStyle = "rgba(126,212,244,.62)"; g.lineWidth = 1.5; g.stroke();
     // 内圈白色纺锤形高光斑
     g.save();
     g.shadowColor = "rgba(255,255,255,.7)"; g.shadowBlur = 5;
@@ -2026,15 +2026,15 @@ function drawMap(time) {
     });
     g.restore();
   }
-  // 工作点标记：中央蓝紫液态玻璃倒三角 + 灰白「工」字 + 斜向椭圆高光缓慢流动（v1.1.357 换掉旧红圆点）
+  // 工作点标记：中央冰晶深液态玻璃倒三角 + 灰白「工」字 + 多层高光缓慢流动（v1.1.357 换掉旧红圆点）
   {
     const tipY = fc.y, topY = fc.y - 32, halfW = 20;
     const grad = g.createLinearGradient(fc.x, topY, fc.x, tipY);
-    grad.addColorStop(0, "#2B3A8C");
-    grad.addColorStop(0.5, "#1E2B6E");
-    grad.addColorStop(1, "#16205E");
+    grad.addColorStop(0, "#1E5C78");
+    grad.addColorStop(0.5, "#18506A");
+    grad.addColorStop(1, "#0C3850");
     g.save();
-    g.shadowColor = "rgba(10,15,40,.4)"; g.shadowBlur = 7; g.shadowOffsetY = 2;
+    g.shadowColor = "rgba(10,15,40,.42)"; g.shadowBlur = 8; g.shadowOffsetY = 2;
     g.beginPath();
     g.moveTo(fc.x, tipY);
     g.lineTo(fc.x - halfW, topY);
@@ -2042,30 +2042,55 @@ function drawMap(time) {
     g.closePath();
     g.fillStyle = grad; g.fill();
     g.restore();
-    // 亮色反光描边（玻璃质感）
-    g.strokeStyle = "#8898C8"; g.lineWidth = 1.6; g.lineJoin = "round"; g.stroke();
+    // 底部内发光（玻璃透光感）
+    const ig = g.createLinearGradient(fc.x, topY, fc.x, tipY);
+    ig.addColorStop(0, "rgba(255,255,255,0)");
+    ig.addColorStop(1, "rgba(90,170,215,.42)");
+    g.beginPath();
+    g.moveTo(fc.x, tipY);
+    g.lineTo(fc.x - halfW, topY);
+    g.lineTo(fc.x + halfW, topY);
+    g.closePath();
+    g.fillStyle = ig; g.fill();
+    // 反光描边（玻璃边缘）
+    g.strokeStyle = "#5EAED8"; g.lineWidth = 1.7; g.lineJoin = "round"; g.stroke();
     // 左侧反光边（沿左斜边的细长浅色条）
     g.save();
     g.beginPath();
     g.moveTo(fc.x - 17, topY + 3);
     g.lineTo(fc.x - 3, tipY - 3);
-    g.strokeStyle = "rgba(200,212,240,.5)"; g.lineWidth = 1.3; g.stroke();
+    g.strokeStyle = "rgba(220,240,255,.6)"; g.lineWidth = 1.4; g.stroke();
     g.restore();
-    // 斜向椭圆高光：中下部偏右，缓慢流动（玻璃折射感）
+    // 主高光：斜向椭圆，缓慢流动（玻璃折射感）
     const hx = Math.sin(time * 0.5) * 3;
     const hy = Math.cos(time * 0.35) * 2;
     const gx = fc.x + 6 + hx, gy = fc.y - 9 + hy;
-    const rgrad = g.createRadialGradient(gx, gy, 0, gx, gy, 11);
-    rgrad.addColorStop(0, "rgba(255,255,255,.75)");
-    rgrad.addColorStop(0.5, "rgba(159,184,232,.28)");
-    rgrad.addColorStop(1, "rgba(159,184,232,0)");
+    const rgrad = g.createRadialGradient(gx, gy, 0, gx, gy, 12);
+    rgrad.addColorStop(0, "rgba(255,255,255,.8)");
+    rgrad.addColorStop(0.4, "rgba(205,238,252,.3)");
+    rgrad.addColorStop(1, "rgba(205,238,252,0)");
     g.save();
     g.beginPath();
-    g.ellipse(gx, gy, 9, 6, -0.4, 0, Math.PI * 2);
+    g.ellipse(gx, gy, 10, 6.5, -0.4, 0, Math.PI * 2);
     g.fillStyle = rgrad; g.fill();
     g.restore();
+    // 次高光（右上小光斑，反向流动）
+    const gx2 = fc.x + 11 - hx * 0.5, gy2 = fc.y - 19 - hy * 0.5;
+    const rg2 = g.createRadialGradient(gx2, gy2, 0, gx2, gy2, 5);
+    rg2.addColorStop(0, "rgba(255,255,255,.5)");
+    rg2.addColorStop(1, "rgba(255,255,255,0)");
+    g.save();
+    g.beginPath();
+    g.arc(gx2, gy2, 5, 0, Math.PI * 2);
+    g.fillStyle = rg2; g.fill();
+    g.restore();
+    // 顶边细高光线（玻璃顶棱反光）
+    g.beginPath();
+    g.moveTo(fc.x - 16, topY + 1.5);
+    g.lineTo(fc.x + 16, topY + 1.5);
+    g.strokeStyle = "rgba(255,255,255,.5)"; g.lineWidth = 1; g.stroke();
     // 灰白「工」字
-    g.fillStyle = "#C8CDD8"; g.font = "bold 14px sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
+    g.fillStyle = "#DCE4EC"; g.font = "bold 14px sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
     g.fillText("工", fc.x, fc.y - 13);
   }
   g.fillStyle = "rgba(60,60,60,.8)"; g.font = "12px sans-serif"; g.textAlign = "center";

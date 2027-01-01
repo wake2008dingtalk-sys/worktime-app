@@ -1,0 +1,8 @@
+# 强制 LF：testbed 断言用 \n 精确匹配 index.html 换行，autocrlf 会把工作区转成 CRLF 导致测试红
+*.html text eol=lf
+*.js text eol=lf
+*.css text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.md text eol=lf
+sw.js text eol=lf
