@@ -42,8 +42,9 @@ window.__wtSilent = function () { return _SILENT_RING.slice(); };
 const NET_ALLOWLIST = [
   "api.bigdatacloud.net", "api.github.com", "api.ipify.org",
   "api.map.baidu.com", "cdn.jsdelivr.net", "ghfast.top",
-  "github.com", "lbsyun.baidu.com", "nominatim.openstreetmap.org",
-  "open.bigmodel.cn", "raw.githubusercontent.com",
+  "gh-proxy.com", "github.com", "lbsyun.baidu.com",
+  "nominatim.openstreetmap.org", "open.bigmodel.cn",
+  "raw.githubusercontent.com", "tencentcloudapi.com",
   "wake2008dingtalk-sys.github.io", "www.baidu.com"
 ];
 function netAllowed(url) {

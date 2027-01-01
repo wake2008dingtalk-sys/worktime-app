@@ -145,6 +145,8 @@
    ghfast 不代理 github.io（实测 403），别把这两个拼在一起。 */
 var UPD_META_URL = "https://wake2008dingtalk-sys.github.io/worktime-app/version.json";
 var UPD_SOURCES = [
+  /* v1.1.376：gh-proxy 镜像最稳（与 APK 下载同一条线路），放最前优先竞速 */
+  "https://gh-proxy.com/https://raw.githubusercontent.com/wake2008dingtalk-sys/worktime-app/gh-pages/version.json",
   "https://ghfast.top/https://raw.githubusercontent.com/wake2008dingtalk-sys/worktime-app/gh-pages/version.json",
   UPD_META_URL,
   "https://cdn.jsdelivr.net/gh/wake2008dingtalk-sys/worktime-app@gh-pages/version.json"
