@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.351",
-  "versionCode": 540,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v540/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v540/worktime-release.apk",
-  "sha256": "07faade655d489b81bd2da68e57be4736bb764d3aa4363412b152d516c13a55a",
-  "notes": "v1.1.351 按优缺点评估改进：清 qc 28/2 旧账（删 AI 残留死代码 + 注释字面量）→ 体检 14/14；普通形态 C 夜航深蓝 记录表/月表跟随主题；F126；守卫 test_v1351",
-  "publishedAt": "2027-01-01T00:54:35Z"
+  "versionName": "1.1.352",
+  "versionCode": 541,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v541/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v541/worktime-release.apk",
+  "sha256": "d14a2c5c9f7c27d99c8e4fdd29a1943c5efcfc92a0cdf2bf83c7810f1fe317a2",
+  "notes": "v1.1.352 普通用户区数据表与主题匹配：01-core.css 加 [data-normal-skin] 通用块（#rec-table/.month-table 透明底+皮肤变量+工时/金额加粗+标签色块+合计条，",
+  "publishedAt": "2027-01-01T01:36:37Z"
 }
