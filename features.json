@@ -1900,5 +1900,19 @@
     "platforms": [
       "android"
     ]
+  },
+  {
+    "id": "F131",
+    "group": "更新机制",
+    "name": "更新通知 + 后台自动更新",
+    "entry": "设置页「检查更新」手动检查弹窗；自动检查发现新版 → 系统通知栏提示 + 后台自动下载 → 下载完成自动拉起系统安装器",
+    "impl": "原生 Updater 加 notify(PluginCall)（NotificationHelper.notifyEvent 事件渠道）；22-back-update-net.js 加 updNotify/autoStartUpdate/pollAutoUpdateProgress：checkUpdate 自动分支发现新版时发通知「发现新版本」+ autoStartUpdate 直接 downloadAndInstall（不弹窗），pollAutoUpdateProgress 轮询 done/ready→通知「已就绪」+autoDone、need_permission/hash_failed/failed/install_failed→通知失败；手动分支仍 showUpdateDialog，已 autoDone 时点「立即更新」直接 install 不重下；updState 加 autoDone/autoPollTimer",
+    "storage": "",
+    "sync": false,
+    "since": "1.1.356",
+    "desc": "v1.1.356：新版本更新改为「有通知 + 后台自动更新」——自动检查发现新版时系统通知栏发提示，并自动在后台下载，下载完成后自动拉起系统安装器，全程不打断使用；手动「检查更新」仍弹窗看详情。",
+    "platforms": [
+      "android"
+    ]
   }
 ]

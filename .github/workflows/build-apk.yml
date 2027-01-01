@@ -2822,6 +2822,19 @@ jobs:
                   call.resolve(r);
               }
 
+              /* v1.1.356：更新通知 —— 发现新版/后台下载完成时给系统通知栏发一条，
+                 让用户不在应用内也知道有新版（复用 NotificationHelper 的事件通知渠道）。 */
+              @PluginMethod
+              public void notify(final PluginCall call) {
+                  String title = call.getString("title");
+                  String body = call.getString("body");
+                  if (title == null || title.length() == 0) { call.reject("no title"); return; }
+                  NotificationHelper.notifyEvent(getContext(), title, body == null ? "" : body);
+                  JSObject r = new JSObject();
+                  r.put("ok", true);
+                  call.resolve(r);
+              }
+
               private static String sha256Of(File f) {
                   java.io.FileInputStream in = null;
                   try {

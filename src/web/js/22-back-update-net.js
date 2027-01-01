@@ -156,7 +156,9 @@ var updState = {
   /* v1.1.198：可观测——最后一次检查用了哪个源、多久、什么时候、试了几次 */
   /* v1.1.201：补 retryIdx（失败补查用的是它，不显式声明会一直是 undefined 起点）与 srcLog（每个源的实际耗时/返回版本） */
   checking: false, lastSrc: "", lastMs: 0, lastAt: 0, tries: 0, fails: 0, lastErr: "",
-  retryIdx: 0, srcLog: []
+  retryIdx: 0, srcLog: [],
+  /* v1.1.356：后台自动更新状态——autoDone 防同一版本重复下载；autoPollTimer 后台轮询句柄 */
+  autoDone: false, autoPollTimer: null
 };
 /* v1.1.201：把每个源的「耗时 + 它自己说最新是哪个版本」记下来 */
 function updLogSrc(url, ms, ver) {
@@ -214,6 +216,61 @@ function updPlugin() {
     }
   } catch (e) { Logger.warn("Updater 注册失败:", e && e.message); }
   return null;
+}
+/* v1.1.356：给系统通知栏发一条更新相关通知（走原生 Updater.notify） */
+function updNotify(title, body) {
+  return updCall("notify", { title: title, body: body || "" }).catch(function (e) {
+    Logger.warn("更新通知失败:", e && e.message);
+  });
+}
+/* v1.1.356：后台自动更新 —— 自动检查发现新版后直接开下，不弹窗；
+   下载完原生会自动拉起安装器，全程只靠通知告知用户。手动检查不走这里。 */
+function autoStartUpdate(meta) {
+  if (updState.downloading || updState.autoDone) return;
+  if (!meta || !meta.apk) return;
+  try { if (window.wtFlushBeforeUpdate) window.wtFlushBeforeUpdate(); } catch (e) {}
+  updState.downloading = true;
+  updState.startedAt = Date.now();
+  updState.triedMirror = false;
+  updState.triedDirect = false;
+  var urlList = [];
+  if (meta.apkMirror) urlList.push(meta.apkMirror);
+  if (meta.apk) { if (urlList.indexOf(meta.apk) < 0) urlList.push(meta.apk); }
+  updCall("downloadAndInstall", { url: meta.apkMirror || meta.apk, urls: urlList, sha256: meta.sha256 || "" })
+    .then(function () { pollAutoUpdateProgress(); })
+    .catch(function (e) {
+      updState.downloading = false;
+      Logger.warn("后台自动更新启动失败:", e && e.message);
+    });
+}
+/* 后台下载的进度轮询：静默（不弹窗不 toast），只在结束/失败时发通知 */
+function pollAutoUpdateProgress() {
+  clearInterval(updState.autoPollTimer);
+  updState.autoPollTimer = setInterval(function () {
+    updCall("progress").then(function (p) {
+      if (!p) return;
+      var st = p.status;
+      if (st === "done" || st === "ready") {
+        clearInterval(updState.autoPollTimer);
+        updState.downloading = false;
+        updState.autoDone = true;
+        updNotify("WorkTime 新版本已就绪", "v" + ((updState.latest && updState.latest.versionName) || "") + " 已下载完成，正在打开安装器");
+        return;
+      }
+      if (st === "need_permission") {
+        clearInterval(updState.autoPollTimer);
+        updState.downloading = false;
+        updNotify("WorkTime 更新需要授权", "已下载完成，请在设置里允许「安装未知应用」后重试");
+        return;
+      }
+      if (st === "hash_failed" || st === "failed" || st === "install_failed") {
+        clearInterval(updState.autoPollTimer);
+        updState.downloading = false;
+        updNotify("WorkTime 更新失败", (p.error || "网络或文件校验失败") + "，稍后会自动重试");
+        return;
+      }
+    }).catch(function () {});
+  }, 500);
 }
 function setUpdHint(txt) {
   var el = document.getElementById("update-hint");
@@ -335,7 +392,14 @@ function checkUpdate(manual, quick) {
         var hint = document.getElementById("update-hint");
         if (hint) { hint.textContent = "有新版本 v" + meta.versionName; hint.style.color = "var(--warn)"; }
         if (!manual && skip === meta.versionName) return;
-        showUpdateDialog(meta);
+        if (manual) {
+          /* 手动「检查更新」：弹窗看详情，由用户点「立即更新/稍后」 */
+          showUpdateDialog(meta);
+        } else {
+          /* 自动检查：发系统通知 + 后台自动下载，下载完原生自动拉起安装器，全程不打扰 */
+          updNotify("发现新版本 v" + meta.versionName, "正在后台下载，完成后自动弹出安装界面");
+          autoStartUpdate(meta);
+        }
       } else if (manual) {
         setUpdHint("已是最新 v" + APP_VERSION + " · " + new Date().toTimeString().slice(0, 5));
         var h2 = document.getElementById("update-hint");
@@ -456,6 +520,9 @@ function pollUpdateProgress() {
         pct.textContent = "下载完成，正在打开安装器…";
         clearInterval(updState.pollTimer);
         updState.downloading = false;
+        updState.autoDone = true;
+        /* v1.1.356：下载完成也发一条系统通知，双保险（用户可能已切走） */
+        updNotify("WorkTime 新版本已就绪", "v" + ((updState.latest && updState.latest.versionName) || "") + " 已下载完成，正在打开安装器");
         try {
           var secs = Math.max(1, Math.round((Date.now() - (updState.startedAt || Date.now())) / 1000));
           var mbs = (p.total > 0 ? (p.total / 1048576 / secs) : 0).toFixed(2);
@@ -531,6 +598,13 @@ window.wtFlushBeforeUpdate = function() {
     var meta = updState.latest;
     if (!meta || !meta.apk) { toast("缺少下载地址", "warn"); return; }
     if (updState.downloading) { toast("正在下载中，请稍候", "warn", 1200); return; }
+    if (updState.autoDone) {
+      /* v1.1.356：后台已下载完成，直接拉起安装器，不再重复下载 */
+      try { if (window.wtFlushBeforeUpdate) window.wtFlushBeforeUpdate(); } catch (e) {}
+      updCall("install").then(function () { toast("已重新拉起安装器", "ok"); })
+        .catch(function (e) { toast("安装失败：" + ((e && e.message) || e), "bad"); });
+      return;
+    }
     if (now.textContent === "重试安装") {
       try { if (window.wtFlushBeforeUpdate) window.wtFlushBeforeUpdate(); } catch (e) {}
       updCall("install").then(function () { toast("已重新拉起安装器", "ok"); })
