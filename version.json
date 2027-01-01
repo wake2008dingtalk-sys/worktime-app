@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.371",
-  "versionCode": 560,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v560/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v560/worktime-release.apk",
-  "sha256": "ff728affca3f6afb2901eac4088f102ca08f171e1fce2d22f90a7df7e8382d16",
-  "notes": "v1.1.371 修复下载续传损坏与慢网失败：续传 200 删重下、416 视为完成交 sha256、探测超时 10s/15s",
-  "publishedAt": "2027-01-01T10:32:50Z"
+  "versionName": "1.1.372",
+  "versionCode": 561,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v561/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v561/worktime-release.apk",
+  "sha256": "2430dfa2b88ff927a8f146ca49e98b4cedea10660aa55b62ad306d707a569897",
+  "notes": "v1.1.372 版本递增（无功能改动，供真机测试）",
+  "publishedAt": "2027-01-01T10:44:16Z"
 }
