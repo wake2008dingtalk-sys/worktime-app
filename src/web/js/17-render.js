@@ -906,33 +906,21 @@ function saveEditShift() {
    —— 写 dayConfigMap（userEdited）+ 同步该日记录快照 + 保存 + 刷新 */
 function applyDayShiftEdit(dk, newStart, newEnd) {
   const base = dayConfigOf(dk);
-  const cfg = Object.assign({}, base, {
+  /* v1.1.353：修正打卡时刻走 applyDayCfgChange；partial 只把上下班/午休/休日 merge 进记录快照，
+     不整份覆盖（rate/mode/hours 保持原快照，避免改时间把时薪/计费模式一起改掉） */
+  var _dcEdit = applyDayCfgChange(dk, {
     start: newStart || base.start,
     end: newEnd || base.end,
     breakMin: (base.breakMin != null ? base.breakMin : (parseInt(DB.breakMin, 10) || 30)),
-    off: !!base.off,
-    userEdited: true,
-    src: "record",         /* v1.1.195：来自记录页「修正打卡时刻」，不进「已修改的日期」 */
-    editedAt: Date.now()
-  });
-  DB.dayConfigMap = DB.dayConfigMap || {};
-  DB.dayConfigMap[dk] = cfg;
+    off: !!base.off
+  }, { userEdited: true, src: "record", partial: ["start", "end", "breakMin", "off"], sync: true });
 
   /* v1.1.194：这条「修正打卡时刻」的路同样要收口。
      rule 27：改口径要清点**所有能改这一天的入口**——补录、改账面班次、修正打卡时刻，
      三条路只要有一条不清假期标记，用户在假期日改完就还是「—」。 */
   try { _lastDayEditDup = dedupeDayShifts(dk); } catch (e) { _lastDayEditDup = 0; }
 
-  let touched = 0;
-  (DB.records || []).forEach(function (r) {
-    if (!r || r.deleted) return;
-    if ((r.dateKey || dateKey(new Date(r.time))) !== dk) return;
-    r.cfg = Object.assign({}, r.cfg || {}, {
-      start: cfg.start, end: cfg.end, breakMin: cfg.breakMin, off: cfg.off
-    });
-    r.updatedAt = Date.now();
-    touched++;
-  });
+  let touched = _dcEdit.records || 0;
 
   _lastDayEditHol = clearHolidayMark(dk);
 

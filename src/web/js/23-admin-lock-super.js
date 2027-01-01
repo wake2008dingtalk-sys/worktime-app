@@ -1457,26 +1457,12 @@ function wtAdminLockGate(proceed) {
             const v = String(newEnd).trim();
             if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(v)) { toast("时间格式不对（应为 HH:mm），未修改", "warn", 5000); return; }
             DB.dayConfigMap = DB.dayConfigMap || {};
-            const baseCfg = dayConfigOf(info.dk);
-            DB.dayConfigMap[info.dk] = Object.assign({}, baseCfg, {
-              end: v,
-              frozen: info.dk < dateKey(new Date()),
-              userEdited: true,   /* v1.1.62：早退修正是用户确认过的按日修改，必须参与优先级 */
-              editedAt: Date.now()
-            });
-            /* v1.1.349：改了当天账面下班（dayConfigMap）还要同步当天记录的 cfg 快照 —— 否则 computeShifts
-               仍按签退那一刻的旧快照（end=设置下班）算，工时/早班判定都不变，toast「工时已重算」是假的。 */
+            /* v1.1.353：早退修正走 applyDayCfgChange 统一「写 dayConfigMap + 同步该日记录 cfg + 触发云上传」。
+               （1.349 曾漏同步：只改账面下班、记录快照没跟 → 工时/早班不变） */
             try {
-              var snapEF = recordCfgSnapshot(info.dk);
-              (DB.records || []).forEach(function (r) {
-                if (!r || r.deleted) return;
-                if ((r.dateKey || dateKey(new Date(r.time))) !== info.dk) return;
-                r.cfg = { start: snapEF.start, end: snapEF.end, breakMin: snapEF.breakMin, rate: snapEF.rate, mode: snapEF.mode, off: snapEF.off, hours: snapEF.hours };
-                r.updatedAt = Date.now();
-              });
+              applyDayCfgChange(info.dk, { end: v, frozen: info.dk < dateKey(new Date()) }, { userEdited: true, sync: true });
             } catch (eEF) { if (typeof _silent === "function") _silent("earlyLeave.syncCfg", eEF); }
             if (!saveDB()) { toast("保存失败", "bad"); return; }
-            try { if (window.CloudSync && typeof window.CloudSync.onRecordChange === "function") window.CloudSync.onRecordChange(); } catch (eEF2) {}
             syncNativeSettings();
             renderAll();
             toast("已把 " + info.dk + " 的账面下班改为 " + v + "，工时已重算", "ok", 6000);

@@ -1858,5 +1858,19 @@
     "platforms": [
       "android"
     ]
+  },
+  {
+    "id": "F128",
+    "group": "系统",
+    "name": "applyDayCfgChange 收口：统一写当天配置 + 同步记录快照",
+    "entry": "开发侧：src/web/js/05-snapshot.js 新增 syncDayRecordsCfg / applyDayCfgChange，6 个改当天配置入口改走它",
+    "impl": "新增 applyDayCfgChange(dk, patch, opts)：dayConfigOf(dk) 合并 patch → 写 DB.dayConfigMap[dk]（normalize breakMin、opts.userEdited/src/editedAt）→ syncDayRecordsCfg(dk, opts.partial, patch) 同步该日未删记录的 cfg 快照（partial 只 merge 指定字段，默认整份 recordCfgSnapshot）→ opts.sync!==false 时触发 CloudSync.onRecordChange；当日跟随/早退修正/单日班次编辑器/修正打卡时刻 改走它，周期班次 wtRuleApplyToToday 改走 syncDayRecordsCfg（不写 dayConfigMap 覆盖项）",
+    "storage": "",
+    "sync": true,
+    "since": "1.1.353",
+    "desc": "v1.1.353：把六处「写当天配置各自同步记录快照」的复制粘贴收成唯一入口 applyDayCfgChange / syncDayRecordsCfg，防止 1.348/1.349 式漏同步复发。",
+    "platforms": [
+      "android"
+    ]
   }
 ]

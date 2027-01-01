@@ -57,26 +57,14 @@ function _followTodayApplyDefaults(patch) {
         hours: (parseFloat(DB.dailyHours) || 8)
       };
     }
-    DB.dayConfigMap[today] = {
-      start: cfg.start, end: cfg.end, breakMin: cfg.breakMin, rate: cfg.rate,
-      mode: cfg.mode, off: false, hours: cfg.hours,
-      followToday: true, updatedAt: Date.now()
-    };
-    /* v1.1.348：今日跟随不能只写 dayConfigMap —— 今天已有记录的 cfg 快照也要同步成新值。
-       现场（2026-12-31）：上班后把下班 21:00 改成 22:00，设置页「每班工时」已是 14.5，
-       但记录仍 21:00 / 13.5h / ¥283.50 / 状态「正常」：rIn.cfg 还是签到时的 21:00 快照，
-       21:00 离开围栏原生 auto_early 签回的 out 被判 earlyOut = out.time < 快照.endMs → 21:00 < 21:00 不成立
-       → 不显示「早班」、工时按整班旧值算。同步快照后：早班判定用 22:00 → 21:00 < 22:00 → 早班，
-       工时按 上班→整点 扣午休，目标 14.5h。签退后 isTodayWorking 为假不会走到这里（今天定稿不动）。 */
+    /* v1.1.353：当日跟随也走 applyDayCfgChange 统一「写 dayConfigMap + 同步今天记录 cfg 快照 + 上传」。
+       （1.348 曾漏同步：改下班 21:00→22:00 后 in 记录 cfg 仍是 21:00 → 早班判定 21:00<21:00 不成立） */
     try {
-      if (!Array.isArray(DB.records)) DB.records = [];
-      var snapFollow = recordCfgSnapshot(today);
-      DB.records.forEach(function (r) {
-        if (!r || r.deleted) return;
-        if ((r.dateKey || dateKey(new Date(r.time))) !== today) return;
-        r.cfg = { start: snapFollow.start, end: snapFollow.end, breakMin: snapFollow.breakMin, rate: snapFollow.rate, mode: snapFollow.mode, off: snapFollow.off, hours: snapFollow.hours };
-        r.updatedAt = Date.now();
-      });
+      applyDayCfgChange(today, {
+        start: cfg.start, end: cfg.end, breakMin: cfg.breakMin, rate: cfg.rate,
+        mode: cfg.mode, off: false, hours: cfg.hours,
+        followToday: true, updatedAt: Date.now()
+      }, { userEdited: false, sync: false });
     } catch (eSC) { if (typeof _silent === "function") _silent("followToday.syncRecCfg", eSC); }
     return true;
   } catch (e) { if (typeof _silent === "function") _silent("followToday.apply", e); return false; }
@@ -162,14 +150,7 @@ function wtRuleApplyToToday() {
     info.rest = !!c.off;
     info.applied = true;
     if (c.off) return info;
-    var snap = recordCfgSnapshot(today);
-    (DB.records || []).forEach(function (r) {
-      if (!r || r.deleted) return;
-      if ((r.dateKey || dateKey(new Date(r.time))) !== today) return;
-      r.cfg = { start: snap.start, end: snap.end, breakMin: snap.breakMin, rate: snap.rate, mode: snap.mode, off: snap.off, hours: snap.hours };
-      r.updatedAt = Date.now();
-      info.records++;
-    });
+    info.records = syncDayRecordsCfg(today);   /* v1.1.353：只同步记录快照，不写 dayConfigMap（周期班次保存后今天无覆盖项） */
   } catch (e) { if (typeof _silent === "function") _silent("weekday.applyToday", e); }
   return info;
 }

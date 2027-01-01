@@ -25,6 +25,53 @@ function recordCfgSnapshot(dk, db) {
     hours: (c.hours != null ? parseFloat(c.hours) : parseFloat(db.dailyHours)) || 8
   };
 }
+/* v1.1.353：统一「写当天生效配置 + 同步该日记录快照 + 可选触发云上传」的唯一入口。
+   六个改当天配置的入口（当日跟随 / 早退修正 / 单日班次编辑器 / 修正打卡时刻 / 统计表改账面班次 / 周期班次）
+   都走这里（或 syncDayRecordsCfg），避免再出现「改了 dayConfigMap 忘了同步记录 cfg」这类 1.348/1.349 漏同步。
+   opts：{ userEdited, src, editedAt(默认 now，false 不写), sync(默认 true 触发 CloudSync.onRecordChange),
+          partial(数组：只把这几个字段 merge 进记录快照，不整份覆盖) } */
+function _pickFields(patch, keys) {
+  var p = {};
+  (keys || []).forEach(function (k) {
+    if (Object.prototype.hasOwnProperty.call(patch || {}, k)) p[k] = patch[k];
+  });
+  return p;
+}
+function syncDayRecordsCfg(dk, partialFields, patch) {
+  dk = dk || dateKey(new Date());
+  var snap = recordCfgSnapshot(dk);
+  var records = 0;
+  (DB.records || []).forEach(function (r) {
+    if (!r || r.deleted) return;
+    if ((r.dateKey || dateKey(new Date(r.time))) !== dk) return;
+    r.cfg = partialFields
+      ? Object.assign({}, r.cfg || {}, _pickFields(patch, partialFields))
+      : { start: snap.start, end: snap.end, breakMin: snap.breakMin, rate: snap.rate, mode: snap.mode, off: snap.off, hours: snap.hours };
+    r.updatedAt = Date.now();
+    records++;
+  });
+  return records;
+}
+function applyDayCfgChange(dk, patch, opts) {
+  opts = opts || {};
+  patch = patch || {};
+  dk = dk || dateKey(new Date());
+  if (!DB || typeof dayConfigOf !== "function") return { ok: false, records: 0 };
+  var base = dayConfigOf(dk) || {};
+  var cfg = Object.assign({}, base, patch);
+  if (cfg.breakMin != null) cfg.breakMin = Math.max(0, parseInt(cfg.breakMin) || 0);
+  if (opts.userEdited !== undefined) cfg.userEdited = !!opts.userEdited;
+  if (opts.src !== undefined) cfg.src = opts.src;
+  if (opts.editedAt !== false) cfg.editedAt = Date.now();
+  DB.dayConfigMap = DB.dayConfigMap || {};
+  DB.dayConfigMap[dk] = cfg;
+  var records = syncDayRecordsCfg(dk, opts.partial, patch);
+  if (opts.sync !== false && typeof window !== "undefined" && window.CloudSync && typeof window.CloudSync.onRecordChange === "function") {
+    try { window.CloudSync.onRecordChange(); } catch (e) {}
+  }
+  return { ok: true, cfg: cfg, records: records };
+}
+
 // 给缺少 cfg 的旧记录补快照（一次性，只加字段不改任何已存在的值）
 function backfillRecordCfg(db) {
   db = db || DB;
