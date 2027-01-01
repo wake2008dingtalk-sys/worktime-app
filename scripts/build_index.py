@@ -92,6 +92,11 @@ def _render(rel, no, desc, banner_on):
     if first.startswith('<!DOCTYPE'):
         b = _banner(no, rel, desc, 'html')
         return '\n'.join([first, b] + lines[1:])
+    if first.startswith('<!--'):
+        # HTML 注释开头的片段（如 js/27-privacy-docs.js）：banner 也必须用 HTML 注释，
+        # 否则 JS 注释 /* */ 落在 HTML 正文里会被浏览器当文字显示出来
+        b = _banner(no, rel, desc, 'html')
+        return b + '\n' + raw
     if first.startswith('<') and not first.startswith('<!') or rel.startswith(('body/', 'templates/', '00-head')):
         b = _banner(no, rel, desc, 'html')
         return b + '\n' + raw
