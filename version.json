@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.375",
-  "versionCode": 564,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v564/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v564/worktime-release.apk",
-  "sha256": "52cda1fed87c21b94807bf4280cac3303bb0fd60d79e7a58ca56edf580cf28c6",
-  "notes": "v1.1.375 网络防火墙（fetch 白名单拦截）+ 安全加固（checkSecurity 防调试/签名哈希）；F134；守卫 test_v1375",
-  "publishedAt": "2027-01-01T13:48:58Z"
+  "versionName": "1.1.376",
+  "versionCode": 565,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v565/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v565/worktime-release.apk",
+  "sha256": "9df1e743cdeb7cb6757fa608119161709b628558303de5dc70ec362355262b88",
+  "notes": "v1.1.376 检查更新加 gh-proxy 镜像源 + 防火墙白名单补 tencentcloudapi.com（修复超管设备列表被误拦）",
+  "publishedAt": "2027-01-01T14:30:29Z"
 }
