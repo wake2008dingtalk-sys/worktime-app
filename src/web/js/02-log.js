@@ -44,14 +44,17 @@ const NET_ALLOWLIST = [
   "api.map.baidu.com", "cdn.jsdelivr.net", "ghfast.top",
   "gh-proxy.com", "github.com", "lbsyun.baidu.com",
   "nominatim.openstreetmap.org", "open.bigmodel.cn",
-  "raw.githubusercontent.com", "tencentcloudapi.com",
+  "raw.githubusercontent.com", "tcb.cloud.tencent.com",
+  "tcloudbasegateway.com", "tencentcloudapi.com",
   "wake2008dingtalk-sys.github.io", "www.baidu.com"
 ];
 function netAllowed(url) {
   try {
     const u = String(url || "");
     if (!/^https?:\/\//i.test(u)) return true;
-    const host = u.replace(/^https?:\/\//i, "").split("/")[0].split(":")[0].toLowerCase();
+    /* v1.1.377：host 提取必须把 / ? # 都当边界——否则带查询串但无路径的 URL（如 api.ipify.org?format=json）
+       会把 ?format=json 一并算进 host，导致白名单误判拦截。 */
+    const host = u.replace(/^https?:\/\//i, "").split(/[/?#]/)[0].split(":")[0].toLowerCase();
     for (let i = 0; i < NET_ALLOWLIST.length; i++) {
       const a = NET_ALLOWLIST[i];
       if (host === a || host.endsWith("." + a)) return true;
