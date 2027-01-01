@@ -2595,9 +2595,10 @@ jobs:
               private static volatile long TOT = 0;
               private static volatile String ST = "idle";
               private static volatile boolean CANCELLED = false;
-              /* v1.1.367：活动下载连接 —— 取消下载时 disconnect 真正中断阻塞的 I/O（interrupt 对网络读无效） */
+              /* v1.1.371：活动下载连接 —— 取消下载时 disconnect 真正中断阻塞的 I/O（interrupt 对网络读无效） */
               private static volatile HttpURLConnection ACTIVE = null;
-              private Thread worker = null;
+              /* v1.1.373：worker 也 static —— 与 DL/TOT/ST/CANCELLED 状态一致，防止多实例下状态不共享导致竞态 */
+              private static Thread worker = null;
 
               private File apkFile() {
                   return new File(getContext().getExternalFilesDir(null), "WorkTime-update.apk");
@@ -2625,7 +2626,7 @@ jobs:
                       return;
                   }
 
-                  DL.set(0); TOT = 0; ST = "running"; CANCELLED = false;
+                  DL.set(0); TOT = 0; ST = "running"; CANCELLED = false; ERR = "";
                   final File target = apkFile();
                   final String expectSha = call.getString("sha256");
                   worker = new Thread(new Runnable() {
@@ -2804,6 +2805,7 @@ jobs:
                                               long remaining = want - written;
                                               while (remaining > 0 &&
                                                      (n = in.read(buf, 0, (int) Math.min(buf.length, remaining))) > 0) {
+                                                  if (CANCELLED) { break; }
                                                   f.write(buf, 0, n);
                                                   DL.addAndGet(n);
                                                   written += n;
