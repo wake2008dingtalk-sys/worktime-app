@@ -35,3 +35,45 @@ function fmtClock(ts) {
   const d = new Date(ts);
   return `${fmtTime(ts)}:${String(d.getSeconds()).padStart(2, "0")}`;
 }
+/* v1.1.354：普通区自定义确认弹窗（跟随主题，返回 Promise<boolean>；节点缺失回落原生 confirm） */
+var _wtConfirmResolve = null;
+function wtConfirmBox(msg, opts) {
+  opts = opts || {};
+  return new Promise(function (resolve) {
+    try {
+      if (typeof document === "undefined") { resolve(window.confirm(msg)); return; }
+      var mask = document.getElementById("wt-confirm-mask");
+      if (!mask) { resolve(window.confirm(msg)); return; }
+      var t = document.getElementById("wt-confirm-title");
+      var m = document.getElementById("wt-confirm-msg");
+      var ic = document.getElementById("wt-confirm-ic");
+      var okb = document.getElementById("wt-confirm-ok");
+      var ckb = document.getElementById("wt-confirm-cancel");
+      if (t) t.textContent = opts.title || "确认";
+      if (m) m.textContent = String(msg == null ? "" : msg);
+      if (ic) ic.className = "wt-confirm-ic" + (opts.danger ? " danger" : "");
+      if (okb) { okb.textContent = opts.ok || "确定"; okb.className = "fbtn primary wt-confirm-ok" + (opts.danger ? " danger" : ""); }
+      if (ckb) ckb.textContent = opts.cancel || "取消";
+      _wtConfirmResolve = resolve;
+      mask.classList.add("on");
+    } catch (e) { resolve(window.confirm(msg)); }
+  });
+}
+function wtConfirmClose(val) {
+  if (typeof document !== "undefined") {
+    var mask = document.getElementById("wt-confirm-mask");
+    if (mask) mask.classList.remove("on");
+  }
+  var r = _wtConfirmResolve; _wtConfirmResolve = null;
+  if (r) r(!!val);
+}
+(function () {
+  if (typeof document === "undefined") return;
+  var mask = document.getElementById("wt-confirm-mask");
+  if (!mask || mask.__wtConfirmBound) return;
+  mask.__wtConfirmBound = 1;
+  var ok = document.getElementById("wt-confirm-ok"), cancel = document.getElementById("wt-confirm-cancel");
+  if (ok) ok.addEventListener("click", function () { wtConfirmClose(true); });
+  if (cancel) cancel.addEventListener("click", function () { wtConfirmClose(false); });
+  mask.addEventListener("click", function (e) { if (e.target === mask) wtConfirmClose(false); });
+})();

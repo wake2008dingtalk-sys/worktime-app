@@ -1872,5 +1872,19 @@
     "platforms": [
       "android"
     ]
+  },
+  {
+    "id": "F129",
+    "group": "外观",
+    "name": "普通区 3 处原生 confirm 换自定义弹窗（跟随主题）",
+    "entry": "普通形态：定位权限被拒→去设置确认、设置-同步-解除绑定、设置-更多-退出登录",
+    "impl": "新增 #wt-confirm-mask 居中卡片（body/02-datamgr-dialogs.html）+ 01-core.css 主题变量样式（panel/line2/txt/dim/warn/bad；danger 红键）+ 03-util.js 的 wtConfirmBox(msg,{title,ok,cancel,danger}) 返回 Promise 与 wtConfirmClose，节点缺失回落 window.confirm；三处调用改为 wtConfirmBox：定位权限(ok=去设置)、解除绑定(danger)、退出登录(danger)；超管形态继续用 wtConfirmTerm 终端确认",
+    "storage": "",
+    "sync": false,
+    "since": "1.1.354",
+    "desc": "v1.1.354：普通用户区的 3 处系统原生白框（定位权限、解除绑定、退出登录）换成跟随皮肤的自定义确认弹窗。",
+    "platforms": [
+      "android"
+    ]
   }
 ]

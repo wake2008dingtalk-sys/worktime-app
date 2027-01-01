@@ -1093,4 +1093,15 @@ html:not([data-mode="super"])[data-normal-skin="c"] .month-table .sum-row td{bac
 html:not([data-mode="super"])[data-normal-skin="c"] .m-sum{background:var(--panel2);color:var(--txt)}
 html:not([data-mode="super"])[data-normal-skin="c"] .m-sum-k{color:var(--txt)}
 html:not([data-mode="super"])[data-normal-skin="c"] .m-sum-v{color:var(--dim)}
+/* ===== v1.1.354：普通区自定义确认弹窗（跟随主题） ===== */
+.wt-confirm-mask{position:fixed;inset:0;z-index:1150;display:none;align-items:center;justify-content:center;padding:0 30px;background:rgba(0,0,0,.5)}
+.wt-confirm-mask.on{display:flex}
+.wt-confirm-card{width:100%;max-width:320px;background:var(--panel);border:1px solid var(--line2);border-radius:18px;padding:20px 18px 16px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.wt-confirm-ic{width:44px;height:44px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:700;background:rgba(245,158,11,.14);color:var(--warn)}
+.wt-confirm-ic.danger{background:rgba(248,113,113,.14);color:var(--bad)}
+.wt-confirm-title{font-size:15.5px;font-weight:650;color:var(--txt);margin-bottom:8px}
+.wt-confirm-msg{font-size:12.5px;line-height:1.75;color:var(--dim);white-space:pre-line}
+.wt-confirm-acts{display:flex;gap:10px;margin-top:16px}
+.wt-confirm-acts button{flex:1;height:42px;border-radius:12px;font-size:13.5px;font-weight:600}
+.wt-confirm-ok.danger{background:var(--bad)!important;color:#fff!important;border:0!important;box-shadow:none!important}
 </style>

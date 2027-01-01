@@ -1040,7 +1040,8 @@
       $("#btn-self-check").addEventListener("click", function() { cloudSelfCheck(); });
       $("#btn-verify-bind").addEventListener("click", function() { verifyBindStatus(); });
       $("#btn-unbind").addEventListener("click", () => {
-        if (confirm("确定解除绑定吗？解绑后数据不再同步")) {
+        wtConfirmBox("确定解除绑定吗？解绑后数据不再同步", { title: "解除绑定", ok: "确认解绑", danger: true }).then(function (ok) {
+          if (!ok) return;
           cloudSyncState.isLoggedIn = false;
           cloudSyncState.openid = "";
           localStorage.removeItem("cloud_openid");
@@ -1051,7 +1052,7 @@
           stopAutoSync();
           renderCloudBindStatus();
           toast("已解除绑定", "ok");
-        }
+        });
       });
     } else {
       const bindCode = generateBindQR();

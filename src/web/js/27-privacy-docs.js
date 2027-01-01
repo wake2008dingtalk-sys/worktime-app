@@ -145,8 +145,10 @@
     var ulBtn = $("wt-user-logout");
     if (ulBtn) ulBtn.addEventListener("click", function () {
       wtUserLogoutSync();
-      if (!window.confirm("退出登录？\n退出后本机清除登录授权，回到授权锁屏；再次进入需要重新输入授权码（或由超级管理员重新授权）。\n本机打卡记录与设置不会删除。")) return;
-      wtUserLogoutNow();
+      wtConfirmBox("退出登录？\n退出后本机清除登录授权，回到授权锁屏；再次进入需要重新输入授权码（或由超级管理员重新授权）。\n本机打卡记录与设置不会删除。", { title: "退出登录", ok: "确认退出", danger: true }).then(function (ok) {
+        if (!ok) return;
+        wtUserLogoutNow();
+      });
     });
 
     var sdkBtn = $("btn-sdk-list"), sdkDlg = $("dlg-sdk"), sdkClose = $("sdk-close");

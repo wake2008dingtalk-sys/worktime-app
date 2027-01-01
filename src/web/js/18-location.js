@@ -106,10 +106,11 @@ function startBrowserGPS() {
     err => {
       if (err.code === 1) {
         toast("定位权限未开启，请前往系统设置开启", "bad");
-        const go = confirm("是否前往系统设置开启定位权限？");
-        if (go) {
-          window.location.href = "intent:#Intent;action=android.settings.APPLICATION_DETAILS_SETTINGS;package=com.worktime.tracker;end";
-        }
+        wtConfirmBox("是否前往系统设置开启定位权限？", { title: "定位权限", ok: "去设置" }).then(function (go) {
+          if (go) {
+            window.location.href = "intent:#Intent;action=android.settings.APPLICATION_DETAILS_SETTINGS;package=com.worktime.tracker;end";
+          }
+        });
       } else {
         toast("GPS 失败: " + (err.message || err.code), "bad");
       }
