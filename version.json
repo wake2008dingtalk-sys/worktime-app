@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.364",
-  "versionCode": 553,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v553/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v553/worktime-release.apk",
-  "sha256": "31593cf1028e630f6c5f1c877420cbe2a62e3d0114428894883480e67af2973b",
-  "notes": "v1.1.364 工时统计砍掉「近7天」选项，默认「本月」",
-  "publishedAt": "2027-01-01T08:32:40Z"
+  "versionName": "1.1.365",
+  "versionCode": 554,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v554/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v554/worktime-release.apk",
+  "sha256": "b619b533bea3384a3a1fdcfddd51a66ea9c2a1d17401080d3d5012936b34a711",
+  "notes": "v1.1.365 修复更新通知堆积：自动分支不再发独立「发现新版」通知，进度/结果复用固定ID，结果先清进度通知；进度 body 按 total 已知分支",
+  "publishedAt": "2027-01-01T08:51:29Z"
 }
