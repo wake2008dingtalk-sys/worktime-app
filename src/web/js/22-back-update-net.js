@@ -248,11 +248,11 @@ function updPauseDownload() {
 function updResumeDownload() {
   if (updState.downloading || updState.autoDone) return;
   updState.paused = false;
-  autoStartUpdate(updState.latest);
+  autoStartUpdate(updState.latest, true);
 }
 /* v1.1.356：后台自动更新 —— 自动检查发现新版后直接开下，不弹窗；
    下载完原生会自动拉起安装器，全程只靠通知告知用户。手动检查不走这里。 */
-function autoStartUpdate(meta) {
+function autoStartUpdate(meta, resume) {
   if (updState.downloading || updState.autoDone) return;
   if (!meta || !meta.apk) return;
   try { if (window.wtFlushBeforeUpdate) window.wtFlushBeforeUpdate(); } catch (e) {}
@@ -263,7 +263,8 @@ function autoStartUpdate(meta) {
   var urlList = [];
   if (meta.apkMirror) urlList.push(meta.apkMirror);
   if (meta.apk) { if (urlList.indexOf(meta.apk) < 0) urlList.push(meta.apk); }
-  updCall("downloadAndInstall", { url: meta.apkMirror || meta.apk, urls: urlList, sha256: meta.sha256 || "" })
+  /* v1.1.374：resume=true 续传（保留已下部分），否则新下载（原生会先删旧 APK） */
+  updCall("downloadAndInstall", { url: meta.apkMirror || meta.apk, urls: urlList, sha256: meta.sha256 || "", resume: !!resume })
     .then(function () {
       /* v1.1.365：开始下载立即发一条进度通知（带版本号），后续每轮覆盖同一条（固定 ID） */
       updNotifyProgress("正在下载 WorkTime v" + meta.versionName, "0% · 正在连接…", 0, 100);
@@ -663,7 +664,7 @@ function pollUpdateProgress() {
           updState.line = (alt === (updState.latest && updState.latest.apkMirror)) ? "镜像" : "官方";
           pct.textContent = "线路不通，已切换到" + updState.line + "线路重试…";
           clearInterval(updState.pollTimer);
-          updCall("downloadAndInstall", { url: alt }).then(function () {
+          updCall("downloadAndInstall", { url: alt, resume: true }).then(function () {
             pollUpdateProgress();
           }).catch(function () {});
           return;

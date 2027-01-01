@@ -2628,6 +2628,11 @@ jobs:
 
                   DL.set(0); TOT = 0; ST = "running"; CANCELLED = false; ERR = "";
                   final File target = apkFile();
+                  /* v1.1.374：新下载（resume=false）先删旧文件——否则上一版的 APK 残留，
+                     断点续传的 416「视为完成」会拿旧文件做 sha256 校验，必然不匹配 */
+                  if (!call.getBoolean("resume", false) && target.exists()) {
+                      try { target.delete(); } catch (Exception ignored) {}
+                  }
                   final String expectSha = call.getString("sha256");
                   worker = new Thread(new Runnable() {
                       @Override public void run() {
