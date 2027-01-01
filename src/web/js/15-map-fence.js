@@ -659,12 +659,12 @@ function buildRadarFanIcon(rpx) {
     g.moveTo(c, c);
     g.arc(c, c, R, a0, a1);
     g.closePath();
-    g.fillStyle = "rgba(230,0,18," + (0.02 + 0.40 * Math.pow(t, 1.7)).toFixed(3) + ")";
+    g.fillStyle = "rgba(111,168,224," + (0.02 + 0.40 * Math.pow(t, 1.7)).toFixed(3) + ")";
     g.fill();
   }
   /* 前缘亮线，让扫描边有「刃」的实感 */
   g.beginPath(); g.moveTo(c, c); g.lineTo(c + R, c);
-  g.lineWidth = 1.6; g.strokeStyle = "rgba(255,70,60,0.9)"; g.stroke();
+  g.lineWidth = 1.6; g.strokeStyle = "rgba(200,230,255,0.95)"; g.stroke();
   return { url: cv.toDataURL("image/png"), size: S };
 }
 
@@ -1252,10 +1252,10 @@ function adoptFenceCircle() {
     if (fenceCircleChecked) return;          /* 已经判过且失败过，不再重试 */
     fenceCircleChecked = true;
     fenceCircle = new BMap.Circle(radarCenterBd, radarRadiusM, {
-      strokeColor: "#E60012",
+      strokeColor: "#6FA8E0",
       strokeWeight: 2,
       strokeOpacity: 1,
-      fillColor: "#E60012",
+      fillColor: "#6FA8E0",
       fillOpacity: 0
     });
     bmap.addOverlay(fenceCircle);
