@@ -215,6 +215,31 @@ jobs:
                           if (pi != null) b.setContentIntent(pi);
                           nm.notify(2000 + (int)(System.currentTimeMillis() % 100000), b.build());
                       }
+                      /* v1.1.363：下载进度通知 —— 后台自动更新时通知栏显示进度条（ongoing，固定 ID 3000） */
+                      private static final String CID_UPDATE = "worktime_update_channel";
+                      private static final int UPD_NOTIF_ID = 3000;
+                      public static void notifyProgress(Context ctx, String title, String body, int progress, int max) {
+                          createChannel(ctx);
+                          NotificationManager nm = (NotificationManager) ctx.getSystemService(Context.NOTIFICATION_SERVICE);
+                          if (nm == null) return;
+                          if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && nm.getNotificationChannel(CID_UPDATE) == null) {
+                              NotificationChannel ch = new NotificationChannel(CID_UPDATE, "应用更新", NotificationManager.IMPORTANCE_LOW);
+                              ch.setDescription("后台下载更新进度");
+                              ch.setShowBadge(false);
+                              nm.createNotificationChannel(ch);
+                          }
+                          NotificationCompat.Builder b = new NotificationCompat.Builder(ctx, CID_UPDATE)
+                              .setContentTitle(title).setContentText(body)
+                              .setSmallIcon(android.R.drawable.stat_sys_download)
+                              .setOngoing(true).setOnlyAlertOnce(true)
+                              .setProgress(max, progress, false)
+                              .setPriority(NotificationCompat.PRIORITY_LOW);
+                          nm.notify(UPD_NOTIF_ID, b.build());
+                      }
+                      public static void cancelUpdateNotification(Context ctx) {
+                          NotificationManager nm = (NotificationManager) ctx.getSystemService(Context.NOTIFICATION_SERVICE);
+                          if (nm != null) nm.cancel(UPD_NOTIF_ID);
+                      }
                   }
               '''))
 
@@ -2569,6 +2594,7 @@ jobs:
               private static final AtomicLong DL = new AtomicLong(0);
               private static volatile long TOT = 0;
               private static volatile String ST = "idle";
+              private static volatile boolean CANCELLED = false;
               private Thread worker = null;
 
               private File apkFile() {
@@ -2597,14 +2623,16 @@ jobs:
                       return;
                   }
 
-                  DL.set(0); TOT = 0; ST = "running";
+                  DL.set(0); TOT = 0; ST = "running"; CANCELLED = false;
                   final File target = apkFile();
                   final String expectSha = call.getString("sha256");
                   worker = new Thread(new Runnable() {
                       @Override public void run() {
                           for (String u : urls) {
+                              if (CANCELLED) { ST = "cancelled"; return; }
                               try {
                                   if (fetch(u, target)) {
+                                      if (CANCELLED) { ST = "cancelled"; return; }
                                       if (expectSha != null && expectSha.length() == 64) {
                                           String actual = sha256Of(target);
                                           if (!expectSha.equalsIgnoreCase(actual)) {
@@ -2616,6 +2644,7 @@ jobs:
                                           }
                                       }
                                       ST = "ready";
+                                      NotificationHelper.cancelUpdateNotification(getContext());
                                       new Handler(Looper.getMainLooper()).post(new Runnable() {
                                           @Override public void run() { installApk(target, 0); }
                                       });
@@ -2623,7 +2652,7 @@ jobs:
                                   }
                               } catch (Exception ignored) {}
                           }
-                          ST = "failed";
+                          ST = CANCELLED ? "cancelled" : "failed";
                       }
                   });
                   worker.start();
@@ -2636,6 +2665,13 @@ jobs:
               private boolean fetch(String url, File target) {
                   HttpURLConnection probe = null;
                   try {
+                      /* v1.1.363：断点续传 —— target 已存在部分内容时，跳过头部校验直接续传，
+                         已下载字节计入 DL，进度条不会从 0 跳 */
+                      long existing = target.exists() ? target.length() : 0;
+                      if (existing > 0) {
+                          DL.set(existing);
+                          return fetchSingle(url, target);
+                      }
                       probe = (HttpURLConnection) new URL(url).openConnection();
                       probe.setConnectTimeout(3000);
                       probe.setReadTimeout(8000);
@@ -2786,19 +2822,31 @@ jobs:
               private boolean fetchSingle(String url, File target) {
                   HttpURLConnection c = null;
                   try {
-                      if (target.exists()) target.delete();
+                      long existing = target.exists() ? target.length() : 0;
                       c = (HttpURLConnection) new URL(url).openConnection();
                       c.setConnectTimeout(10000);
                       c.setReadTimeout(25000);
                       c.setInstanceFollowRedirects(true);
                       c.setRequestProperty("User-Agent", "WorkTime-Updater");
-                      if (c.getResponseCode() >= 400) return false;
-                      if (TOT <= 0) TOT = c.getContentLength();
+                      if (existing > 0) {
+                          c.setRequestProperty("Range", "bytes=" + existing + "-");
+                      }
+                      int code = c.getResponseCode();
+                      if (code >= 400 && code != 206) return false;
+                      if (TOT <= 0) {
+                          String cr = c.getHeaderField("Content-Range");
+                          if (cr != null && cr.contains("/")) {
+                              try { TOT = Long.parseLong(cr.substring(cr.indexOf('/') + 1).trim()); } catch (Exception ignored) {}
+                          }
+                          if (TOT <= 0) TOT = c.getContentLength();
+                      }
                       InputStream in = c.getInputStream();
                       RandomAccessFile f = new RandomAccessFile(target, "rw");
+                      if (existing > 0) f.seek(existing);
                       byte[] buf = new byte[64 * 1024];
                       int n;
                       while ((n = in.read(buf)) > 0) {
+                          if (CANCELLED) { f.close(); in.close(); return false; }
                           f.write(buf, 0, n);
                           DL.addAndGet(n);
                       }
@@ -2830,6 +2878,32 @@ jobs:
                   String body = call.getString("body");
                   if (title == null || title.length() == 0) { call.reject("no title"); return; }
                   NotificationHelper.notifyEvent(getContext(), title, body == null ? "" : body);
+                  JSObject r = new JSObject();
+                  r.put("ok", true);
+                  call.resolve(r);
+              }
+
+              /* v1.1.363：下载进度通知 —— 后台自动更新时通知栏显示进度条（固定 ID，ongoing） */
+              @PluginMethod
+              public void notifyProgress(final PluginCall call) {
+                  String title = call.getString("title");
+                  String body = call.getString("body");
+                  int progress = call.getInt("progress", 0);
+                  int max = call.getInt("max", 100);
+                  if (title == null || title.length() == 0) { call.reject("no title"); return; }
+                  NotificationHelper.notifyProgress(getContext(), title, body == null ? "" : body, progress, max);
+                  JSObject r = new JSObject();
+                  r.put("ok", true);
+                  call.resolve(r);
+              }
+
+              /* v1.1.363：取消下载 —— 中断 worker、保留已下载部分（供断点续传），并清掉进度通知 */
+              @PluginMethod
+              public void cancel(PluginCall call) {
+                  CANCELLED = true;
+                  if (worker != null) worker.interrupt();
+                  ST = "cancelled";
+                  NotificationHelper.cancelUpdateNotification(getContext());
                   JSObject r = new JSObject();
                   r.put("ok", true);
                   call.resolve(r);

@@ -1928,5 +1928,19 @@
     "platforms": [
       "android"
     ]
+  },
+  {
+    "id": "F133",
+    "group": "更新机制",
+    "name": "下载进度可见 + 可暂停/继续",
+    "entry": "设置页「检查更新」下载时显示进度条+暂停/继续按钮；通知栏显示下载进度条通知",
+    "impl": "原生 NotificationHelper 加 notifyProgress（进度条通知 ID3000）+ cancelUpdateNotification；UpdaterPlugin 加 cancel（CANCELLED+中断 worker 保留已下载）+ notifyProgress；downloadAndInstall/fetchSingle 支持断点续传（target 存在时 Range 续传+DL 计 existing）；22-back-update-net.js 加 updNotifyProgress/updCancelDownload/updPauseDownload/updResumeDownload/renderUpdateProgress，pollAutoUpdateProgress 每轮更新进度通知+处理 cancelled；01-home-settings.html 加 upd-settings-row 进度条+暂停/继续按钮",
+    "storage": "",
+    "sync": false,
+    "since": "1.1.363",
+    "desc": "v1.1.363：后台自动更新时下载进度可见（通知栏进度条 + 设置页进度条），可随时暂停/继续（断点续传）。",
+    "platforms": [
+      "android"
+    ]
   }
 ]

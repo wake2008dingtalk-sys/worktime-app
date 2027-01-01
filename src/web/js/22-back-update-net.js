@@ -158,7 +158,8 @@ var updState = {
   checking: false, lastSrc: "", lastMs: 0, lastAt: 0, tries: 0, fails: 0, lastErr: "",
   retryIdx: 0, srcLog: [],
   /* v1.1.356：后台自动更新状态——autoDone 防同一版本重复下载；autoPollTimer 后台轮询句柄 */
-  autoDone: false, autoPollTimer: null
+  /* v1.1.363：paused 标记「已暂停」，供「继续更新」按钮判断 */
+  autoDone: false, autoPollTimer: null, paused: false
 };
 /* v1.1.201：把每个源的「耗时 + 它自己说最新是哪个版本」记下来 */
 function updLogSrc(url, ms, ver) {
@@ -223,6 +224,32 @@ function updNotify(title, body) {
     Logger.warn("更新通知失败:", e && e.message);
   });
 }
+/* v1.1.363：下载进度通知 —— 通知栏进度条（原生 Updater.notifyProgress） */
+function updNotifyProgress(title, body, progress, max) {
+  return updCall("notifyProgress", { title: title, body: body || "", progress: progress || 0, max: max || 100 }).catch(function (e) {
+    Logger.warn("进度通知失败:", e && e.message);
+  });
+}
+/* v1.1.363：取消下载 —— 中断并保留已下载部分，供「继续」断点续传 */
+function updCancelDownload() {
+  return updCall("cancel", {}).catch(function (e) {
+    Logger.warn("取消下载失败:", e && e.message);
+  });
+}
+/* v1.1.363：暂停后台下载（保留进度） */
+function updPauseDownload() {
+  if (!updState.downloading) return;
+  updState.paused = true;
+  updState.downloading = false;
+  updCancelDownload();
+  setUpdHint("下载已暂停 · 点击「继续更新」续传");
+}
+/* v1.1.363：继续下载（断点续传） */
+function updResumeDownload() {
+  if (updState.downloading || updState.autoDone) return;
+  updState.paused = false;
+  autoStartUpdate(updState.latest);
+}
 /* v1.1.356：后台自动更新 —— 自动检查发现新版后直接开下，不弹窗；
    下载完原生会自动拉起安装器，全程只靠通知告知用户。手动检查不走这里。 */
 function autoStartUpdate(meta) {
@@ -243,7 +270,7 @@ function autoStartUpdate(meta) {
       Logger.warn("后台自动更新启动失败:", e && e.message);
     });
 }
-/* 后台下载的进度轮询：静默（不弹窗不 toast），只在结束/失败时发通知 */
+/* 后台下载的进度轮询：每轮更新通知栏进度条 + 设置页进度；结束/失败/取消分别处理 */
 function pollAutoUpdateProgress() {
   clearInterval(updState.autoPollTimer);
   updState.autoPollTimer = setInterval(function () {
@@ -253,8 +280,17 @@ function pollAutoUpdateProgress() {
       if (st === "done" || st === "ready") {
         clearInterval(updState.autoPollTimer);
         updState.downloading = false;
+        updState.paused = false;
         updState.autoDone = true;
         updNotify("WorkTime 新版本已就绪", "v" + ((updState.latest && updState.latest.versionName) || "") + " 已下载完成，正在打开安装器");
+        renderUpdateProgress(100, 100);
+        return;
+      }
+      if (st === "cancelled") {
+        /* v1.1.363：已暂停 —— 保留已下载部分，等「继续」续传 */
+        clearInterval(updState.autoPollTimer);
+        updState.downloading = false;
+        renderUpdateProgress(p.downloaded || 0, p.total || 0);
         return;
       }
       if (st === "need_permission") {
@@ -266,11 +302,42 @@ function pollAutoUpdateProgress() {
       if (st === "hash_failed" || st === "failed" || st === "install_failed") {
         clearInterval(updState.autoPollTimer);
         updState.downloading = false;
+        updState.paused = false;
         updNotify("WorkTime 更新失败", (p.error || "网络或文件校验失败") + "，稍后会自动重试");
         return;
       }
+      /* 下载中：更新通知栏进度条 + 设置页进度 */
+      if (st === "running") {
+        var total = p.total || 0, dl = p.downloaded || 0;
+        var pct = total > 0 ? Math.round(dl * 100 / total) : 0;
+        var dlMb = (dl / 1048576).toFixed(1);
+        var totMb = total > 0 ? (total / 1048576).toFixed(1) : "?";
+        updNotifyProgress("正在下载 WorkTime 更新", pct + "% · " + dlMb + " / " + totMb + " MB", pct, 100);
+        renderUpdateProgress(dl, total);
+      }
     }).catch(function () {});
   }, 500);
+}
+/* v1.1.363：设置页「检查更新」进度显示 + 暂停/继续按钮状态 */
+function renderUpdateProgress(dl, total) {
+  var row = document.getElementById("upd-settings-row");
+  var bar = document.getElementById("upd-settings-bar");
+  var txt = document.getElementById("upd-settings-pct");
+  var pause = document.getElementById("btn-upd-pause");
+  var resume = document.getElementById("btn-upd-resume");
+  var pct = total > 0 ? Math.round(dl * 100 / total) : 0;
+  if (row) row.style.display = "flex";
+  if (bar) bar.style.width = Math.min(100, pct) + "%";
+  if (txt) {
+    txt.textContent = total > 0
+      ? pct + "% · " + (dl / 1048576).toFixed(1) + " / " + (total / 1048576).toFixed(1) + " MB"
+      : "已接收 " + (dl / 1048576).toFixed(1) + " MB";
+  }
+  if (pause && resume) {
+    if (updState.downloading) { pause.style.display = ""; resume.style.display = "none"; }
+    else if (updState.paused) { pause.style.display = "none"; resume.style.display = ""; }
+    else { pause.style.display = "none"; resume.style.display = "none"; }
+  }
 }
 function setUpdHint(txt) {
   var el = document.getElementById("update-hint");
@@ -677,6 +744,11 @@ window.wtFlushBeforeUpdate = function() {
   });
   var chk = document.getElementById("btn-check-update");
   if (chk) chk.addEventListener("click", function () { checkUpdate(true); });
+  /* v1.1.363：设置页「暂停 / 继续」下载按钮 */
+  var pauseBtn = document.getElementById("btn-upd-pause");
+  if (pauseBtn) pauseBtn.addEventListener("click", function () { updPauseDownload(); });
+  var resumeBtn = document.getElementById("btn-upd-resume");
+  if (resumeBtn) resumeBtn.addEventListener("click", function () { updResumeDownload(); });
 
   setUpdHint("当前 v" + APP_VERSION);
   /* v1.1.198：4s → 900ms。首屏渲染完就查；多源竞速下 1–2 秒就出结果。

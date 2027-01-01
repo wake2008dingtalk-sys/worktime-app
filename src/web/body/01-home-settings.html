@@ -362,6 +362,20 @@
       </div>
     </div>
 <!-- /wt:slot:UPDATE_ROW -->
+<!-- v1.1.363：后台下载进度条 + 暂停/继续按钮（默认隐藏，下载时显示） -->
+<div class="set-row" id="upd-settings-row" style="display:none;flex-direction:column;align-items:stretch;gap:8px;padding-top:10px">
+  <div style="display:flex;align-items:center;justify-content:space-between">
+    <span style="font-size:11px;color:var(--txt)">更新下载进度</span>
+    <span id="upd-settings-pct" style="font-size:11px;color:var(--faint)">0%</span>
+  </div>
+  <div style="height:6px;background:var(--line);border-radius:3px;overflow:hidden">
+    <div id="upd-settings-bar" style="height:100%;width:0%;background:linear-gradient(90deg,#4FB8E8,#8FD0F8);border-radius:3px;transition:width .2s"></div>
+  </div>
+  <div style="display:flex;gap:8px">
+    <button class="fbtn" id="btn-upd-pause" style="display:none">⏸ 暂停</button>
+    <button class="fbtn primary" id="btn-upd-resume" style="display:none">▶ 继续</button>
+  </div>
+</div>
 <div class="set-row" style="margin-top:12px;border-top:1px solid var(--line);padding-top:12px">
       <label>软件下载</label>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">

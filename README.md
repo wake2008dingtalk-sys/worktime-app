@@ -1,7 +1,7 @@
 # WorkTime · 个人工时打卡
 
 <!-- AUTO:VERSION -->
-> **当前版本 v1.1.362**（versionCode 551）· 构建于 2027-01-01
+> **当前版本 v1.1.363**（versionCode 552）· 构建于 2027-01-01
 <!-- /AUTO:VERSION -->
 
 
@@ -15,8 +15,8 @@
 
 | 项目 | 版本 | 说明 |
 |---|---|---|
-| APK | **v1.1.362** | versionCode 551 · 修复分区注释显示问题（围栏+地标+扫描线 C3-C3 冰晶深） |
-| Service Worker | `worktime-v347` | 改动页面后必须同步 +1，否则老缓存不更新 |
+| APK | **v1.1.362** | versionCode 552 · 修复分区注释显示问题（围栏+地标+扫描线 C3-C3 冰晶深） |
+| Service Worker | `worktime-v348` | 改动页面后必须同步 +1，否则老缓存不更新 |
 | 小程序 | **1.1.85** | 早班整点判定与 APK 1.1.335 同口径（cloud.earlyOutOf：整点<账面下班才算早班） |
 | 云函数 | `sync` / `updateSettings` / `updateRecord` / `clearRecords` | 见 `云函数补丁-可选/` |
 
