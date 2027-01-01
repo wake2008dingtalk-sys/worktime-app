@@ -1104,4 +1104,8 @@ html:not([data-mode="super"])[data-normal-skin="c"] .m-sum-v{color:var(--dim)}
 .wt-confirm-acts{display:flex;gap:10px;margin-top:16px}
 .wt-confirm-acts button{flex:1;height:42px;border-radius:12px;font-size:13.5px;font-weight:600}
 .wt-confirm-ok.danger{background:var(--bad)!important;color:#fff!important;border:0!important;box-shadow:none!important}
+/* ===== v1.1.355：记录行「为什么这样算」说明行 ===== */
+#rec-table .rr-why{font-size:11px;color:var(--faint);margin-top:4px;line-height:1.6;font-family:var(--mono)}
+html:not([data-mode="super"])[data-normal-skin] #rec-table .rr-why{color:var(--faint)}
+html[data-mode="super"] #rec-table .rr-why{color:#5d7d78}
 </style>

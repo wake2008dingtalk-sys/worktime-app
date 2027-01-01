@@ -163,6 +163,7 @@ function renderRecords() {
             <span class="rr-time" style="color:var(--warn)">正处休假状态</span>
             <span class="rr-h">—</span><span class="rr-pay">—</span>
           </div>
+          <div class="rr-why">休假日 · 不计工时/收入</div>
         </td>`;
       tbody.appendChild(holRow);
       return;
@@ -214,8 +215,16 @@ function renderRecords() {
     const earlyTag = s.earlyOut ? '<span class="tag warn">早班</span>' : '';   /* v1.1.268 */
     const status = s.earlyOut ? '' : (!s.out ? '<span class="tag in">工作中</span>'
         : (effMin - s.breakMinutes > 0 ? '<span class="tag ok">正常</span>' : '<span class="tag warn">异常</span>'));
+    /* v1.1.355：补一行「为什么这样算」—— 口径 / 班次 / 午休 / 时薪；早班注明出围栏整点取整 */
+    var whyMode = ((s.mode || dctx.mode) === "actual") ? "按实际" : "按班次";
+    var whyRange = s.earlyOut
+      ? (fmtTime(s.in) + "→" + fmtTime(s.out) + "（早班·出围栏整点取整）")
+      : ((s.startStr || billIn) + "–" + (s.endStr || billOut));
+    var whyLine = "口径 " + whyMode + " · " + whyRange + " · 扣午休 " + s.breakMinutes + " 分 · 时薪 ¥" + (s.rate != null ? s.rate : rowRate)
+      + (s.out ? "" : " · 未签退，工时计至当前")
+      + (s.off ? " · 休息日不计薪" : "");
     /* v1.1.256：A 方案——8 列窄表改两行式列表：
-       第一行 日期 · 来源 · 状态 · ⋯；第二行 班次 · 工时 · 收入；操作收进 ⋯ 展开。 */
+       第一行 日期 · 来源 · 状态 · ⋯；第二行 班次 · 工时 · 收入；第三行 为什么这样算；操作收进 ⋯ 展开。 */
     row.innerHTML = `
       <td colspan="8" class="rr">
         <div class="rr-top">
@@ -229,6 +238,7 @@ function renderRecords() {
           <span class="rr-h">${isHolDay ? '—' : hours + 'h'}</span>
           <span class="rr-pay">${isHolDay ? '—' : income}</span>
         </div>
+        <div class="rr-why">${escapeHtml(whyLine)}</div>
       </td>`;
     tbody.appendChild(row);
   });

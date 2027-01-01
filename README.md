@@ -1,7 +1,7 @@
 # WorkTime · 个人工时打卡
 
 <!-- AUTO:VERSION -->
-> **当前版本 v1.1.354**（versionCode 543）· 构建于 2027-01-01
+> **当前版本 v1.1.355**（versionCode 544）· 构建于 2027-01-01
 <!-- /AUTO:VERSION -->
 
 
@@ -15,8 +15,8 @@
 
 | 项目 | 版本 | 说明 |
 |---|---|---|
-| APK | **v1.1.354** | versionCode 543 · 普通区 3 处原生 confirm 换自定义弹窗（定位权限/解除绑定/退出登录，跟随主题） |
-| Service Worker | `worktime-v339` | 改动页面后必须同步 +1，否则老缓存不更新 |
+| APK | **v1.1.355** | versionCode 544 · 记录行补「为什么这样算」说明（口径/班次/午休/时薪/早班取整） |
+| Service Worker | `worktime-v340` | 改动页面后必须同步 +1，否则老缓存不更新 |
 | 小程序 | **1.1.85** | 早班整点判定与 APK 1.1.335 同口径（cloud.earlyOutOf：整点<账面下班才算早班） |
 | 云函数 | `sync` / `updateSettings` / `updateRecord` / `clearRecords` | 见 `云函数补丁-可选/` |
 
