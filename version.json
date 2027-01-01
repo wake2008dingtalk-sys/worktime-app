@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.369",
-  "versionCode": 558,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v558/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v558/worktime-release.apk",
-  "sha256": "bc78255fb6b05930da370205bfb33a8858f2ece0501c3b901f1b548c66b13553",
-  "notes": "v1.1.369 修复移动数据下载超时失败：readTimeout 25s/30s 太短导致慢网超时（fetchSingle 120s、fetchParallel 60s），失败时设置具体 ERR",
-  "publishedAt": "2027-01-01T10:05:11Z"
+  "versionName": "1.1.370",
+  "versionCode": 559,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v559/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v559/worktime-release.apk",
+  "sha256": "3ddc940e4faaaa2404b3db2f88ada940aafc0fac508e67c4b9dd0ac5b09ef0a2",
+  "notes": "v1.1.370 版本递增（无功能改动，供真机测试）",
+  "publishedAt": "2027-01-01T10:17:11Z"
 }
