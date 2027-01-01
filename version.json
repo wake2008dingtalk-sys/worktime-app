@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.360",
-  "versionCode": 549,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v549/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v549/worktime-release.apk",
-  "sha256": "d312319f58851acc70ba0acc51ad51bd4109a1ef261a8851a543f4336b7f8426",
-  "notes": "v1.1.360 扫描线颜色统一冰蓝系：buildRadarFanIcon 尾迹改 rgba(111,168,224) 亮刃改 rgba(200,230,255)、BMap.Circle 围栏圈改 #6FA8E0；地标蓝",
-  "publishedAt": "2027-01-01T06:54:15Z"
+  "versionName": "1.1.361",
+  "versionCode": 550,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v550/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v550/worktime-release.apk",
+  "sha256": "434a4311385459b70d23eb98e9c741ac596887d3b609222fdd2f5c3b41a91188",
+  "notes": "v1.1.361 围栏+地标+扫描线定稿 C3-C3 冰晶深：圆环 #4FB8E8、三角 #1E5C78→#0C3850、扫描齐平，地标加底部内发光+次高光+顶边高光线（高清玻璃）；加 .gitattributes 强制",
+  "publishedAt": "2027-01-01T07:29:07Z"
 }
