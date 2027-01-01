@@ -4,7 +4,7 @@ let lastPosAt = 0; // v1.1.9：记录最近一次定位时间，用于判断 las
 let watchId = null, simInt = null, locMode = null, bgGeoWatch = null;
 let mapZoom = 18, mapCenter = { lat: DB.workPlace.lat, lng: DB.workPlace.lng };
 let isDragging = false, dragStart = null, mapCenterStart = null;
-let curPeriod = "7";
+let curPeriod = "month";
 let mapCtx = null, mapW = 0, mapH = 0;
 
 /* ===================== 地理围栏状态 ===================== */
