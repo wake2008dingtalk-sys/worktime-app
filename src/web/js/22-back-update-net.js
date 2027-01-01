@@ -264,7 +264,11 @@ function autoStartUpdate(meta) {
   if (meta.apkMirror) urlList.push(meta.apkMirror);
   if (meta.apk) { if (urlList.indexOf(meta.apk) < 0) urlList.push(meta.apk); }
   updCall("downloadAndInstall", { url: meta.apkMirror || meta.apk, urls: urlList, sha256: meta.sha256 || "" })
-    .then(function () { pollAutoUpdateProgress(); })
+    .then(function () {
+      /* v1.1.365：开始下载立即发一条进度通知（带版本号），后续每轮覆盖同一条（固定 ID） */
+      updNotifyProgress("正在下载 WorkTime v" + meta.versionName, "0% · 正在连接…", 0, 100);
+      pollAutoUpdateProgress();
+    })
     .catch(function (e) {
       updState.downloading = false;
       Logger.warn("后台自动更新启动失败:", e && e.message);
@@ -282,20 +286,25 @@ function pollAutoUpdateProgress() {
         updState.downloading = false;
         updState.paused = false;
         updState.autoDone = true;
+        updCall("cancelNotification", {}).catch(function () {});
         updNotify("WorkTime 新版本已就绪", "v" + ((updState.latest && updState.latest.versionName) || "") + " 已下载完成，正在打开安装器");
         renderUpdateProgress(100, 100);
         return;
       }
       if (st === "cancelled") {
-        /* v1.1.363：已暂停 —— 保留已下载部分，等「继续」续传 */
+        /* v1.1.363：已暂停 —— 保留已下载部分，进度通知改成「已暂停」 */
         clearInterval(updState.autoPollTimer);
         updState.downloading = false;
-        renderUpdateProgress(p.downloaded || 0, p.total || 0);
+        var d2 = p.downloaded || 0, t2 = p.total || 0;
+        var pct2 = t2 > 0 ? Math.round(d2 * 100 / t2) : 0;
+        updNotifyProgress("WorkTime 更新已暂停", "已下载 " + pct2 + "% · 点「继续更新」续传", pct2, 100);
+        renderUpdateProgress(d2, t2);
         return;
       }
       if (st === "need_permission") {
         clearInterval(updState.autoPollTimer);
         updState.downloading = false;
+        updCall("cancelNotification", {}).catch(function () {});
         updNotify("WorkTime 更新需要授权", "已下载完成，请在设置里允许「安装未知应用」后重试");
         return;
       }
@@ -303,6 +312,7 @@ function pollAutoUpdateProgress() {
         clearInterval(updState.autoPollTimer);
         updState.downloading = false;
         updState.paused = false;
+        updCall("cancelNotification", {}).catch(function () {});
         updNotify("WorkTime 更新失败", (p.error || "网络或文件校验失败") + "，稍后会自动重试");
         return;
       }
@@ -311,8 +321,10 @@ function pollAutoUpdateProgress() {
         var total = p.total || 0, dl = p.downloaded || 0;
         var pct = total > 0 ? Math.round(dl * 100 / total) : 0;
         var dlMb = (dl / 1048576).toFixed(1);
-        var totMb = total > 0 ? (total / 1048576).toFixed(1) : "?";
-        updNotifyProgress("正在下载 WorkTime 更新", pct + "% · " + dlMb + " / " + totMb + " MB", pct, 100);
+        var body = total > 0
+          ? pct + "% · " + dlMb + " / " + (total / 1048576).toFixed(1) + " MB"
+          : "已接收 " + dlMb + " MB";
+        updNotifyProgress("正在下载 WorkTime 更新", body, pct, 100);
         renderUpdateProgress(dl, total);
       }
     }).catch(function () {});
@@ -463,8 +475,7 @@ function checkUpdate(manual, quick) {
           /* 手动「检查更新」：弹窗看详情，由用户点「立即更新/稍后」 */
           showUpdateDialog(meta);
         } else {
-          /* 自动检查：发系统通知 + 后台自动下载，下载完原生自动拉起安装器，全程不打扰 */
-          updNotify("发现新版本 v" + meta.versionName, "正在后台下载，完成后自动弹出安装界面");
+          /* v1.1.365：自动检查 → 直接后台下载；进度/结果统一走固定 ID 的进度通知，不另发「发现新版」避免通知堆积 */
           autoStartUpdate(meta);
         }
       } else if (manual) {

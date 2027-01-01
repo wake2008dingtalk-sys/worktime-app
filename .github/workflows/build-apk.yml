@@ -2909,6 +2909,15 @@ jobs:
                   call.resolve(r);
               }
 
+              /* v1.1.365：仅清除进度通知（下载完成/失败后清掉固定 ID 的进度条通知） */
+              @PluginMethod
+              public void cancelNotification(PluginCall call) {
+                  NotificationHelper.cancelUpdateNotification(getContext());
+                  JSObject r = new JSObject();
+                  r.put("ok", true);
+                  call.resolve(r);
+              }
+
               private static String sha256Of(File f) {
                   java.io.FileInputStream in = null;
                   try {
