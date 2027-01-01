@@ -670,7 +670,7 @@ function buildRadarFanIcon(rpx) {
 
 /* 工作点标记：沿用 v1.1.118 的「工地指示牌黄」倒三角 + 内嵌「工」字（同一份 SVG，
    只是从 BMap.Icon 换成 DOM 背景图，这样它才能和圈、扇面共用一个位移原点） */
-var WORK_PIN_SVG = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDQ0IDQwIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+CjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI0ZGRDc1RSIvPjxzdG9wIG9mZnNldD0iMC41NSIgc3RvcC1jb2xvcj0iI0Y3QjUwMCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0UwOTYwMCIvPgo8L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHBhdGggZD0iTTIyIDM4IEwyLjUgNC41IEg0MS41IFoiIGZpbGw9InVybCgjZykiIHN0cm9rZT0iIzZCNDIwMCIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPHRleHQgeD0iMjIiIHk9IjIxLjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjNUEzNjAwIj7lt6U8L3RleHQ+Cjwvc3ZnPg==";
+var WORK_PIN_SVG = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDQ0IDQwIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgo8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMwRjJENTUiLz4KPHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiMxNjQzNkUiLz4KPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMUU1QThBIi8+CjwvbGluZWFyR3JhZGllbnQ+CjwvZGVmcz4KPHBhdGggZD0iTTIyIDM4IEwyLjUgNC41IEg0MS41IFoiIGZpbGw9InVybCgjZykiIHN0cm9rZT0iIzBBMUYzQyIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPHBhdGggZD0iTTI3IDcgTDM5IDEwIEwzNiAxOCBMMjMgMTMgWiIgZmlsbD0iI0ZGRkZGRiIgZmlsbC1vcGFjaXR5PSIwLjI1Ii8+Cjx0ZXh0IHg9IjIyIiB5PSIyMS41IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI0ZGRkZGRiI+5belPC90ZXh0Pgo8L3N2Zz4=";
 
 function radarFanTransform(deg) {
   /* 位图的前缘固定在正东、尾迹画在顺时针侧；CSS 的 rotate 正角也是顺时针，
@@ -1932,9 +1932,23 @@ function initFallbackMap() {
   mapCenter = { lat: DB.workPlace.lat, lng: DB.workPlace.lng };
   bmapReady = true;
   drawMap();
+  /* v1.1.357：地标玻璃高光缓慢流动——rAF 循环按 30fps 节流重绘；
+     圆环位置固定（rPx 只由固定 200 米 + 缩放级别决定），不旋转不缩放 */
+  if (!window.__wtFallbackRaf) {
+    let last = 0;
+    const loop = function (ts) {
+      window.__wtFallbackRaf = requestAnimationFrame(loop);
+      if (document.hidden || !mapCtx) return;
+      if (ts - last < 33) return;   // ~30fps，缓慢流动无需满帧
+      last = ts;
+      try { drawMap(ts / 1000); } catch (e) {}
+    };
+    window.__wtFallbackRaf = requestAnimationFrame(loop);
+  }
   toast("已切换到离线地图", "ok");
 }
-function drawMap() {
+function drawMap(time) {
+  if (time == null) time = Date.now() / 1000;
   const g = mapCtx;
   if (!g || mapW <= 0 || mapH <= 0) return;
   const dpr = window.devicePixelRatio || 1;
@@ -1984,21 +1998,62 @@ function drawMap() {
     g.beginPath(); g.moveTo(0, py); g.lineTo(mapW, py); g.stroke();
   }
 
-  // 工作地点（替代原来的围栏）
+  // 工作地点（围栏：双层冰蓝色细圆环，固定不旋转不缩放，v1.1.357 换掉旧虚线单圈）
   const fc = latLngToPx(DB.workPlace.lat, DB.workPlace.lng);
   const rPx = 200 / mPerPx; // 固定显示一个200米范围的圆
   if (rPx > 3) {
+    // 外圈：冰蓝细实线 + 淡填充
     g.beginPath(); g.arc(fc.x, fc.y, rPx, 0, Math.PI * 2);
-    g.fillStyle = "rgba(66,133,244,.06)"; g.fill();
-    g.strokeStyle = "rgba(66,133,244,.35)"; g.lineWidth = 2; g.setLineDash([6, 4]); g.stroke(); g.setLineDash([]);
+    g.fillStyle = "rgba(125,211,252,.05)"; g.fill();
+    g.strokeStyle = "rgba(125,211,252,.82)"; g.lineWidth = 2; g.stroke();
+    // 内圈：同心，半径约 60%，冰蓝细实线（略淡）
+    g.beginPath(); g.arc(fc.x, fc.y, rPx * 0.60, 0, Math.PI * 2);
+    g.strokeStyle = "rgba(165,227,255,.6)"; g.lineWidth = 1.5; g.stroke();
   }
-  // 工作点标记（红色定位图标）
-  g.beginPath(); g.arc(fc.x, fc.y, 8, 0, Math.PI * 2);
-  g.fillStyle = "#ea4335"; g.shadowColor = "rgba(234,67,53,.4)"; g.shadowBlur = 8; g.fill(); g.shadowBlur = 0;
-  g.fillStyle = "#fff"; g.font = "bold 10px sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
-  g.fillText("工", fc.x, fc.y);
+  // 工作点标记：中央深海蓝液态玻璃倒三角 + 白「工」字 + 缓慢流动的玻璃高光（v1.1.357 换掉旧红圆点）
+  {
+    const tipY = fc.y, topY = fc.y - 32, halfW = 20;
+    const grad = g.createLinearGradient(fc.x - halfW, topY, fc.x + halfW, tipY);
+    grad.addColorStop(0, "#0F2D55");
+    grad.addColorStop(0.5, "#16436E");
+    grad.addColorStop(1, "#1E5A8A");
+    g.save();
+    g.shadowColor = "rgba(8,20,40,.4)"; g.shadowBlur = 6; g.shadowOffsetY = 2;
+    g.beginPath();
+    g.moveTo(fc.x, tipY);
+    g.lineTo(fc.x - halfW, topY);
+    g.lineTo(fc.x + halfW, topY);
+    g.closePath();
+    g.fillStyle = grad; g.fill();
+    g.restore();
+    g.strokeStyle = "#0A1F3C"; g.lineWidth = 1.8; g.lineJoin = "round"; g.stroke();
+    // 玻璃高光：缓慢流动，产生轻微折射感（两层反向，更自然）
+    const hx = Math.sin(time * 0.5) * 4;
+    const hy = Math.cos(time * 0.35) * 2.5;
+    g.save();
+    g.beginPath();
+    g.moveTo(fc.x + 4 + hx, topY + 6 + hy);
+    g.lineTo(fc.x + halfW - 1 + hx, topY + 10 + hy);
+    g.lineTo(fc.x + halfW - 5 + hx, topY + 22 + hy);
+    g.lineTo(fc.x + hx, topY + 16 + hy);
+    g.closePath();
+    g.fillStyle = "rgba(255,255,255,.25)"; g.fill();
+    g.restore();
+    g.save();
+    g.beginPath();
+    g.moveTo(fc.x - 2 - hx * 0.6, topY + 10 - hy * 0.6);
+    g.lineTo(fc.x + 8 - hx * 0.6, topY + 12 - hy * 0.6);
+    g.lineTo(fc.x + 6 - hx * 0.6, topY + 24 - hy * 0.6);
+    g.lineTo(fc.x - 4 - hx * 0.6, topY + 20 - hy * 0.6);
+    g.closePath();
+    g.fillStyle = "rgba(255,255,255,.12)"; g.fill();
+    g.restore();
+    // 白「工」字
+    g.fillStyle = "#FFFFFF"; g.font = "bold 14px sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
+    g.fillText("工", fc.x, fc.y - 13);
+  }
   g.fillStyle = "rgba(60,60,60,.8)"; g.font = "12px sans-serif"; g.textAlign = "center";
-  g.fillText(DB.workPlace.name || "工作地点", fc.x, fc.y - 18);
+  g.fillText(DB.workPlace.name || "工作地点", fc.x, fc.y - 40);
 
   // 历史轨迹
   const recent = DB.records.slice(-50).filter(r => r.lat != null && r.lng != null);
@@ -2021,7 +2076,6 @@ function drawMap() {
   // 当前位置
   if (lastPos) {
     const p = latLngToPx(lastPos.lat, lastPos.lng);
-    const time = Date.now() / 1000;
     const pulseR = 14 + Math.sin(time * 3) * 5;
     g.beginPath(); g.arc(p.x, p.y, pulseR, 0, Math.PI * 2);
     g.fillStyle = "rgba(52,211,153,.12)"; g.fill();

@@ -143,7 +143,10 @@ main{padding:14px;max-width:720px;margin:0 auto;padding-bottom:80px}
    k 只在手势途中偏离 1（一次捏合通常 1~2 倍），肉眼看到的是「圈跟着指尖一起长」，
    而不是此前位图封在 480px 时那种「圈被瓦片甩开」 */
 #fence-ring{position:absolute;left:0;top:0;width:0;height:0;box-sizing:border-box;z-index:1;
-  border:2px solid #E60012;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(230,0,18,0.10)}
+  border:2px solid #7DD3FC;border-radius:50%;
+  box-shadow:inset 0 0 0 1px rgba(125,211,252,0.14)}
+/* v1.1.357：围栏改「双层冰蓝色细圆环」——外圈本体 + ::before 内圈，固定不旋转不缩放（换掉 v1.1.168 起的红色单圈） */
+#fence-ring::before{content:"";position:absolute;inset:20%;border:1.5px solid rgba(165,227,255,0.6);border-radius:50%}
 #radar-fan{position:absolute;left:0;top:0;width:0;height:0;background-repeat:no-repeat;
   background-size:100% 100%;transform-origin:50% 50%;will-change:transform;opacity:.96;z-index:2}
 /* 工作点：尖角对准围栏圆心，和圈、扇面共用同一个坐标原点 */
