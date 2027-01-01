@@ -1844,5 +1844,19 @@
     "platforms": [
       "android"
     ]
+  },
+  {
+    "id": "F127",
+    "group": "外观",
+    "name": "普通用户区数据表与主题匹配（四皮肤通用）",
+    "entry": "普通形态（非超管）任意皮肤 A 晨雾青柠 / B 暖阳手账 / C 夜航深蓝 / D 墨白极简 → 首页「今日打卡记录」/ 记录页 #rec-table；统计页「月度统计表」.month-table / .m-card",
+    "impl": "01-core.css 在 v1.1.351 的 C 专属块之前插入一段 html:not([data-mode=\"super\"])[data-normal-skin] 作用域通用规则（A/B/C/D 全生效，C 由其后专属块继续细化）：#rec-table 透明底 + var(--txt)、tr 分隔 var(--line)、hover rgba(0,0,0,.035)；rr-day/rr-today/rr-src/rr-time/rr-h/rr-pay 用 var(--txt/--acc/--dim/--faint)；tag ok/in/ontime var(--ok)、warn/out/late var(--warn)、off/break var(--dim)，底 var(--bg2) 边 var(--line2)；.m-card var(--panel)+var(--line2) 边、m-title var(--txt)、m-stats b var(--acc)、month-table th var(--acc) 透明底 / td 透明底 var(--txt)、斑马 var(--bg2)、hover rgba(0,0,0,.035)、date-cell var(--dim)、hours-cell var(--txt) 700、money-cell var(--acc) 700、完成度 ok/warn/late 三色、sum-row var(--panel2)/var(--acc)、m-sum var(--panel2)+border var(--line)",
+    "storage": "",
+    "sync": false,
+    "since": "1.1.352",
+    "desc": "v1.1.352：普通形态四套皮肤下的今日打卡记录 / 月度统计表不再白底浅蓝表头，全部跟随皮肤变量（A 浅绿青、B 奶油橙、C 夜航深蓝、D 墨白）。",
+    "platforms": [
+      "android"
+    ]
   }
 ]

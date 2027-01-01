@@ -1007,6 +1007,50 @@ body{padding-bottom:72px}
 #wt-super-page .wt-sp-editrow{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:12px;color:var(--dim);flex-wrap:wrap}
 #wt-super-page .wt-sp-badge.warn{background:rgba(248,113,113,.16);color:#f87171}
 #wt-super-page .wt-sp-sub{font-size:11px;font-weight:400;color:var(--dim);margin-left:4px}
+/* ===== v1.1.352：普通形态数据表与主题匹配（A 晨雾青柠 / B 暖阳手账 / D 墨白极简；C 夜航深蓝 由其后专属块细化）—— 
+   把 #rec-table 记录表 / .month-table 月度统计表 的写死白底方案换成皮肤变量：卡片/线条/文字/强调色/标签/合计条 全部跟皮肤走 ===== */
+html:not([data-mode="super"])[data-normal-skin] #rec-table{background:transparent;color:var(--txt)}
+html:not([data-mode="super"])[data-normal-skin] #rec-table td{background:transparent;color:var(--txt);border-bottom:0}
+html:not([data-mode="super"])[data-normal-skin] #rec-table tr{border-bottom:1px solid var(--line)}
+html:not([data-mode="super"])[data-normal-skin] #rec-table tr:hover td{background:rgba(0,0,0,.035)}
+html:not([data-mode="super"])[data-normal-skin] #rec-table .rr-day{color:var(--txt)}
+html:not([data-mode="super"])[data-normal-skin] #rec-table .rr-today{color:var(--acc)}
+html:not([data-mode="super"])[data-normal-skin] #rec-table .rr-src,
+html:not([data-mode="super"])[data-normal-skin] #rec-table .rr-time{color:var(--dim)}
+html:not([data-mode="super"])[data-normal-skin] #rec-table .rr-time em{color:var(--faint)}
+html:not([data-mode="super"])[data-normal-skin] #rec-table .rr-h{color:var(--txt);font-weight:700}
+html:not([data-mode="super"])[data-normal-skin] #rec-table .rr-pay{color:var(--acc);font-weight:700}
+html:not([data-mode="super"])[data-normal-skin] #rec-table .tag.ok,
+html:not([data-mode="super"])[data-normal-skin] #rec-table .tag.in,
+html:not([data-mode="super"])[data-normal-skin] #rec-table .tag.ontime{color:var(--ok);background:var(--bg2);border:1px solid var(--line2)}
+html:not([data-mode="super"])[data-normal-skin] #rec-table .tag.warn,
+html:not([data-mode="super"])[data-normal-skin] #rec-table .tag.out,
+html:not([data-mode="super"])[data-normal-skin] #rec-table .tag.late{color:var(--warn);background:var(--bg2);border:1px solid var(--line2)}
+html:not([data-mode="super"])[data-normal-skin] #rec-table .tag.off,
+html:not([data-mode="super"])[data-normal-skin] #rec-table .tag.break{color:var(--dim);background:transparent;border:1px solid var(--line)}
+html:not([data-mode="super"])[data-normal-skin] #rec-table .pay-cell{color:var(--acc)}
+html:not([data-mode="super"])[data-normal-skin] .m-card{background:var(--panel);border:1px solid var(--line2)}
+html:not([data-mode="super"])[data-normal-skin] .m-title{color:var(--txt)}
+html:not([data-mode="super"])[data-normal-skin] .m-count,
+html:not([data-mode="super"])[data-normal-skin] .m-stats{color:var(--dim)}
+html:not([data-mode="super"])[data-normal-skin] .m-stats b{color:var(--acc)}
+html:not([data-mode="super"])[data-normal-skin] .month-table th{color:var(--acc);background:transparent;border:1px solid var(--line2)}
+html:not([data-mode="super"])[data-normal-skin] .month-table tbody td{background:transparent;color:var(--txt);border:1px solid var(--line)}
+html:not([data-mode="super"])[data-normal-skin] .month-table tbody tr:nth-child(even){background:var(--bg2)}
+html:not([data-mode="super"])[data-normal-skin] .month-table tbody tr:hover{background:rgba(0,0,0,.035)}
+html:not([data-mode="super"])[data-normal-skin] .month-table td.date-cell{color:var(--dim)}
+html:not([data-mode="super"])[data-normal-skin] .month-table td.hours-cell{color:var(--txt);font-weight:700}
+html:not([data-mode="super"])[data-normal-skin] .month-table td.money-cell{color:var(--acc);font-weight:700}
+html:not([data-mode="super"])[data-normal-skin] .month-table .m-today{color:var(--acc)}
+html:not([data-mode="super"])[data-normal-skin] .month-table .m-tag,
+html:not([data-mode="super"])[data-normal-skin] .month-table .m-dash{color:var(--faint)}
+html:not([data-mode="super"])[data-normal-skin] .month-table .tag.ok{color:var(--ok);font-weight:700}
+html:not([data-mode="super"])[data-normal-skin] .month-table .tag.warn{color:var(--warn);font-weight:700}
+html:not([data-mode="super"])[data-normal-skin] .month-table .tag.late{color:var(--bad);font-weight:700}
+html:not([data-mode="super"])[data-normal-skin] .month-table .sum-row td{background:var(--panel2);color:var(--acc);border-top:1px solid var(--line2)}
+html:not([data-mode="super"])[data-normal-skin] .m-sum{background:var(--panel2);color:var(--txt);border:1px solid var(--line)}
+html:not([data-mode="super"])[data-normal-skin] .m-sum-k{color:var(--txt)}
+html:not([data-mode="super"])[data-normal-skin] .m-sum-v{color:var(--dim)}
 /* ===== v1.1.351：普通形态深色皮肤 C（夜航深蓝）下记录表 / 月度统计表跟随主题 —— 数据文字用皮肤变量，不再白底浅字 ===== */
 html:not([data-mode="super"])[data-normal-skin="c"] #rec-table{background:transparent;color:var(--txt)}
 html:not([data-mode="super"])[data-normal-skin="c"] #rec-table td{background:transparent;color:var(--txt);border-bottom:0}
