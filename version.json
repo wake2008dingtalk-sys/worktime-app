@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.383",
-  "versionCode": 572,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v572/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v572/worktime-release.apk",
-  "sha256": "14c1b362e6ff424d120fbd835acf71d61cafc6d7fe1ac76c6bb4440f5182584a",
-  "notes": "v1.1.383 自绘时间选择器（方案 A 底部滚轮 时/分 双列 + 常用时间胶囊，双区主题适配）+ 普通区记录表/月度统计表统一终端独有样式；F138 F139；守卫 test_v1383",
-  "publishedAt": "2027-01-02T09:01:55Z"
+  "versionName": "1.1.384",
+  "versionCode": 573,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v573/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v573/worktime-release.apk",
+  "sha256": "37ef88d1f0de9d654e8b3babb4a3b81c2a18a1f9fce1cd0358b2ece352ef605f",
+  "notes": "v1.1.384 修时间选择器被底部 tabbar 遮挡：遮罩 z-index 1080→10200（tabbar 9999）+ 打开后 blur 清输入框焦点描边；守卫 test_v1384",
+  "publishedAt": "2027-01-02T09:38:19Z"
 }
