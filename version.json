@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.382",
-  "versionCode": 571,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v571/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v571/worktime-release.apk",
-  "sha256": "4cbb7f3e30d25b18025a0cefda5d3b8ea375867665a5b3c155ed0a1f5c799fe8",
-  "notes": "v1.1.382 统计页「合计」行按方案 A 重排：第一行 本月合计+工时·收入（nowrap），第二行 出勤/假期/早班 三枚等宽胶囊；F137；守卫 test_v1382",
-  "publishedAt": "2027-01-02T04:53:40Z"
+  "versionName": "1.1.383",
+  "versionCode": 572,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v572/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v572/worktime-release.apk",
+  "sha256": "14c1b362e6ff424d120fbd835acf71d61cafc6d7fe1ac76c6bb4440f5182584a",
+  "notes": "v1.1.383 自绘时间选择器（方案 A 底部滚轮 时/分 双列 + 常用时间胶囊，双区主题适配）+ 普通区记录表/月度统计表统一终端独有样式；F138 F139；守卫 test_v1383",
+  "publishedAt": "2027-01-02T09:01:55Z"
 }
