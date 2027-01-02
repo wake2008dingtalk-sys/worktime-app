@@ -6,9 +6,9 @@
   var SUPER_TOOLBAR_KEY = "wt_super_toolbar";
   var SUPER_SKINS = [
     { id: "violet", name: "紫曜控制台", en: "VIOLET CONSOLE" },
-    { id: "gold", name: "鎏金夜幕", en: "GILDED NIGHT" },
-    { id: "starport", name: "星港蓝金", en: "STARPORT" },
-    { id: "crimson", name: "绯夜流光", en: "CRIMSON VEIL" }
+    { id: "emerald", name: "翡翠深庭", en: "EMERALD ATRIUM" },
+    { id: "cobalt", name: "钴蓝深空", en: "COBALT ABYSS" },
+    { id: "amber", name: "琥珀熔光", en: "AMBER FORGE" }
   ];
   var _superModeOn = false;
   var cdTimer = null;
@@ -235,7 +235,7 @@
     html.setAttribute("data-mode", "super");
     html.removeAttribute("data-theme");   // 超管皮肤接管：把普通主题（含浅色规则）整体让位
     html.setAttribute("data-super-skin", readSkin());
-    try { if (typeof syncSkinHome === "function" && typeof superSkinLayout === "function") syncSkinHome(superSkinLayout(readSkin())); } catch (eSH) { _silent("super.skinHome", eSH); }   // v1.1.328：超管首页改用与超管主题对应的普通同款布局（紫曜→打卡盘 / 鎏金→手账 / 星港→环形宫格 / 绯夜→极简）
+    try { if (typeof syncSkinHome === "function" && typeof superSkinLayout === "function") syncSkinHome(superSkinLayout(readSkin())); } catch (eSH) { _silent("super.skinHome", eSH); }   // v1.1.328：超管首页改用与超管主题对应的普通同款布局（v1.1.380 换肤：紫曜→打卡盘 / 翡翠→手账 / 钴蓝→环形宫格 / 琥珀→极简）
     ensureSuperUi();
     var mapEl = byId("map");
     if (mapEl) mapEl.style.background = "var(--bg)";

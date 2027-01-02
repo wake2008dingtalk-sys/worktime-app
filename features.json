@@ -1956,5 +1956,19 @@
     "platforms": [
       "android"
     ]
+  },
+  {
+    "id": "F135",
+    "group": "超管主题",
+    "name": "超管主题换新（翡翠深庭 / 钴蓝深空 / 琥珀熔光）",
+    "entry": "设置→管理员→超管主题：紫曜控制台（保留原样）/ 翡翠深庭 / 钴蓝深空 / 琥珀熔光 四选一",
+    "impl": "26-super-mode.js SUPER_SKINS 改 violet/emerald/cobalt/amber；10-theme-skins.js SUPER_SKIN_LAYOUT = { violet:'c', emerald:'b', cobalt:'a', amber:'d' }；02-super.css 三套新皮肤变量块（emerald 绿 #34d399 / cobalt 蓝 #60a5fa / amber 琥珀 #fbbf24）+ 对应首页骨架与超管页形状规则；记录表/统计表终端独有样式（#1de9b6/#ffcf5c）不变",
+    "storage": "wt_super_skin",
+    "sync": false,
+    "since": "1.1.380",
+    "desc": "v1.1.380：超管主题换新——紫曜控制台原样保留，另三套换为翡翠深庭 / 钴蓝深空 / 琥珀熔光；每主题首页一套独立骨架（圆盘 / 手账便签 / 宫格 HUD / 极简大数字），记录/统计/设置/超管设备页布局不变、只跟主题换色，记录表与统计表终端独有样式不变。",
+    "platforms": [
+      "android"
+    ]
   }
 ]

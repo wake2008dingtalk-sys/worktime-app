@@ -240,41 +240,41 @@ html[data-mode="super"]{
   --super-bar:#161026;
   background:#0e0b18;
 }
-html[data-mode="super"][data-super-skin="gold"]{
-  --bg:#0b0d13;--bg2:#10131b;--panel:#11141c;--panel2:#0d1016;
-  --line:rgba(217,180,90,.20);--line2:rgba(217,180,90,.32);
-  --txt:#f3ead4;--dim:#b8aa80;--faint:#7d7150;
-  --acc:#d9b45a;--acc2:#c9992f;--ink:#1a1408;
-  --super-grad:linear-gradient(90deg,#8a6420,#e7c46d,#f6e0a2,#e7c46d,#8a6420);
-  --super-grad2:linear-gradient(135deg,#e7c46d,#c9992f);
-  --super-card:linear-gradient(180deg,rgba(22,27,38,.80),rgba(17,20,28,.80));
-  --super-veil1:rgba(11,13,19,.54);--super-veil2:rgba(11,13,19,.46);--super-veil3:rgba(11,13,19,.88);
-  --super-bar:#11141c;
-  background:#0b0d13;
+html[data-mode="super"][data-super-skin="emerald"]{
+  --bg:#06130f;--bg2:#0a1a13;--panel:#0c1f17;--panel2:#091912;
+  --line:rgba(52,211,153,.18);--line2:rgba(52,211,153,.36);
+  --txt:#e8fbf2;--dim:#9fd8bd;--faint:#6fa88f;
+  --acc:#34d399;--acc2:#10b981;--ink:#06130f;
+  --super-grad:linear-gradient(90deg,#0f766e,#34d399,#a7f3d0,#34d399,#0f766e);
+  --super-grad2:linear-gradient(135deg,#34d399,#10b981);
+  --super-card:linear-gradient(180deg,rgba(12,31,24,.86),rgba(9,25,19,.86));
+  --super-veil1:rgba(6,19,15,.54);--super-veil2:rgba(6,19,15,.46);--super-veil3:rgba(6,19,15,.88);
+  --super-bar:#0c1f17;
+  background:#06130f;
 }
-html[data-mode="super"][data-super-skin="starport"]{
-  --bg:#061726;--bg2:#081d30;--panel:#0a2035;--panel2:#071a2c;
-  --line:rgba(143,216,255,.18);--line2:rgba(143,216,255,.30);
-  --txt:#eaf4ff;--dim:#a6c0da;--faint:#6d89a6;
-  --acc:#ffd479;--acc2:#e0a83c;--ink:#0b1d2e;
-  --super-grad:linear-gradient(90deg,#145a8f,#8fd8ff,#ffd479);
-  --super-grad2:linear-gradient(135deg,#ffd479,#ffb347);
-  --super-card:linear-gradient(180deg,rgba(14,41,68,.78),rgba(10,32,53,.78));
-  --super-veil1:rgba(6,23,38,.52);--super-veil2:rgba(6,23,38,.44);--super-veil3:rgba(6,23,38,.88);
-  --super-bar:#0a2035;
-  background:#061726;
+html[data-mode="super"][data-super-skin="cobalt"]{
+  --bg:#050b1a;--bg2:#081024;--panel:#0a1428;--panel2:#07101f;
+  --line:rgba(96,165,250,.18);--line2:rgba(96,165,250,.36);
+  --txt:#eaf2ff;--dim:#a7bfe2;--faint:#6d87ab;
+  --acc:#60a5fa;--acc2:#3b82f6;--ink:#071224;
+  --super-grad:linear-gradient(90deg,#1d4ed8,#60a5fa,#bfdbfe,#60a5fa,#1d4ed8);
+  --super-grad2:linear-gradient(135deg,#60a5fa,#3b82f6);
+  --super-card:linear-gradient(180deg,rgba(11,22,42,.86),rgba(8,17,33,.86));
+  --super-veil1:rgba(5,11,26,.54);--super-veil2:rgba(5,11,26,.46);--super-veil3:rgba(5,11,26,.88);
+  --super-bar:#0a1428;
+  background:#050b1a;
 }
-html[data-mode="super"][data-super-skin="crimson"]{
-  --bg:#150a12;--bg2:#1b0d17;--panel:#1f101b;--panel2:#1a0d16;
-  --line:rgba(251,113,133,.20);--line2:rgba(251,113,133,.32);
-  --txt:#ffeef2;--dim:#d6a9b3;--faint:#96707a;
-  --acc:#fb7185;--acc2:#f472b6;--ink:#2a0a14;
-  --super-grad:linear-gradient(90deg,#f43f5e,#f59e0b);
-  --super-grad2:linear-gradient(135deg,#fb7185,#f59e0b);
-  --super-card:linear-gradient(180deg,rgba(38,20,28,.78),rgba(30,15,22,.78));
-  --super-veil1:rgba(21,10,18,.52);--super-veil2:rgba(21,10,18,.44);--super-veil3:rgba(21,10,18,.88);
-  --super-bar:#1f101b;
-  background:#150a12;
+html[data-mode="super"][data-super-skin="amber"]{
+  --bg:#170d05;--bg2:#1d1107;--panel:#22150a;--panel2:#1c1108;
+  --line:rgba(251,191,36,.18);--line2:rgba(251,191,36,.36);
+  --txt:#fff2de;--dim:#e0bf95;--faint:#a9885f;
+  --acc:#fbbf24;--acc2:#f59e0b;--ink:#1c1005;
+  --super-grad:linear-gradient(90deg,#b45309,#fbbf24,#fde68a,#fbbf24,#b45309);
+  --super-grad2:linear-gradient(135deg,#fbbf24,#f59e0b);
+  --super-card:linear-gradient(180deg,rgba(36,23,10,.86),rgba(29,18,8,.86));
+  --super-veil1:rgba(23,13,5,.54);--super-veil2:rgba(23,13,5,.46);--super-veil3:rgba(23,13,5,.88);
+  --super-bar:#22150a;
+  background:#170d05;
 }
 html[data-mode="super"] body::before{display:none!important}   /* v1.1.337：超管形态不显示用户壁纸，只留超管皮肤底色+遮罩 */
 html[data-mode="super"] main > .quick-row{display:none!important}   /* v1.1.337：旧版快捷按钮行由专属首页布局取代（与普通皮肤一致） */
@@ -296,8 +296,8 @@ html[data-mode="super"] .theme-btn.active{background:var(--super-grad2);color:va
 .wt-super-toolbar button{flex:1;height:32px;border:1px solid var(--line2);background:rgba(255,255,255,.05);color:var(--txt);font-size:11.5px;font-weight:650;border-radius:9px;line-height:1}
 .wt-super-toolbar button.hot{background:var(--super-grad2);color:var(--ink);border-color:transparent}
 .wt-super-toolbar button.quit{color:#ffb4c8}
-html[data-mode="super"][data-super-skin="gold"] .wt-super-toolbar button.quit,
-html[data-mode="super"][data-super-skin="starport"] .wt-super-toolbar button.quit{color:#ffd479}
+html[data-mode="super"][data-super-skin="emerald"] .wt-super-toolbar button.quit,
+html[data-mode="super"][data-super-skin="cobalt"] .wt-super-toolbar button.quit{color:#ffd479}
 #wt-super-settings .set-sec{display:flex;justify-content:space-between;align-items:center;margin-top:4px}
 #wt-super-settings .wt-super-en{font-size:9.5px;letter-spacing:.8px;color:var(--acc);opacity:.85;font-weight:700}
 #wt-super-settings .set-row.wt-super-hl{border-color:var(--line2);background:linear-gradient(90deg,rgba(255,255,255,.05),transparent)}
@@ -307,9 +307,9 @@ html[data-mode="super"][data-super-skin="starport"] .wt-super-toolbar button.qui
 .wt-skin-dot{width:12px;height:12px;border-radius:50%;flex:0 0 auto;box-shadow:0 0 0 1px rgba(255,255,255,.20) inset,0 2px 6px rgba(0,0,0,.35)}
 .wt-skin-caret{font-size:9px;color:var(--dim);opacity:.9;line-height:1}
 .wt-skin-dot[data-skin="violet"],.wt-skin-swatch[data-skin="violet"]{background:linear-gradient(135deg,#8b5cf6,#e879f9)}
-.wt-skin-dot[data-skin="gold"],.wt-skin-swatch[data-skin="gold"]{background:linear-gradient(135deg,#f6e0a2,#c9992f)}
-.wt-skin-dot[data-skin="starport"],.wt-skin-swatch[data-skin="starport"]{background:linear-gradient(135deg,#8fd8ff,#ffd479)}
-.wt-skin-dot[data-skin="crimson"],.wt-skin-swatch[data-skin="crimson"]{background:linear-gradient(135deg,#fb7185,#f59e0b)}
+.wt-skin-dot[data-skin="emerald"],.wt-skin-swatch[data-skin="emerald"]{background:linear-gradient(135deg,#34d399,#10b981)}
+.wt-skin-dot[data-skin="cobalt"],.wt-skin-swatch[data-skin="cobalt"]{background:linear-gradient(135deg,#60a5fa,#3b82f6)}
+.wt-skin-dot[data-skin="amber"],.wt-skin-swatch[data-skin="amber"]{background:linear-gradient(135deg,#fbbf24,#f59e0b)}
 .wt-skin-mask{position:fixed;inset:0;z-index:1200;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.58);-webkit-tap-highlight-color:transparent}
 .wt-skin-mask[hidden]{display:none}
 .wt-skin-panel{width:100%;max-width:420px;background:var(--panel);border:1px solid var(--line2);border-bottom:none;border-radius:20px 20px 0 0;padding:4px 14px calc(14px + env(safe-area-inset-bottom,0px));box-shadow:0 -16px 44px rgba(0,0,0,.55),0 -1px 0 0 var(--super-grad) inset;animation:wtSkinUp .2s ease}
@@ -719,7 +719,7 @@ html[data-mode="super"] #wt-skin-home.wt-map-open[data-skin="b"] .wt-sh-b-ticket
 html[data-mode="super"] #wt-skin-home.wt-map-open[data-skin="c"] .wt-sh-c-map .map-wrap,html[data-mode="super"] #wt-skin-home.wt-map-open[data-skin="c"] .wt-sh-c-map #map{height:300px!important}
 html[data-mode="super"] #wt-skin-home.wt-map-open[data-skin="d"] .wt-sh-d-map .map-wrap,html[data-mode="super"] #wt-skin-home.wt-map-open[data-skin="d"] .wt-sh-d-map #map{height:290px!important}
 
-/* ---- violet 紫曜控制台 → C 夜航深蓝布局（暗紫玻璃） ---- */
+/* ---- violet 紫曜控制台 → C 夜航深蓝布局（暗紫玻璃，v1.1.380 保留原样） ---- */
 html[data-mode="super"][data-super-skin="violet"] .wt-sh-c-dial .core{background:radial-gradient(circle at 34% 28%,var(--panel) 0%,var(--bg2) 58%,var(--bg) 100%);box-shadow:0 16px 34px rgba(0,0,0,.55),0 0 0 1px var(--line2) inset}
 html[data-mode="super"][data-super-skin="violet"] .wt-sh-c-dial .core .t{color:var(--acc)}
 html[data-mode="super"][data-super-skin="violet"] .wt-sh-c-dial .core .h{color:var(--txt);text-shadow:0 0 18px var(--acc)}
@@ -734,72 +734,72 @@ html[data-mode="super"][data-super-skin="violet"] .wt-sh-c-card .s{color:var(--d
 html[data-mode="super"][data-super-skin="violet"] .wt-sh-c-chips button{background:rgba(0,0,0,.3);border-color:var(--line2);color:var(--dim)}
 html[data-mode="super"][data-super-skin="violet"] .wt-sh-c-chips button.hot{background:var(--super-grad2);color:var(--ink);border-color:transparent}
 
-/* ---- gold 鎏金夜幕 → B 暖阳手账布局（黑金便签 + 金印章） ---- */
-html[data-mode="super"][data-super-skin="gold"] .wt-sh-b-main{background:var(--super-card);border:2px solid var(--line2);box-shadow:4px 4px 0 rgba(0,0,0,.55);color:var(--txt)}
-html[data-mode="super"][data-super-skin="gold"] .wt-sh-b-tape{background:linear-gradient(90deg,transparent,var(--acc),transparent);opacity:.6}
-html[data-mode="super"][data-super-skin="gold"] .wt-sh-b-lab{color:var(--acc)}
-html[data-mode="super"][data-super-skin="gold"] .wt-sh-b-big{color:var(--txt)}
-html[data-mode="super"][data-super-skin="gold"] .wt-sh-b-line{border-top-color:var(--line)}
-html[data-mode="super"][data-super-skin="gold"] .wt-sh-b-line span{color:var(--dim)}
-html[data-mode="super"][data-super-skin="gold"] .wt-sh-b-line b{color:var(--txt)}
-html[data-mode="super"][data-super-skin="gold"] .wt-sh-b-prog{background:var(--bg2);border-color:var(--line2)}
-html[data-mode="super"][data-super-skin="gold"] .wt-sh-b-prog i{background:var(--super-grad2)}
-html[data-mode="super"][data-super-skin="gold"] .wt-sh-b-stamp{background:var(--super-card);border:2.5px dashed var(--acc);box-shadow:3px 3px 0 rgba(0,0,0,.55);color:var(--txt)}
-html[data-mode="super"][data-super-skin="gold"] .wt-sh-b-stamp i{background:var(--super-grad2)}
-html[data-mode="super"][data-super-skin="gold"] .wt-sh-b-stamp span{color:var(--acc)}
-html[data-mode="super"][data-super-skin="gold"] .wt-sh-b-btn{background:var(--super-card);border:2px solid var(--line2);box-shadow:2px 2px 0 rgba(0,0,0,.55);color:var(--txt)}
-html[data-mode="super"][data-super-skin="gold"] .wt-sh-b-btn i{background:var(--acc)}
-html[data-mode="super"][data-super-skin="gold"] .wt-sh-b-btn small{color:var(--dim)}
+/* ---- v1.1.380：emerald 翡翠深庭 → B 手账便签布局（绿便签 + 印章） ---- */
+html[data-mode="super"][data-super-skin="emerald"] .wt-sh-b-main{background:var(--super-card);border:2px solid var(--line2);box-shadow:4px 4px 0 rgba(0,0,0,.55);color:var(--txt)}
+html[data-mode="super"][data-super-skin="emerald"] .wt-sh-b-tape{background:linear-gradient(90deg,transparent,var(--acc),transparent);opacity:.6}
+html[data-mode="super"][data-super-skin="emerald"] .wt-sh-b-lab{color:var(--acc)}
+html[data-mode="super"][data-super-skin="emerald"] .wt-sh-b-big{color:var(--txt)}
+html[data-mode="super"][data-super-skin="emerald"] .wt-sh-b-line{border-top-color:var(--line)}
+html[data-mode="super"][data-super-skin="emerald"] .wt-sh-b-line span{color:var(--dim)}
+html[data-mode="super"][data-super-skin="emerald"] .wt-sh-b-line b{color:var(--txt)}
+html[data-mode="super"][data-super-skin="emerald"] .wt-sh-b-prog{background:var(--bg2);border-color:var(--line2)}
+html[data-mode="super"][data-super-skin="emerald"] .wt-sh-b-prog i{background:var(--super-grad2)}
+html[data-mode="super"][data-super-skin="emerald"] .wt-sh-b-stamp{background:var(--super-card);border:2.5px dashed var(--acc);box-shadow:3px 3px 0 rgba(0,0,0,.55);color:var(--txt)}
+html[data-mode="super"][data-super-skin="emerald"] .wt-sh-b-stamp i{background:var(--super-grad2)}
+html[data-mode="super"][data-super-skin="emerald"] .wt-sh-b-stamp span{color:var(--acc)}
+html[data-mode="super"][data-super-skin="emerald"] .wt-sh-b-btn{background:var(--super-card);border:2px solid var(--line2);box-shadow:2px 2px 0 rgba(0,0,0,.55);color:var(--txt)}
+html[data-mode="super"][data-super-skin="emerald"] .wt-sh-b-btn i{background:var(--acc)}
+html[data-mode="super"][data-super-skin="emerald"] .wt-sh-b-btn small{color:var(--dim)}
 
-/* ---- starport 星港蓝金 → A 晨雾青柠布局（深蓝金环 + 2×2 宫格） ---- */
-html[data-mode="super"][data-super-skin="starport"] .wt-sh-a-hero{background:var(--super-card);border:1px solid var(--line2);box-shadow:0 14px 30px rgba(0,0,0,.4)}
-html[data-mode="super"][data-super-skin="starport"] .wt-sh-a-ring .track{stroke:rgba(143,216,255,.16)}
-html[data-mode="super"][data-super-skin="starport"] .wt-sh-a-ringin b{color:var(--txt)}
-html[data-mode="super"][data-super-skin="starport"] .wt-sh-a-ringin span,html[data-mode="super"][data-super-skin="starport"] .wt-sh-a-k,html[data-mode="super"][data-super-skin="starport"] .wt-sh-a-mini{color:var(--dim)}
-html[data-mode="super"][data-super-skin="starport"] .wt-sh-a-money{color:var(--txt)}
-html[data-mode="super"][data-super-skin="starport"] .wt-sh-a-chip{background:rgba(255,255,255,.06);color:var(--acc)}
-html[data-mode="super"][data-super-skin="starport"] .wt-sh-a-chip i{background:var(--acc);box-shadow:0 0 0 3px rgba(255,255,255,.08)}
-html[data-mode="super"][data-super-skin="starport"] .wt-sh-a-tile{background:var(--super-card);color:var(--txt);box-shadow:0 8px 20px rgba(0,0,0,.3);border:1px solid var(--line)}
-html[data-mode="super"][data-super-skin="starport"] .wt-sh-a-tile .ic{background:rgba(255,255,255,.06);color:var(--acc)}
-html[data-mode="super"][data-super-skin="starport"] .wt-sh-a-tile small{color:var(--dim)}
-html[data-mode="super"][data-super-skin="starport"] .wt-sh-a-tile.main{background:var(--super-grad2);color:var(--ink)}
-html[data-mode="super"][data-super-skin="starport"] .wt-sh-a-tile.main .ic{background:rgba(0,0,0,.12);color:var(--ink)}
-html[data-mode="super"][data-super-skin="starport"] .wt-sh-a-tile.main small{color:rgba(0,0,0,.62)}
+/* ---- v1.1.380：cobalt 钴蓝深空 → A 环形主卡 + 2×2 宫格布局 ---- */
+html[data-mode="super"][data-super-skin="cobalt"] .wt-sh-a-hero{background:var(--super-card);border:1px solid var(--line2);box-shadow:0 14px 30px rgba(0,0,0,.4)}
+html[data-mode="super"][data-super-skin="cobalt"] .wt-sh-a-ring .track{stroke:rgba(96,165,250,.16)}
+html[data-mode="super"][data-super-skin="cobalt"] .wt-sh-a-ringin b{color:var(--txt)}
+html[data-mode="super"][data-super-skin="cobalt"] .wt-sh-a-ringin span,html[data-mode="super"][data-super-skin="cobalt"] .wt-sh-a-k,html[data-mode="super"][data-super-skin="cobalt"] .wt-sh-a-mini{color:var(--dim)}
+html[data-mode="super"][data-super-skin="cobalt"] .wt-sh-a-money{color:var(--txt)}
+html[data-mode="super"][data-super-skin="cobalt"] .wt-sh-a-chip{background:rgba(255,255,255,.06);color:var(--acc)}
+html[data-mode="super"][data-super-skin="cobalt"] .wt-sh-a-chip i{background:var(--acc);box-shadow:0 0 0 3px rgba(255,255,255,.08)}
+html[data-mode="super"][data-super-skin="cobalt"] .wt-sh-a-tile{background:var(--super-card);color:var(--txt);box-shadow:0 8px 20px rgba(0,0,0,.3);border:1px solid var(--line)}
+html[data-mode="super"][data-super-skin="cobalt"] .wt-sh-a-tile .ic{background:rgba(255,255,255,.06);color:var(--acc)}
+html[data-mode="super"][data-super-skin="cobalt"] .wt-sh-a-tile small{color:var(--dim)}
+html[data-mode="super"][data-super-skin="cobalt"] .wt-sh-a-tile.main{background:var(--super-grad2);color:var(--ink)}
+html[data-mode="super"][data-super-skin="cobalt"] .wt-sh-a-tile.main .ic{background:rgba(0,0,0,.12);color:var(--ink)}
+html[data-mode="super"][data-super-skin="cobalt"] .wt-sh-a-tile.main small{color:rgba(0,0,0,.62)}
 
-/* ---- crimson 绯夜流光 → D 墨白极简布局（暗夜绯红大数字 + 细线列表） ---- */
-html[data-mode="super"][data-super-skin="crimson"] .wt-sh-d-lab span,html[data-mode="super"][data-super-skin="crimson"] .wt-sh-d-huge .goal{color:var(--dim)}
-html[data-mode="super"][data-super-skin="crimson"] .wt-sh-d-lab em{color:var(--txt)}
-html[data-mode="super"][data-super-skin="crimson"] .wt-sh-d-huge b{color:var(--txt)}
-html[data-mode="super"][data-super-skin="crimson"] .wt-sh-d-under{background:var(--line2)}
-html[data-mode="super"][data-super-skin="crimson"] .wt-sh-d-under i{background:var(--super-grad2)}
-html[data-mode="super"][data-super-skin="crimson"] .wt-sh-d-two{border-color:var(--line2)}
-html[data-mode="super"][data-super-skin="crimson"] .wt-sh-d-two .k,html[data-mode="super"][data-super-skin="crimson"] .wt-sh-d-two .s{color:var(--dim)}
-html[data-mode="super"][data-super-skin="crimson"] .wt-sh-d-two .v{color:var(--txt)}
-html[data-mode="super"][data-super-skin="crimson"] .wt-sh-d-two>div+div{border-left-color:var(--line)}
-html[data-mode="super"][data-super-skin="crimson"] .wt-sh-d-cta .main{background:var(--super-grad2);color:var(--ink);box-shadow:4px 4px 0 rgba(0,0,0,.55)}
-html[data-mode="super"][data-super-skin="crimson"] .wt-sh-d-cta .sub{border:1.6px solid var(--line2);color:var(--txt)}
-html[data-mode="super"][data-super-skin="crimson"] .wt-sh-d-list .item{border-bottom-color:var(--line);color:var(--txt)}
-html[data-mode="super"][data-super-skin="crimson"] .wt-sh-d-list .item small{color:var(--dim)}
-html[data-mode="super"][data-super-skin="crimson"] .wt-sh-d-list .item .arr{color:var(--acc)}
-html[data-mode="super"][data-super-skin="crimson"] .wt-sh-d-list .item .no{color:var(--faint)}
+/* ---- v1.1.380：amber 琥珀熔光 → D 极简大数字布局（琥珀大数字 + 细线列表） ---- */
+html[data-mode="super"][data-super-skin="amber"] .wt-sh-d-lab span,html[data-mode="super"][data-super-skin="amber"] .wt-sh-d-huge .goal{color:var(--dim)}
+html[data-mode="super"][data-super-skin="amber"] .wt-sh-d-lab em{color:var(--txt)}
+html[data-mode="super"][data-super-skin="amber"] .wt-sh-d-huge b{color:var(--txt)}
+html[data-mode="super"][data-super-skin="amber"] .wt-sh-d-under{background:var(--line2)}
+html[data-mode="super"][data-super-skin="amber"] .wt-sh-d-under i{background:var(--super-grad2)}
+html[data-mode="super"][data-super-skin="amber"] .wt-sh-d-two{border-color:var(--line2)}
+html[data-mode="super"][data-super-skin="amber"] .wt-sh-d-two .k,html[data-mode="super"][data-super-skin="amber"] .wt-sh-d-two .s{color:var(--dim)}
+html[data-mode="super"][data-super-skin="amber"] .wt-sh-d-two .v{color:var(--txt)}
+html[data-mode="super"][data-super-skin="amber"] .wt-sh-d-two>div+div{border-left-color:var(--line)}
+html[data-mode="super"][data-super-skin="amber"] .wt-sh-d-cta .main{background:var(--super-grad2);color:var(--ink);box-shadow:4px 4px 0 rgba(0,0,0,.55)}
+html[data-mode="super"][data-super-skin="amber"] .wt-sh-d-cta .sub{border:1.6px solid var(--line2);color:var(--txt)}
+html[data-mode="super"][data-super-skin="amber"] .wt-sh-d-list .item{border-bottom-color:var(--line);color:var(--txt)}
+html[data-mode="super"][data-super-skin="amber"] .wt-sh-d-list .item small{color:var(--dim)}
+html[data-mode="super"][data-super-skin="amber"] .wt-sh-d-list .item .arr{color:var(--acc)}
+html[data-mode="super"][data-super-skin="amber"] .wt-sh-d-list .item .no{color:var(--faint)}
 
 /* ---- 超管管理页（#wt-super-page）按主题一起换形状 ---- */
 html[data-mode="super"][data-super-skin="violet"] #wt-super-page .wt-sp-card{border-radius:18px;background:var(--super-card);border-color:var(--line2)}
 html[data-mode="super"][data-super-skin="violet"] #wt-super-page .wt-sp-tabs{border-radius:999px}
 html[data-mode="super"][data-super-skin="violet"] #wt-super-page .wt-sp-tab{border-radius:999px}
 html[data-mode="super"][data-super-skin="violet"] #wt-super-page .wt-sp-btn{border-radius:999px}
-html[data-mode="super"][data-super-skin="gold"] #wt-super-page .wt-sp-card{border-radius:14px;background:var(--super-card);border:2px solid var(--line2);box-shadow:4px 4px 0 rgba(0,0,0,.5)}
-html[data-mode="super"][data-super-skin="gold"] #wt-super-page .wt-sp-tabs{border-radius:12px;border:1.6px solid var(--line2)}
-html[data-mode="super"][data-super-skin="gold"] #wt-super-page .wt-sp-tab{border-radius:8px;letter-spacing:.5px}
-html[data-mode="super"][data-super-skin="gold"] #wt-super-page .wt-sp-btn{border-radius:10px;box-shadow:2px 2px 0 rgba(0,0,0,.5)}
-html[data-mode="super"][data-super-skin="starport"] #wt-super-page .wt-sp-card{border-radius:22px;background:var(--super-card);border:1px solid var(--line2);box-shadow:0 12px 28px rgba(0,0,0,.35)}
-html[data-mode="super"][data-super-skin="starport"] #wt-super-page .wt-sp-tabs{border-radius:999px}
-html[data-mode="super"][data-super-skin="starport"] #wt-super-page .wt-sp-tab{border-radius:999px}
-html[data-mode="super"][data-super-skin="starport"] #wt-super-page .wt-sp-btn{border-radius:999px}
-html[data-mode="super"][data-super-skin="crimson"] #wt-super-page .wt-sp-card{border-radius:6px;background:rgba(0,0,0,.22);border:1px solid var(--line2);box-shadow:none}
-html[data-mode="super"][data-super-skin="crimson"] #wt-super-page .wt-sp-tabs{border-radius:6px;border:1px solid var(--line2)}
-html[data-mode="super"][data-super-skin="crimson"] #wt-super-page .wt-sp-tab{border-radius:4px;letter-spacing:1.2px}
-html[data-mode="super"][data-super-skin="crimson"] #wt-super-page .wt-sp-btn{border-radius:6px;box-shadow:none;letter-spacing:1px}
+html[data-mode="super"][data-super-skin="emerald"] #wt-super-page .wt-sp-card{border-radius:14px;background:var(--super-card);border:2px solid var(--line2);box-shadow:4px 4px 0 rgba(0,0,0,.5)}
+html[data-mode="super"][data-super-skin="emerald"] #wt-super-page .wt-sp-tabs{border-radius:12px;border:1.6px solid var(--line2)}
+html[data-mode="super"][data-super-skin="emerald"] #wt-super-page .wt-sp-tab{border-radius:8px;letter-spacing:.5px}
+html[data-mode="super"][data-super-skin="emerald"] #wt-super-page .wt-sp-btn{border-radius:10px;box-shadow:2px 2px 0 rgba(0,0,0,.5)}
+html[data-mode="super"][data-super-skin="cobalt"] #wt-super-page .wt-sp-card{border-radius:22px;background:var(--super-card);border:1px solid var(--line2);box-shadow:0 12px 28px rgba(0,0,0,.35)}
+html[data-mode="super"][data-super-skin="cobalt"] #wt-super-page .wt-sp-tabs{border-radius:999px}
+html[data-mode="super"][data-super-skin="cobalt"] #wt-super-page .wt-sp-tab{border-radius:999px}
+html[data-mode="super"][data-super-skin="cobalt"] #wt-super-page .wt-sp-btn{border-radius:999px}
+html[data-mode="super"][data-super-skin="amber"] #wt-super-page .wt-sp-card{border-radius:6px;background:rgba(0,0,0,.22);border:1px solid var(--line2);box-shadow:none}
+html[data-mode="super"][data-super-skin="amber"] #wt-super-page .wt-sp-tabs{border-radius:6px;border:1px solid var(--line2)}
+html[data-mode="super"][data-super-skin="amber"] #wt-super-page .wt-sp-tab{border-radius:4px;letter-spacing:1.2px}
+html[data-mode="super"][data-super-skin="amber"] #wt-super-page .wt-sp-btn{border-radius:6px;box-shadow:none;letter-spacing:1px}
 
 /* v1.1.333：.hint 只用于普通说明样式，不再整体隐藏（隐私弹窗/第三方服务清单/导入摘要/更新说明/确认文案都在用）；备注统一加 .set-note 隐藏 */
 /* v1.1.332：设置页/总数据管理页底部为悬浮 tabbar 让位（skin A tabbar 高 64 + 距底 14 = 78px，预留 96px + 安全区） */

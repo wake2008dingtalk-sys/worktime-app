@@ -100,10 +100,11 @@ function setNormalSkin(id) {
   applyNormalSkin(pick);
   return pick;
 }
-/* v1.1.328：超管 4 套主题的首页布局与普通 4 套一一对应（用户选方案一）：
-   violet 紫曜控制台 → c 夜航深蓝（中央打卡盘）/ gold 鎏金夜幕 → b 暖阳手账（便签卡+印章）
-   starport 星港蓝金 → a 晨雾青柠（环形主卡+2×2 宫格）/ crimson 绯夜流光 → d 墨白极简（大数字+细线列表） */
-var SUPER_SKIN_LAYOUT = { violet: "c", gold: "b", starport: "a", crimson: "d" };
+/* v1.1.328：超管 4 套主题的首页布局与普通 4 套一一对应（用户选方案一）；
+   v1.1.380 超管主题换新（紫曜保留原样）：violet 紫曜控制台 → c 夜航深蓝（中央打卡盘）
+   emerald 翡翠深庭 → b 暖阳手账（手账便签 + 印章）/ cobalt 钴蓝深空 → a 晨雾青柠（环形主卡 + 2×2 宫格）
+   amber 琥珀熔光 → d 墨白极简（大数字 + 细线列表） */
+var SUPER_SKIN_LAYOUT = { violet: "c", emerald: "b", cobalt: "a", amber: "d" };
 function superSkinLayout(id) { return SUPER_SKIN_LAYOUT[id] || "c"; }
 function ensureNormalGreet(pick) {
   var main = document.querySelector("main");
