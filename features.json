@@ -1970,5 +1970,19 @@
     "platforms": [
       "android"
     ]
+  },
+  {
+    "id": "F136",
+    "group": "工时统计",
+    "name": "月度统计表合计行含假期天数与早班天数",
+    "entry": "统计页 → 月度表底部「合计」一行",
+    "impl": "17-render.js renderStats：月循环统计 monthHolDays（isHol 的天数）与 monthEarlyDays（hasEarlyOut 的天数）；.m-sum-v 文案追加「 · 假期 N 天 · 早班 N 天」；01-core.css .m-sum 允许换行、.m-sum-v 右对齐换行",
+    "storage": "",
+    "sync": false,
+    "since": "1.1.381",
+    "desc": "v1.1.381：月度统计表合计行在原「工时 · 收入 · 出勤 N 天」后补「假期 N 天 · 早班 N 天」；假期天数按该月带「假」标记的天数，早班天数按当天有早班班次的天数（均按天计）。",
+    "platforms": [
+      "android"
+    ]
   }
 ]

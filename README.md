@@ -1,7 +1,7 @@
 # WorkTime · 个人工时打卡
 
 <!-- AUTO:VERSION -->
-> **当前版本 v1.1.380**（versionCode 569）· 构建于 2027-01-02
+> **当前版本 v1.1.381**（versionCode 570）· 构建于 2027-01-02
 <!-- /AUTO:VERSION -->
 
 
@@ -15,8 +15,8 @@
 
 | 项目 | 版本 | 说明 |
 |---|---|---|
-| APK | **v1.1.380** | versionCode 569 · 超管主题换新（紫曜保留 + 翡翠深庭 / 钴蓝深空 / 琥珀熔光）· 首页四套独立布局 |
-| Service Worker | `worktime-v365` | 改动页面后必须同步 +1，否则老缓存不更新 |
+| APK | **v1.1.381** | versionCode 570 · 月度统计表「合计」补记假期天数与早班天数 |
+| Service Worker | `worktime-v366` | 改动页面后必须同步 +1，否则老缓存不更新 |
 | 小程序 | **1.1.85** | 早班整点判定与 APK 1.1.335 同口径（cloud.earlyOutOf：整点<账面下班才算早班） |
 | 云函数 | `sync` / `updateSettings` / `updateRecord` / `clearRecords` | 见 `云函数补丁-可选/` |
 

@@ -338,6 +338,7 @@ function renderStats() {
   viewMonths.forEach((month, mi) => {
     const monthDays = monthGroups[month];
     let monthTotalHours = 0, monthTotalIncome = 0, monthWorkDays = 0;
+    let monthHolDays = 0, monthEarlyDays = 0;   /* v1.1.381：合计行补记「假期天数 · 早班天数」 */
     let rowsHtml = "";
     
     monthDays.forEach(d => {
@@ -373,6 +374,11 @@ function renderStats() {
       const completion = targetHours > 0 ? Math.round((dayHours / targetHours) * 100) : 0;
       const hasSign = shifts.length > 0;
       const hasEarlyOut = shifts.some(function (x) { return !!x.earlyOut; });   /* v1.1.268 */
+      /* v1.1.381：合计行要记「假期天数 · 早班天数」——按天计数（一天多班也只记 1 天），
+         假期天 = 该月里带「假」标记的日子（与行内「假」标签同口径 isHol），早班天 = 当天有早班班次。
+         这两项与出勤工时/收入各算各的：假期天不计入出勤工时与收入（1.1.104 口径不动）。 */
+      if (isHol) monthHolDays++;
+      if (hasEarlyOut) monthEarlyDays++;
       const isToday = dk === dateKey(today);
       
       /* v1.1.104：假期日不计入月合计（工时/收入/出勤天数），
@@ -411,7 +417,7 @@ function renderStats() {
       </table>
       <div class="m-sum">
         <span class="m-sum-k">${month === wtMonthKey(today) ? "本月合计" : "合计"}</span>
-        <span class="m-sum-v">${monthTotalHours.toFixed(1)}h · ${fmtMoney(monthTotalIncome)} · 出勤 ${monthWorkDays} 天</span>
+        <span class="m-sum-v">${monthTotalHours.toFixed(1)}h · ${fmtMoney(monthTotalIncome)} · 出勤 ${monthWorkDays} 天 · 假期 ${monthHolDays} 天 · 早班 ${monthEarlyDays} 天</span>
       </div>`;
     if (collapseOthers && mi > 0) monthCard.classList.add("m-collapsed");
     const mh = monthCard.querySelector(".m-head");
