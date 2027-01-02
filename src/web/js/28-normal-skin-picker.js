@@ -215,6 +215,8 @@
     prep(t);
     ev.preventDefault();
     open(t);
+    /* v1.1.384：立刻 blur，别让 readonly 输入框留在聚焦态（否则输入框上还挂着焦点描边） */
+    try { t.blur(); } catch (eB) {}
   }, true);
   /* 键盘聚焦（外接键盘 / Tab）也接管 */
   document.addEventListener("focusin", function (ev) {

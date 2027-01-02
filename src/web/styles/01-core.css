@@ -1130,7 +1130,8 @@ html[data-mode="super"] .m-sum-chips i b{color:#1de9b6}
    取代 <input type="time"> 的系统原生白色表盘弹窗；颜色全部走主题变量：
    普通区跟皮肤 A/B/C/D 与明暗主题，超管区在 02-super.css 里覆盖为终端青绿。
    ===================================================================== */
-.wt-tp-mask{position:fixed;inset:0;z-index:1080;background:rgba(3,6,14,.66);display:none;align-items:flex-end;justify-content:center}
+/* v1.1.384：遮罩层级必须盖过底部 tabbar（#tabbar 内联 z-index:9999）—— 原 1080 被 tabbar 压住，滚轮底部常用时间胶囊被 tab 栏挡住 */
+.wt-tp-mask{position:fixed;inset:0;z-index:10200;background:rgba(3,6,14,.66);display:none;align-items:flex-end;justify-content:center}
 .wt-tp-mask.on{display:flex}
 .wt-tp-sheet{width:100%;max-width:520px;background:linear-gradient(180deg,var(--panel,#121e33),var(--bg2,#0f1a2e));border:1px solid var(--line2,#2a3f63);border-bottom:0;border-radius:20px 20px 0 0;box-shadow:0 -18px 40px rgba(0,0,0,.5);padding:10px 16px calc(16px + env(safe-area-inset-bottom,0px));animation:wtTpUp .2s ease}
 @keyframes wtTpUp{from{transform:translateY(46px);opacity:.35}to{transform:translateY(0);opacity:1}}
@@ -1152,4 +1153,6 @@ html[data-mode="super"] .m-sum-chips i b{color:#1de9b6}
 .wt-tp-chips span{font-family:var(--mono);font-size:10.5px;color:var(--dim,#8ba3c7);padding:4px 10px;border-radius:99px;border:1px solid var(--line2,#2a3f63);background:transparent}
 .wt-tp-chips span.on{color:var(--bg,#0b1220);background:var(--acc,#22d3ee);border-color:transparent;font-weight:800}
 [data-theme="light"] .wt-tp-ok,[data-theme="light"] .wt-tp-chips span.on{color:#fff}
+input[type="time"][data-wt-tp]:focus{outline:none!important;box-shadow:none}
+input[type="time"][data-wt-tp]{-webkit-tap-highlight-color:transparent}
 </style>
