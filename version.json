@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.379",
-  "versionCode": 568,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v568/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v568/worktime-release.apk",
-  "sha256": "9659d34a122601bad5c774ac1dc8e171bc93e5483461e0d55d124ca3b85d2195",
-  "notes": "v1.1.379 顶栏显示版本号（普通/超管两形态，超管在 SUPER 徽章右侧）",
-  "publishedAt": "2027-01-02T00:45:46Z"
+  "versionName": "1.1.380",
+  "versionCode": 569,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v569/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v569/worktime-release.apk",
+  "sha256": "a10c5cdf9fc5e3270639bd0ca64fd7bf83b98e6df7cc0fcc61517d29b21067c0",
+  "notes": "v1.1.380 超管主题换新：紫曜控制台原样保留 + 翡翠深庭/钴蓝深空/琥珀熔光（三套新配色 + 首页各一套独立骨架）；记录/统计/设置/超管设备页布局不变只跟主题换色，记录表/统计表终端独有样式不变；F135；守卫",
+  "publishedAt": "2027-01-02T03:34:28Z"
 }
