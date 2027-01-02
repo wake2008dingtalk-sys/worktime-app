@@ -81,6 +81,8 @@ input,select,textarea{font-family:inherit;font:inherit;color:var(--txt)}
   box-shadow:0 0 18px rgba(34,211,238,.35);
 }
 .brand small{display:block;font-weight:400;color:var(--dim);font-size:11px}
+/* v1.1.379：顶栏版本号徽标（普通/超管两形态都显示） */
+.wt-ver{display:inline-flex;align-items:center;height:18px;padding:0 7px;border-radius:999px;background:rgba(139,163,199,.14);color:var(--dim);font-size:10px;font-weight:600;letter-spacing:.4px;line-height:1;flex:0 0 auto;white-space:nowrap}
 .topbar .clock{margin-left:auto;font-family:var(--mono);font-size:14px;color:var(--acc)}
 
 /* main */

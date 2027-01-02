@@ -211,6 +211,9 @@
         var badge = el("span", "SUPER");
         badge.id = "wt-super-badge"; badge.className = "wt-super-badge";
         brand.appendChild(badge);
+        /* v1.1.379：版本号移到 SUPER 徽章右侧（用户指定位置）；普通形态仍在 WorkTime 标题右侧 */
+        var ver = byId("wt-ver");
+        if (ver && ver.parentNode === brand) brand.appendChild(ver);
       }
     }
     if (!byId("wt-super-settings")) {

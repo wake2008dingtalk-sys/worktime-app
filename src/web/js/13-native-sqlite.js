@@ -71,6 +71,16 @@ if (document.readyState === 'loading') {
   wtShowTab('home');
 }
 
+/* v1.1.379：顶栏显示版本号（普通/超管两形态都显示，超管形态由 26-super-mode 移到 SUPER 徽章右侧） */
+(function () {
+  function ver() {
+    var el = document.getElementById("wt-ver");
+    if (el && typeof APP_VERSION === "string" && APP_VERSION) el.textContent = "v" + APP_VERSION;
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ver);
+  else ver();
+})();
+
 /* v1.1.217：设置项隐藏「保存」按钮后，改为改动即存（复用原按钮的处理逻辑） */
 (function () {
   var pairs = [['set-pay', 'save-pay'], ['set-start', 'save-start'], ['set-end', 'save-end'], ['set-break', 'save-break']];
