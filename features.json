@@ -1984,5 +1984,19 @@
     "platforms": [
       "android"
     ]
+  },
+  {
+    "id": "F137",
+    "group": "工时统计",
+    "name": "统计页合计行重排（方案 A：双行 + 三枚计数胶囊）",
+    "entry": "统计页 → 月度表底部「本月合计 / 合计」",
+    "impl": "17-render.js renderStats：.m-sum 改两行结构 .m-sum-r（.m-sum-k + .m-sum-v 工时·收入一行）+ .m-sum-chips（出勤/假期/早班 三枚等宽胶囊）；01-core.css .m-sum flex-direction:column + .m-sum-r/.m-sum-chips 样式 + 超管终端色覆盖",
+    "storage": "",
+    "sync": false,
+    "since": "1.1.382",
+    "desc": "v1.1.382：合计行按预览方案 A 重排——第一行「本月合计 + 工时 · 收入」，第二行出勤 / 假期 / 早班三枚等宽胶囊，不再出现「本月合计」独占一行、数值折行把「天」甩到下一行的问题。",
+    "platforms": [
+      "android"
+    ]
   }
 ]

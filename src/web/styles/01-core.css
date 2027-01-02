@@ -842,7 +842,7 @@ body{padding-bottom:64px}
 .month-table th:nth-child(4),.month-table td:nth-child(4){width:21%;text-align:right}
 .month-table th:nth-child(5),.month-table td:nth-child(5){width:16%;text-align:right}
 .m-sum{
-  display:flex;align-items:center;gap:8px;margin-top:10px;padding:9px 10px;
+  display:flex;flex-direction:column;align-items:stretch;gap:6px;margin-top:10px;padding:9px 10px;
   border-radius:8px;background:var(--panel2);font-size:12px;
 }
 [data-theme="light"] .m-sum{background:#f1f5f9}
@@ -1113,7 +1113,15 @@ html:not([data-mode="super"])[data-normal-skin="c"] .m-sum-v{color:var(--dim)}
 #rec-table .rr-why{font-size:11px;color:var(--faint);margin-top:4px;line-height:1.6;font-family:var(--mono)}
 html:not([data-mode="super"])[data-normal-skin] #rec-table .rr-why{color:var(--faint)}
 html[data-mode="super"] #rec-table .rr-why{color:#5d7d78}
-/* ===== v1.1.381：合计行补「假期天数 · 早班天数」后文案变长 → 允许换行、值右对齐 ===== */
-.m-sum{flex-wrap:wrap;row-gap:4px}
-.m-sum-v{margin-left:auto;min-width:0;max-width:100%;white-space:normal;line-height:1.5;text-align:right}
+/* ===== v1.1.382：合计行重排（用户选定方案 A）——第一行「合计 + 工时·收入」，第二行 出勤 / 假期 / 早班 三枚等宽胶囊 ===== */
+.m-sum-r{display:flex;align-items:baseline;gap:8px;min-width:0}
+.m-sum-r .m-sum-k{white-space:nowrap}
+.m-sum-r .m-sum-v{margin-left:auto;white-space:nowrap;font-size:12px;color:var(--txt)}
+.m-sum-chips{display:flex;gap:6px}
+.m-sum-chips i{font-style:normal;flex:1;min-width:0;text-align:center;font-size:10px;line-height:1.5;color:var(--dim);padding:4px 0;border-radius:6px;background:rgba(0,0,0,.18);border:1px solid var(--line);white-space:nowrap}
+.m-sum-chips i b{color:var(--acc);font-weight:700}
+[data-theme="light"] .m-sum-chips i{background:#fff;border-color:#cbd5e1;color:#475569}
+[data-theme="light"] .m-sum-chips i b{color:#0e7490}
+html[data-mode="super"] .m-sum-chips i{background:rgba(5,7,12,.55);border-color:rgba(29,233,182,.22);color:#d7e3e0}
+html[data-mode="super"] .m-sum-chips i b{color:#1de9b6}
 </style>

@@ -416,8 +416,11 @@ function renderStats() {
         <tbody>${rowsHtml}</tbody>
       </table>
       <div class="m-sum">
-        <span class="m-sum-k">${month === wtMonthKey(today) ? "本月合计" : "合计"}</span>
-        <span class="m-sum-v">${monthTotalHours.toFixed(1)}h · ${fmtMoney(monthTotalIncome)} · 出勤 ${monthWorkDays} 天 · 假期 ${monthHolDays} 天 · 早班 ${monthEarlyDays} 天</span>
+        <div class="m-sum-r">
+          <span class="m-sum-k">${month === wtMonthKey(today) ? "本月合计" : "合计"}</span>
+          <span class="m-sum-v">${monthTotalHours.toFixed(1)}h · ${fmtMoney(monthTotalIncome)}</span>
+        </div>
+        <div class="m-sum-chips"><i>出勤 <b>${monthWorkDays} 天</b></i><i>假期 <b>${monthHolDays} 天</b></i><i>早班 <b>${monthEarlyDays} 天</b></i></div>
       </div>`;
     if (collapseOthers && mi > 0) monthCard.classList.add("m-collapsed");
     const mh = monthCard.querySelector(".m-head");
