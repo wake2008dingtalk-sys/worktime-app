@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.378",
-  "versionCode": 567,
-  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v567/worktime-release.apk",
-  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v567/worktime-release.apk",
-  "sha256": "8b1e88e8c6d3e2b52517c80d04ce0dc8a5f44b61f47917e89431af7e20a3ed88",
-  "notes": "v1.1.378 停用并行分段下载，改单流断点续传（修复暂停后继续从头重下、进度显示不对等）",
-  "publishedAt": "2027-01-01T16:05:26Z"
+  "versionName": "1.1.379",
+  "versionCode": 568,
+  "apk": "https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v568/worktime-release.apk",
+  "apkMirror": "https://gh-proxy.com/https://github.com/wake2008dingtalk-sys/worktime-app/releases/download/v568/worktime-release.apk",
+  "sha256": "9659d34a122601bad5c774ac1dc8e171bc93e5483461e0d55d124ca3b85d2195",
+  "notes": "v1.1.379 顶栏显示版本号（普通/超管两形态，超管在 SUPER 徽章右侧）",
+  "publishedAt": "2027-01-02T00:45:46Z"
 }
