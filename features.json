@@ -1998,5 +1998,33 @@
     "platforms": [
       "android"
     ]
+  },
+  {
+    "id": "F138",
+    "group": "设置/交互",
+    "name": "自绘时间选择器（方案 A：底部滚轮 时/分 双列 + 常用时间胶囊）",
+    "entry": "设置页上下班时间、班次编辑、补录打卡、总数据管理里所有 <input type=\"time\"> 点击时弹出",
+    "impl": "28-normal-skin-picker.js 尾部新增自绘选择器 IIFE：全局捕获 click/focusin 拦截 input[type=time]（prep 设 readOnly + MutationObserver 扫动态节点），弹 .wt-tp-mask 底部弹层；时/分两列滚动吸附（scrollTop/44）+ 8 枚常用时间胶囊；确定写回 value 并派发 input/change；配色走主题变量（普通区跟皮肤 A/B/C/D 与明暗主题），超管区 02-super.css 覆盖成终端青绿",
+    "storage": "",
+    "sync": false,
+    "since": "1.1.383",
+    "desc": "v1.1.383：把所有时间输入框（原生的白色表盘弹窗）换成自绘深色滚轮选择器：底部弹层、时/分双列滚轮、常用时间一点即选、确定/取消；普通区跟当前皮肤/主题，超管区跟终端青绿。",
+    "platforms": [
+      "android"
+    ]
+  },
+  {
+    "id": "F139",
+    "group": "工时统计",
+    "name": "普通区数据表统一终端独有样式",
+    "entry": "普通形态的记录页今日打卡记录表 + 统计页月度统计表",
+    "impl": "02-super.css 末尾新增 html:not([data-mode=\"super\"])[data-normal-skin] 前缀的镜像规则块（源自超管 v1.1.347 终端块）：.card:has(#rec-table)/#rec-table/.m-card/.month-table/.m-sum 全部黑底 #05070c + 青绿 #1de9b6 + 琥珀 #ffcf5c；末尾追加 .m-sum-chips 青绿胶囊",
+    "storage": "",
+    "sync": false,
+    "since": "1.1.383",
+    "desc": "v1.1.383：普通区（非超管形态）的工时记录表与月度统计表也统一为终端独有样式（黑底 + 青绿描边 + 工时光青绿 / 金额琥珀），四套普通皮肤下同一副样式，不再各皮肤一套表格配色。",
+    "platforms": [
+      "android"
+    ]
   }
 ]

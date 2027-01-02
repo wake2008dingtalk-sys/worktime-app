@@ -1124,4 +1124,32 @@ html[data-mode="super"] #rec-table .rr-why{color:#5d7d78}
 [data-theme="light"] .m-sum-chips i b{color:#0e7490}
 html[data-mode="super"] .m-sum-chips i{background:rgba(5,7,12,.55);border-color:rgba(29,233,182,.22);color:#d7e3e0}
 html[data-mode="super"] .m-sum-chips i b{color:#1de9b6}
+
+/* =====================================================================
+   v1.1.383：自绘时间选择器（方案 A · 底部滚轮 时/分 双列 + 常用时间胶囊）
+   取代 <input type="time"> 的系统原生白色表盘弹窗；颜色全部走主题变量：
+   普通区跟皮肤 A/B/C/D 与明暗主题，超管区在 02-super.css 里覆盖为终端青绿。
+   ===================================================================== */
+.wt-tp-mask{position:fixed;inset:0;z-index:1080;background:rgba(3,6,14,.66);display:none;align-items:flex-end;justify-content:center}
+.wt-tp-mask.on{display:flex}
+.wt-tp-sheet{width:100%;max-width:520px;background:linear-gradient(180deg,var(--panel,#121e33),var(--bg2,#0f1a2e));border:1px solid var(--line2,#2a3f63);border-bottom:0;border-radius:20px 20px 0 0;box-shadow:0 -18px 40px rgba(0,0,0,.5);padding:10px 16px calc(16px + env(safe-area-inset-bottom,0px));animation:wtTpUp .2s ease}
+@keyframes wtTpUp{from{transform:translateY(46px);opacity:.35}to{transform:translateY(0);opacity:1}}
+.wt-tp-hd{display:flex;align-items:center;font-size:13px;font-weight:700;padding:2px 2px 6px}
+.wt-tp-hd b{flex:1;text-align:center;font-size:13.5px;color:var(--txt,#e6eefc)}
+.wt-tp-cancel{font-size:12.5px;font-weight:600;color:var(--dim,#8ba3c7);padding:4px 2px}
+.wt-tp-ok{font-size:12px;font-weight:800;color:var(--bg,#0b1220);background:var(--acc,#22d3ee);padding:5px 14px;border-radius:99px}
+.wt-tp-big{text-align:center;font-family:var(--mono);font-size:32px;font-weight:800;letter-spacing:1px;color:var(--txt,#e6eefc);padding:2px 0 4px}
+.wt-tp-big i{font-style:normal;color:var(--acc,#22d3ee);margin:0 4px}
+.wt-tp-wheels{position:relative;display:flex;align-items:stretch;justify-content:center;gap:10px;height:132px}
+.wt-tp-hl{position:absolute;left:0;right:0;top:44px;height:44px;border-radius:12px;background:rgba(125,140,170,.12);border:1px solid var(--line2,#2a3f63);pointer-events:none}
+.wt-tp-col{position:relative;z-index:1;width:88px;height:132px;overflow-y:auto;scroll-snap-type:y mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none}
+.wt-tp-col::-webkit-scrollbar{display:none}
+.wt-tp-i{height:44px;display:flex;align-items:center;justify-content:center;scroll-snap-align:center;font-family:var(--mono);font-size:17px;font-weight:600;color:var(--faint,#5b7194)}
+.wt-tp-i.on{color:var(--txt,#e6eefc)}
+.wt-tp-sp{height:44px}
+.wt-tp-c{position:relative;z-index:1;display:flex;align-items:center;font-family:var(--mono);font-size:22px;font-weight:800;color:var(--acc,#22d3ee)}
+.wt-tp-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;justify-content:center}
+.wt-tp-chips span{font-family:var(--mono);font-size:10.5px;color:var(--dim,#8ba3c7);padding:4px 10px;border-radius:99px;border:1px solid var(--line2,#2a3f63);background:transparent}
+.wt-tp-chips span.on{color:var(--bg,#0b1220);background:var(--acc,#22d3ee);border-color:transparent;font-weight:800}
+[data-theme="light"] .wt-tp-ok,[data-theme="light"] .wt-tp-chips span.on{color:#fff}
 </style>
